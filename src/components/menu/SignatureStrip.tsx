@@ -35,10 +35,10 @@ export function SignatureStrip() {
   };
 
   return (
-    <section className="overflow-hidden py-24 lg:py-28">
+    <section className="overflow-hidden py-16 sm:py-24 lg:py-28">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 lg:px-8">
         <SectionHeading align="left" eyebrow="Chef's signatures" title="Dishes our guests ask for by name" className="!mx-0" />
-        <div className="flex gap-2">
+        <div className="hidden gap-2 sm:flex">
           <button type="button" onClick={() => nudge(-1)} aria-label="Previous dishes" className="flex h-12 w-12 items-center justify-center rounded-full text-maroon ring-1 ring-maroon/30 transition hover:bg-maroon hover:text-ivory">
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -48,25 +48,25 @@ export function SignatureStrip() {
         </div>
       </div>
 
-      <div ref={viewport} className="mx-auto mt-12 max-w-7xl px-5 lg:px-8">
+      <div ref={viewport} className="mx-auto mt-8 max-w-7xl px-5 sm:mt-12 lg:px-8">
         <motion.div
           ref={track}
           drag="x"
           dragConstraints={{ left: -limit, right: 0 }}
           dragElastic={0.12}
           style={{ x }}
-          className="flex cursor-grab gap-5 active:cursor-grabbing"
+          className="flex cursor-grab gap-4 active:cursor-grabbing sm:gap-5"
         >
           {signatures.map(({ dish, cat }, i) => (
             <motion.article
               key={dishId(cat.id, dish)}
-              className="group relative w-[78vw] max-w-[320px] shrink-0 overflow-hidden rounded-[2rem] bg-maroon text-ivory"
+              className="group relative w-[74vw] max-w-[320px] shrink-0 overflow-hidden rounded-[1.6rem] sm:rounded-[2rem] bg-maroon text-ivory"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: Math.min(i, 4) * 0.08 }}
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[16/11] overflow-hidden sm:aspect-[4/3]">
                 <Image
                   src={img[cat.image].src + "&w=700"}
                   alt={img[cat.image].alt}
@@ -80,14 +80,14 @@ export function SignatureStrip() {
                   <Sparkles className="h-3 w-3" aria-hidden /> Signature
                 </span>
               </div>
-              <div className="p-6">
+              <div className="p-5 sm:p-6">
                 <p className="eyebrow text-[0.58rem] text-gold">{cat.title}</p>
-                <h3 className="mt-2 flex items-center gap-2 text-[1.7rem] leading-tight">
+                <h3 className="mt-2 flex items-center gap-2 text-[1.4rem] leading-tight sm:text-[1.7rem]">
                   <span className="rounded-[4px] bg-ivory p-[2px]"><DietMark diet={dish.diet} /></span>
                   {dish.name}
                 </h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ivory/70">{dish.description}</p>
-                <div className="mt-5 flex items-center justify-between">
+                <p className="mt-2 line-clamp-2 text-sm sm:line-clamp-3 leading-relaxed text-ivory/70">{dish.description}</p>
+                <div className="mt-4 flex items-center justify-between gap-3 sm:mt-5">
                   <span className="text-xs text-gold-light">{dish.note ?? "Made fresh on the day"}</span>
                   <AddButton id={dishId(cat.id, dish)} name={dish.name} category={cat.title} diet={dish.diet} tone="dark" size="sm" />
                 </div>

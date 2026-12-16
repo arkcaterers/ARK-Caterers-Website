@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Search, Sparkles, X } from "lucide-react";
 import { img } from "@/data/images";
 import { dishId, menu, menuGroups, type Diet, type MenuCategory } from "@/data/menu";
@@ -82,17 +83,17 @@ export function MenuExplorer() {
     <div id="explore" className="scroll-mt-4">
       {/* ---------- Sticky toolbar ---------- */}
       <div className="sticky top-[var(--header-offset)] z-30 border-y transition-[top] duration-500 ease-[cubic-bezier(.22,1,.36,1)] border-gold/30 bg-ivory/90 shadow-[0_12px_30px_-24px_rgba(52,12,20,.5)] backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-5 py-3 lg:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-5 sm:py-3 lg:px-8">
+          <div className="flex items-center gap-2 sm:gap-3">
             <label className="relative min-w-0 flex-1">
               <span className="sr-only">Search dishes</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-deep" aria-hidden />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 sm:left-4 h-4 w-4 -translate-y-1/2 text-gold-deep" aria-hidden />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search dishes…"
-                className="w-full rounded-full border border-gold/50 bg-cream py-2.5 pl-11 pr-10 text-sm text-ember outline-none transition placeholder:text-ember-soft/70 focus:border-maroon focus:shadow-[0_0_0_4px_rgba(74,18,28,.08)] [&::-webkit-search-cancel-button]:hidden"
+                placeholder={`Search ${menu.reduce((n, c) => n + c.dishes.length, 0)} dishes…`}
+                className="w-full rounded-full border border-gold/50 bg-cream py-2.5 pl-10 pr-9 text-base sm:pl-11 sm:pr-10 sm:text-sm text-ember outline-none transition placeholder:text-ember-soft/70 focus:border-maroon focus:shadow-[0_0_0_4px_rgba(74,18,28,.08)] [&::-webkit-search-cancel-button]:hidden"
               />
               <AnimatePresence>
                 {query ? (
@@ -119,7 +120,8 @@ export function MenuExplorer() {
                   role="radio"
                   aria-checked={diet === v}
                   onClick={() => setDiet(v)}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
+                  aria-label={label}
+                  className={`relative flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold sm:h-auto sm:px-4 sm:py-2 transition-colors sm:px-4 sm:text-sm ${
                     diet === v ? "text-ivory" : "text-maroon hover:text-burgundy"
                   }`}
                 >
@@ -127,14 +129,14 @@ export function MenuExplorer() {
                     <motion.span layoutId="diet-pill" className="absolute inset-0 rounded-full bg-maroon" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                   ) : null}
                   {v !== "all" ? <DietMark diet={v} className="relative bg-ivory" /> : null}
-                  <span className="relative">{label}</span>
+                  <span className={`relative ${v === "all" ? "" : "hidden sm:inline"}`}>{label}</span>
                 </button>
               ))}
             </div>
           </div>
 
           <LayoutGroup id="chips">
-            <nav ref={chipsRef} aria-label="Menu categories" className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-0.5">
+            <nav ref={chipsRef} aria-label="Menu categories" className="no-scrollbar -mx-4 mt-2.5 flex gap-1.5 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:mt-3 sm:px-0">
               {filtered.map((c) => {
                 const on = active === c.id;
                 return (
@@ -164,8 +166,8 @@ export function MenuExplorer() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <motion.p key={`${total}-${diet}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-8 text-sm text-ember-soft" aria-live="polite">
+      <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+        <motion.p key={`${total}-${diet}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-6 text-sm text-ember-soft sm:mt-8" aria-live="polite">
           {q ? (
             <>
               <strong className="text-maroon">{total}</strong> dish{total === 1 ? "" : "es"} match “{query}”
@@ -182,7 +184,7 @@ export function MenuExplorer() {
           const cats = filtered.filter((c) => c.group === g.id);
           if (!cats.length) return null;
           return (
-            <section key={g.id} id={`group-${g.id}`} aria-label={g.title} className="mt-14 scroll-mt-36">
+            <section key={g.id} id={`group-${g.id}`} aria-label={g.title} className="mt-10 scroll-mt-36 sm:mt-14">
               <GroupBanner index={gi} title={g.title} tagline={g.tagline} image={img[g.image]} />
               {cats.map((c) => (
                 <CategoryBlock key={c.id} cat={c} number={catNumber[c.id]} q={q} />
@@ -221,12 +223,12 @@ function GroupBanner({ index, title, tagline, image }: { index: number; title: s
       transition={{ duration: 1.1, ease }}
       className="relative overflow-hidden rounded-[28px]"
     >
-      <Parallax offset={50} className="h-48 sm:h-60">
+      <Parallax offset={50} className="h-40 sm:h-60">
         <Image src={image.src + "&w=1600"} alt="" fill sizes="(min-width:1280px) 1200px, 100vw" className="object-cover" />
       </Parallax>
       <div className="absolute inset-0 bg-gradient-to-r from-maroon-950/95 via-maroon/75 to-maroon/20" />
       <div className="pattern-arch absolute inset-0 opacity-[0.08]" aria-hidden />
-      <div className="absolute inset-0 flex flex-col justify-center px-7 text-ivory sm:px-12">
+      <div className="absolute inset-0 flex flex-col justify-center px-6 text-ivory sm:px-12">
         <motion.p
           className="eyebrow text-gold"
           initial={{ opacity: 0, x: -20 }}
@@ -237,7 +239,7 @@ function GroupBanner({ index, title, tagline, image }: { index: number; title: s
           Collection 0{index + 1}
         </motion.p>
         <motion.h2
-          className="mt-2 text-4xl sm:text-6xl"
+          className="mt-1.5 text-[2rem] leading-tight sm:mt-2 sm:text-6xl"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -246,7 +248,7 @@ function GroupBanner({ index, title, tagline, image }: { index: number; title: s
           {title}
         </motion.h2>
         <motion.p
-          className="mt-2 max-w-md text-sm text-ivory/80 sm:text-base"
+          className="mt-1.5 max-w-[15rem] text-[0.82rem] leading-snug text-ivory/80 sm:mt-2 sm:max-w-md sm:text-base"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -262,12 +264,12 @@ function GroupBanner({ index, title, tagline, image }: { index: number; title: s
 function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; q: string }) {
   const photo = img[cat.image];
   return (
-    <div id={`cat-${cat.id}`} data-menu-category className="grid scroll-mt-32 gap-8 border-b border-gold/25 py-14 last:border-0 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-14">
+    <div id={`cat-${cat.id}`} data-menu-category className="grid scroll-mt-32 gap-4 border-b border-gold/25 py-9 last:border-0 sm:gap-8 sm:py-14 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-14">
       {/* Arch photo + title (sticky on desktop) */}
       <div className="lg:sticky lg:top-36 lg:self-start">
-        <div className="flex items-center gap-5 lg:block">
+        <div className="flex items-center gap-4 rounded-[1.4rem] bg-cream p-3 ring-1 ring-gold/25 sm:gap-5 sm:bg-transparent sm:p-0 sm:ring-0 lg:block">
           <motion.div
-            className="relative w-28 shrink-0 sm:w-36 lg:w-full"
+            className="relative w-[5.5rem] shrink-0 sm:w-36 lg:w-full"
             initial={{ opacity: 0, scale: 0.92 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -287,10 +289,10 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 0.9, ease, delay: 0.1 }}
           >
-            <p className="eyebrow text-[0.62rem] text-gold-deep lg:hidden">{number}</p>
-            <h3 className="text-[2.1rem] leading-tight text-maroon sm:text-[2.6rem]">{cat.title}</h3>
-            <p className="mt-2 italic text-ember-soft">{cat.intro}</p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+            <p className="eyebrow text-[0.6rem] text-gold-deep lg:hidden">No. {number}</p>
+            <h3 className="text-[1.65rem] leading-[1.1] text-maroon sm:text-[2.6rem] sm:leading-tight">{cat.title}</h3>
+            <p className="mt-1 text-sm italic leading-snug text-ember-soft sm:mt-2 sm:text-base">{cat.intro}</p>
+            <p className="mt-2 text-[0.65rem] sm:mt-3 sm:text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
               {cat.dishes.length} dish{cat.dishes.length === 1 ? "" : "es"}
             </p>
           </motion.div>
@@ -311,14 +313,14 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
                 viewport={{ once: true, margin: "0px 0px -5% 0px" }}
                 exit={{ opacity: 0, x: -24, transition: { duration: 0.25 } }}
                 transition={{ duration: 0.7, ease, delay: Math.min(i, 6) * 0.05 }}
-                className="group relative -mx-4 rounded-2xl px-4 py-5 sm:-mx-6 sm:px-6"
+                className="group relative border-b border-gold/15 py-4 last:border-0 sm:-mx-6 sm:rounded-2xl sm:border-0 sm:px-6 sm:py-5"
               >
                 {/* hover wash + gold bar */}
-                <span className="absolute inset-0 origin-left scale-x-0 rounded-2xl bg-gold/[.09] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" aria-hidden />
+                <span className="absolute inset-0 hidden origin-left scale-x-0 rounded-2xl sm:block bg-gold/[.09] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100" aria-hidden />
                 <span className="absolute left-0 top-5 h-0 w-[3px] rounded-full bg-gold transition-all duration-500 group-hover:h-[calc(100%-2.5rem)]" aria-hidden />
-                <div className="relative flex items-center gap-3">
-                  <DietMark diet={d.diet} />
-                  <h4 className="font-display text-[1.45rem] font-semibold leading-tight text-maroon transition-transform duration-500 group-hover:translate-x-1 sm:text-[1.6rem]">
+                <div className="relative flex items-start gap-3 sm:items-center">
+                  <DietMark diet={d.diet} className="mt-1.5 sm:mt-0" />
+                  <h4 className="min-w-0 flex-1 font-display text-[1.3rem] font-semibold leading-[1.15] text-maroon sm:flex-none sm:text-[1.6rem] sm:leading-tight transition-transform duration-500 group-hover:translate-x-1">
                     <Highlight text={d.name} q={q} />
                   </h4>
                   {d.signature ? (
@@ -331,7 +333,7 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
                     <AddButton id={id} name={d.name} category={cat.title} diet={d.diet} />
                   </span>
                 </div>
-                <p className="relative mt-1.5 max-w-2xl pl-7 text-[0.95rem] leading-relaxed text-ember-soft">{d.description}</p>
+                <DishDescription text={d.description} />
                 {d.note || d.signature ? (
                   <p className="relative mt-2 flex flex-wrap gap-2 pl-7">
                     {d.signature ? (
@@ -347,6 +349,28 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
           })}
         </AnimatePresence>
       </ul>
+    </div>
+  );
+}
+
+/** Description that folds to two lines on phones, with a "More" toggle. */
+function DishDescription({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > 80;
+  return (
+    <div className="relative mt-1.5 max-w-2xl pl-7">
+      <p className={`text-[0.9rem] leading-relaxed text-ember-soft sm:line-clamp-none sm:text-[0.95rem] ${open || !long ? "" : "line-clamp-2"}`}>{text}</p>
+      {long ? (
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-gold-deep sm:hidden"
+        >
+          {open ? "Less" : "More"}
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden />
+        </button>
+      ) : null}
     </div>
   );
 }

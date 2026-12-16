@@ -27,7 +27,7 @@ export function AddButton({ id, name, category, diet, tone = "light", size = "md
       aria-pressed={picked}
       aria-label={picked ? `Remove ${name} from my menu` : `Add ${name} to my menu`}
       className={`relative inline-flex shrink-0 items-center gap-1.5 overflow-visible rounded-full font-semibold transition-colors duration-300 ${
-        size === "sm" ? "h-8 px-3 text-[0.7rem]" : "h-10 px-4 text-xs"
+        size === "sm" ? "h-8 px-3 text-[0.7rem]" : "h-9 px-3.5 text-[0.72rem] sm:h-10 sm:px-4 sm:text-xs"
       } ${
         picked
           ? "bg-maroon text-ivory ring-1 ring-maroon"

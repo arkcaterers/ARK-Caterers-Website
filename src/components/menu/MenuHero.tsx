@@ -36,16 +36,16 @@ export function MenuHero() {
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
         my.set((e.clientY / window.innerHeight) * 2 - 1);
       }}
-      className="relative isolate overflow-hidden bg-maroon pb-28 pt-36 text-ivory lg:pb-28 lg:pt-44"
+      className="relative isolate overflow-hidden bg-maroon pb-20 pt-28 text-ivory sm:pb-28 sm:pt-36 lg:pt-44"
     >
       <div className="pattern-arch absolute inset-0 -z-10 opacity-[0.07]" aria-hidden />
       <div className="absolute -right-40 top-10 -z-10 h-[620px] w-[620px] rounded-full bg-burgundy/60 blur-3xl" aria-hidden />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-4 px-5 sm:gap-10 lg:grid-cols-[1.05fr_1fr] lg:px-8">
         <motion.div style={{ y: textY }}>
           <motion.nav
             aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1.5 text-xs text-ivory/70"
+            className="mb-4 flex items-center sm:mb-6 gap-1.5 text-xs text-ivory/70"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1 }}
@@ -57,12 +57,12 @@ export function MenuHero() {
           <motion.p className="eyebrow text-gold" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.15 }}>
             Weddings · Birthdays · Corporate · All occasions
           </motion.p>
-          <h1 className="mt-5 text-6xl leading-[0.95] sm:text-7xl lg:text-[6.2rem]">
+          <h1 className="mt-4 text-[3.4rem] leading-[0.95] sm:mt-5 sm:text-7xl lg:text-[6.2rem]">
             <SplitWords text="The ARK" delay={0.25} className="block" />
             <SplitWords text="Menu" delay={0.45} className="block italic text-gold" />
           </h1>
           <motion.p
-            className="mt-7 max-w-lg text-lg leading-relaxed text-ivory/80"
+            className="mt-5 max-w-lg text-[0.95rem] leading-relaxed text-ivory/80 sm:mt-7 sm:text-lg"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 0.7 }}
@@ -72,7 +72,7 @@ export function MenuHero() {
           </motion.p>
 
           <motion.dl
-            className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-gold/25 pt-7"
+            className="mt-7 grid max-w-md grid-cols-3 gap-3 border-t border-gold/25 pt-5 sm:mt-10 sm:gap-6 sm:pt-7"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 0.85 }}
@@ -84,21 +84,21 @@ export function MenuHero() {
             ].map(([v, l]) => (
               <div key={l}>
                 <dt className="sr-only">{l}</dt>
-                <dd className="font-display text-5xl text-gold"><CountUp value={v} /></dd>
+                <dd className="font-display text-4xl text-gold sm:text-5xl"><CountUp value={v} /></dd>
                 <dd className="eyebrow mt-1 text-[0.58rem] text-ivory/70">{l}</dd>
               </div>
             ))}
           </motion.dl>
 
-          <motion.div className="mt-10 flex flex-wrap gap-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 1 }}>
+          <motion.div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:flex sm:flex-wrap sm:gap-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 1 }}>
             <Magnetic>
-              <a href="#explore" className="sheen group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-4 font-semibold text-maroon-950 transition hover:bg-gold-light">
+              <a href="#explore" className="sheen group flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-3 py-3.5 text-[0.85rem] sm:gap-2 sm:inline-flex sm:w-auto sm:px-7 sm:py-4 sm:text-base font-semibold text-maroon-950 transition hover:bg-gold-light">
                 Build your menu
                 <ArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" aria-hidden />
               </a>
             </Magnetic>
             <Magnetic>
-              <Link href="/contact" className="inline-flex items-center rounded-full border border-gold/70 px-7 py-4 font-semibold transition hover:bg-gold hover:text-maroon-950">
+              <Link href="/contact" className="flex w-full items-center justify-center rounded-full border border-gold/70 px-4 py-3.5 text-sm sm:inline-flex sm:w-auto sm:px-7 sm:py-4 sm:text-base font-semibold transition hover:bg-gold hover:text-maroon-950">
                 Get a quote
               </Link>
             </Magnetic>
@@ -106,7 +106,7 @@ export function MenuHero() {
         </motion.div>
 
         {/* Fanned dish cards */}
-        <motion.div className="relative mx-auto h-[300px] w-full max-w-[520px] sm:h-[440px]" style={{ y: fanY, rotateX: rx, rotateY: ry, transformPerspective: 1200 }}>
+        <motion.div className="relative mx-auto h-[230px] w-full max-w-[520px] sm:h-[440px]" style={{ y: fanY, rotateX: rx, rotateY: ry, transformPerspective: 1200 }}>
           {fan.map((f, i) => (
             <motion.div
               key={i}
