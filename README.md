@@ -1,43 +1,575 @@
+<div align="center">
+
+<img src="public/brand/logo-maroon.png" alt="ARK Caterers logo" width="200" />
+
 # ARK Caterers — Website
 
-Next.js 16 (App Router) + Tailwind CSS v4 site for **ARK Caterers, Chennai**, built on the
-Brand Quick Reference v3.0 (Deep Maroon `#4A121C`, Rich Burgundy `#721C2A`, Warm Ivory `#F7F1E5`,
-Muted Gold `#B89352`, Earthy Leaf Green `#3B4D36`, Charcoal Ember `#261E1D`; Cormorant Garamond /
-Plus Jakarta Sans / Cinzel).
+**A Royal Kitchen · You Celebrate, We Take Care**
 
-## Pages
-Home · About · Services · Menu (no prices, with "build my menu" shortlist) · Gallery (filters + lightbox) ·
-Reviews · FAQ · Contact (enquiry form → WhatsApp + email) · 404. Plus sitemap, robots, web manifest,
-social share image and LocalBusiness / FAQ structured data for Google.
+The official website of **ARK Caterers, Chennai**: traditional South Indian catering for weddings,
+family functions, corporate events and daily office meals.
 
-## Run locally
-```bash
-npm install
-npm run dev     # http://localhost:3000
+![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19.3-149ECA?logo=react)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-38BDF8?logo=tailwindcss)
+![Motion](https://img.shields.io/badge/Motion-15-FF4D8D)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel)
+
+</div>
+
+---
+
+## Table of contents
+
+1. [About the project](#1-about-the-project)
+2. [Feature highlights](#2-feature-highlights)
+3. [Tech stack](#3-tech-stack)
+4. [Brand system](#4-brand-system)
+5. [Pages in detail](#5-pages-in-detail)
+6. [The menu system](#6-the-menu-system)
+7. [How enquiries work](#7-how-enquiries-work)
+8. [Animations & motion](#8-animations--motion)
+9. [Project structure](#9-project-structure)
+10. [Editing content (no coding needed)](#10-editing-content-no-coding-needed)
+11. [Run it locally](#11-run-it-locally)
+12. [Environment variables](#12-environment-variables)
+13. [Deploy to Vercel](#13-deploy-to-vercel)
+14. [SEO & sharing](#14-seo--sharing)
+15. [Accessibility & performance](#15-accessibility--performance)
+16. [Before-launch checklist](#16-before-launch-checklist)
+17. [Troubleshooting](#17-troubleshooting)
+18. [Credits](#18-credits)
+
+---
+
+## 1. About the project
+
+ARK Caterers is a Chennai catering kitchen. Its menu covers banana-leaf virundhu, Chettinad
+mutton and chicken specialities, coastal seafood, slow-cooked biryani, South Indian tiffin,
+traditional sweets and live counters.
+
+This website is the business's online home. It is designed to:
+
+- **Show the food and the brand** in the official ARK colours, fonts and logo.
+- **Present the full menu without prices**, because every quote is prepared per event.
+- **Turn visitors into enquiries**: one tap to call, chat on WhatsApp, or send an enquiry form,
+  plus a "build your own menu" shortlist that is sent along with the enquiry.
+- **Feel premium**, with motion and interactions throughout, while staying fast and accessible.
+
+| | |
+| --- | --- |
+| **Business** | ARK Caterers, Chennai, Tamil Nadu |
+| **Phone / WhatsApp** | +91 97108 72751 |
+| **Email** | contact@arkcaterers.com |
+| **Tagline** | You Celebrate, We Take Care |
+| **Seal** | A Royal Kitchen |
+| **Catering focus** | South Indian veg, veg + non-veg, corporate & daily meals |
+
+---
+
+## 2. Feature highlights
+
+- 🍛 **8 pages**: Home, About, Services, Menu, Gallery, Reviews, FAQ, Contact, plus a custom 404.
+- 📜 **82 dishes in 16 categories and 4 collections**, with veg / non-veg / egg markers and no prices.
+- 🧾 **"My Menu" shortlist**: visitors add dishes, then request a quote or send the list on WhatsApp.
+- 💬 **Enquiry form → WhatsApp + email**: works with no setup; email turns on with one key in Vercel.
+- ✨ **Premium motion**: logo intro, word-by-word headings, parallax, scroll-drawn lines, 3D tilt,
+  magnetic buttons, flying "add to menu" dots and page transitions. All of it switches off for
+  visitors who ask their device to reduce motion.
+- 📱 **Mobile first**: sticky Call / WhatsApp / Get a Quote bar, full-screen mobile menu, swipe gestures.
+- 🔎 **SEO ready**: per-page titles and descriptions, sitemap, robots.txt, social share image,
+  LocalBusiness and FAQ structured data.
+- ⚡ **Static and fast**: every page is pre-rendered; images are optimised and served as AVIF/WebP.
+
+---
+
+## 3. Tech stack
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Framework | **Next.js 16.5** (App Router, Turbopack, Cache Components) | Static pages, image optimisation, built for Vercel |
+| UI | **React 19.3** + **TypeScript 5.9** | Type-safe components |
+| Styling | **Tailwind CSS 4.3** with brand tokens in `@theme` | Brand colours and fonts available as utility classes |
+| Motion | **Motion 15** (`motion/react`, formerly Framer Motion) | Springs, scroll-linked and layout animations |
+| Icons | **lucide-react** + custom SVG (WhatsApp, Instagram, diet marks) | Light, consistent line icons |
+| Fonts | `next/font/google`: Cormorant Garamond, Plus Jakarta Sans, Cinzel | Self-hosted, no layout shift |
+| Email | Web3Forms **or** Resend (via a Next.js Route Handler) | Free tiers, no backend to maintain |
+| Hosting | **Vercel** | Zero-config Next.js hosting, preview deploys |
+
+There is no database and no CMS. All content lives in small, well-commented TypeScript files
+(see [section 10](#10-editing-content-no-coding-needed)).
+
+---
+
+## 4. Brand system
+
+Built from **ARK Caterers Brand Quick Reference v3.0**.
+
+### Official six-colour palette
+
+| Swatch | Name | Hex | Role | Tailwind class |
+| --- | --- | --- | --- | --- |
+| ![#4A121C](https://placehold.co/24x24/4A121C/4A121C.png) | Deep Maroon | `#4A121C` | Primary brand | `bg-maroon` / `text-maroon` |
+| ![#721C2A](https://placehold.co/24x24/721C2A/721C2A.png) | Rich Burgundy | `#721C2A` | Secondary | `burgundy` |
+| ![#F7F1E5](https://placehold.co/24x24/F7F1E5/F7F1E5.png) | Warm Ivory | `#F7F1E5` | Background | `ivory` |
+| ![#B89352](https://placehold.co/24x24/B89352/B89352.png) | Muted Gold | `#B89352` | Primary accent | `gold` |
+| ![#3B4D36](https://placehold.co/24x24/3B4D36/3B4D36.png) | Earthy Leaf Green | `#3B4D36` | Heritage accent | `leaf` |
+| ![#261E1D](https://placehold.co/24x24/261E1D/261E1D.png) | Charcoal Ember | `#261E1D` | Body ink | `ember` |
+
+Supporting tints derived from the palette (in `src/app/globals.css`):
+`maroon-950 #340C14`, `gold-light #D8BF8C`, `gold-deep #84662F` (gold that passes contrast for
+small text on ivory), `ivory-deep #EFE6D4`, `cream #FBF8F1` and `ember-soft #5B4F4C`.
+
+### Typography
+
+| Font | Use | CSS variable / class |
+| --- | --- | --- |
+| **Cormorant Garamond** (500–700, italic) | Headings, dish names, menu titles | `font-display` |
+| **Plus Jakarta Sans** | Body copy, buttons, forms | `font-sans` (default) |
+| **Cinzel** (500–600) | Small caps labels, eyebrows, seals | `.eyebrow` / `font-label` |
+
+### Logo usage
+
+Transparent web versions were cut from the official artwork in `/Logo`:
+
+| File | Use |
+| --- | --- |
+| `public/brand/logo-gold.png` | Full lockup on maroon (footer, social image) |
+| `public/brand/logo-maroon.png` | Full lockup on ivory / light backgrounds |
+| `public/brand/logo-ivory.png` | Full lockup on photos and dark backgrounds |
+| `public/brand/submark-*.png` | Round crest only (header, hero, favicon) |
+
+Favicons (`src/app/icon.png`, `apple-icon.png`) and the social share image
+(`src/app/opengraph-image.png`) also use the crest on Deep Maroon. The brand guide asks for a digital
+minimum of 64px; the header crest shrinks to 48px when the header turns solid on scroll, so raise
+`w-12` in `src/components/layout/Header.tsx` to `w-16` if you want to follow that rule strictly.
+
+### Brand pattern
+
+`public/pattern-arch.svg` is the gold arch pattern from the business card. It appears as a subtle
+texture (5–12% opacity) behind maroon sections, the footer, the mobile menu and the menu banners.
+
+---
+
+## 5. Pages in detail
+
+| Route | Page | What's on it |
+| --- | --- | --- |
+| `/` | **Home** | Hero with crest, occasions ribbon, our story with stats, 6 services, 6 signature dishes, the ARK promise, how it works, gallery preview, reviews, service areas, FAQ preview, call to action |
+| `/about` | **About** | Who we are, what the crest stands for (Tradition · Heart · Royalty), promises, process, reviews |
+| `/services` | **Services** | Sticky service tabs, then 6 detailed sections, each with an "Enquire now" button that pre-selects the event type on the contact form |
+| `/menu` | **Menu** | Full menu explorer (see [section 6](#6-the-menu-system)) |
+| `/gallery` | **Gallery** | Filterable photo grid (Weddings, Feasts, Biryani, Tiffin, Grills, Sweets) with a swipeable lightbox |
+| `/reviews` | **Reviews** | Guest feedback cards (only reviews marked `published: true` show on the live site) |
+| `/faq` | **FAQ** | 10 questions & answers, a booking information panel, FAQ structured data |
+| `/contact` | **Contact** | Call / WhatsApp / email / location cards, the enquiry form, a Google map |
+| `/*` | **404** | On-brand "This plate is empty" page |
+
+**Services offered:** Weddings & Receptions · Birthdays & Family Functions · Corporate Events ·
+Corporate & Daily Meals · Bulk Biryani Orders · Live Counters & Desserts.
+
+**On every page:** a header that hides as you scroll down and returns as you scroll up, a footer with
+links and contact details, a WhatsApp button (desktop), a Call / WhatsApp / Get a Quote bar (mobile),
+a back-to-top button with a scroll-progress ring, and a gold reading-progress bar at the top.
+
+---
+
+## 6. The menu system
+
+The menu comes from the ARK Caterers catering menu PDF. **Prices are never shown.** Portion notes
+such as "Serves 8–10 per kg" are kept because they help guests plan.
+
+### Structure
+
+| Collection | Categories |
+| --- | --- |
+| **Meat, Seafood & Egg** | Mutton Preparations · Mutton Biryani · Chicken Preparations · Chicken Biryani · Sea Food · Egg Items |
+| **Vegetarian** | Veg Starters · South Indian Tiffin · Veg Main Course · Rice & Accompaniments · Chutneys & Sides |
+| **Sweets & Refreshments** | Desserts & Traditional Sweets · Ice Creams & Frozen · Drinks & Refreshments |
+| **Counters & Extras** | Live Counters · Finishing Touches & Add-ons |
+
+Each dish has a name, a description, a diet marker (🟩 veg · 🔺 non-veg · 🟡 egg), an optional portion
+note and an optional **Signature** badge.
+
+### Page sections
+
+1. **Menu hero**: "The ARK Menu" with live counts (82 dishes, 16 categories, 4 collections), plus a
+   fan of three arch-shaped dish photos.
+2. **Collection tiles**: four photo tiles that jump to each part of the menu.
+3. **Chef's signatures**: a draggable carousel of signature dishes, each with an Add button.
+4. **Menu explorer**:
+   - A sticky toolbar with **search** (matches are highlighted), a **Veg / Non-veg filter** and
+     **category chips** that follow your scroll.
+   - A photo **banner** for each collection.
+   - For each category, an **arch photo** that stays beside its dishes on desktop.
+   - Dishes laid out like a **printed menu**, with dotted lines and an Add button.
+5. **Booking notes**: prices made for you, mix & match, welcome drink, allergies.
+
+### "My Menu" shortlist
+
+- Tapping **Add** on any dish saves it to the visitor's shortlist. It is stored in the browser
+  (`localStorage`), so it survives page reloads and works across pages.
+- A floating **My Menu tray** shows the count and veg / non-veg split. Tapping it opens a sheet with
+  the list, **Request a quote for this menu** and **Send on WhatsApp**.
+- On the Contact page the shortlist is **attached to the enquiry form automatically**, and dishes can
+  be removed there too.
+
+Code: `src/lib/selection.ts` (the store), `src/components/menu/*` (UI), `src/lib/menuEvents.ts`
+(tells the tray where each "flying dot" starts).
+
+---
+
+## 7. How enquiries work
+
+```
+Visitor fills the form ──► validated in the browser
+        │
+        ├──► WhatsApp opens with the full enquiry pre-typed  (works with zero setup)
+        │
+        └──► POST /api/enquiry ──► validated again on the server
+                                    ├── honeypot check (silently drops bots)
+                                    ├── rate limit (5 enquiries / 10 min per visitor)
+                                    └── email via Resend  OR  Web3Forms  (if a key is set)
 ```
 
-## Where to edit content
-| What | File |
+**Form fields:** name*, phone/WhatsApp*, email, event type*, event date, number of guests*, food
+preference (pure veg / non-veg / both), service style (banana leaf / buffet / delivery / not sure),
+location*, message, and the "My Menu" shortlist. Fields marked * are required.
+
+**After sending**, the visitor sees a thank-you screen with "Open WhatsApp again" and "Call" buttons.
+
+Other ways visitors can reach the business: tap-to-call links, WhatsApp links with a pre-written
+message, and `mailto:` links. All of them read from `src/lib/site.ts`.
+
+---
+
+## 8. Animations & motion
+
+The motion follows a deliberate **"Premium" personality**: slow, soft and elegant, never bouncy or
+flashy, to match a royal kitchen. Everything is built with **Motion** (`motion/react`) and a few CSS
+keyframes.
+
+### 8.1 Motion identity (`src/components/motion/tokens.ts`)
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| Signature easing | `cubic-bezier(0.22, 1, 0.36, 1)` | ~80% of all movement: a soft decelerate with no overshoot |
+| Exit easing | `cubic-bezier(0.4, 0, 1, 1)` | Things leaving the screen |
+| Durations | fast `0.25s` · base `0.55s` · slow `0.9s` | Micro-feedback · UI changes · entrances |
+| Springs | `spring` (260/30), `springSoft` (120/20), `springPop` (520/22) | Pills, sheets, button pops |
+| Entrance pattern | rise 28–32px + fade in | Every section on scroll |
+
+### 8.2 Reusable motion components
+
+| Component | File | What it does |
+| --- | --- | --- |
+| `MotionProvider` | `motion/MotionProvider.tsx` | Wraps the site, honours the device's reduce-motion setting, draws the gold scroll-progress bar |
+| `Reveal` | `ui/Reveal.tsx` | Fades content in once when it scrolls into view. Variants: `up`, `left`, `right`, `scale`, `blur` |
+| `Stagger` / `StaggerItem` | `ui/Reveal.tsx` | Reveals a group of items one after another |
+| `SplitWords` | `motion/SplitWords.tsx` | Headings rise word by word out of a mask (screen readers still hear the whole phrase) |
+| `Parallax` | `motion/Parallax.tsx` | Moves an image at a different speed from the page |
+| `CountUp` | `motion/CountUp.tsx` | Numbers count up from 0 when they come into view |
+| `Magnetic` | `motion/Magnetic.tsx` | Buttons lean gently toward the mouse pointer |
+| `Tilt` | `motion/Tilt.tsx` | Cards tilt in 3D under the mouse, with a moving gold glare |
+| `VelocityMarquee` | `motion/Marquee.tsx` | An endless ribbon that speeds up and reverses with your scroll |
+
+### 8.3 Site-wide motion
+
+| Where | What you see |
 | --- | --- |
-| Phone, WhatsApp, email, hours, service areas, social links | `src/lib/site.ts` |
-| Menu dishes (no prices) | `src/data/menu.ts` |
-| Services, process steps, promises, FAQs, **reviews** | `src/data/content.ts` |
-| Photos (currently Unsplash stock) | `src/data/images.ts` |
-| Logos | `public/brand/` |
+| **Logo intro** | On the first visit of a browser session, the crest blurs into focus, a gold line draws, the tagline fades in, and the maroon curtain slides up (about 2s). Pure CSS; shown once per session. |
+| **Page transitions** | Each page rises and fades in (`src/app/template.tsx`). |
+| **Reading progress** | A thin gold bar at the very top fills as you scroll. |
+| **Header** | Turns solid maroon after 24px. It slides away after about 60px of scrolling down and returns after about 60px up; the 60px threshold prevents flicker. The active page has a gold underline that slides between links. |
+| **Mobile menu** | Full-screen maroon panel; links slide in one after another. |
+| **Buttons** | Gold and maroon buttons have a light **sheen** that sweeps across on hover; hero and call-to-action buttons are **magnetic**. |
+| **Back to top** | Pops in after 600px; its gold ring fills with scroll progress; smooth-scrolls to the top. |
+| **Floating actions** | WhatsApp button and the mobile action bar rise in shortly after load; the WhatsApp icon has a soft pulse. |
 
-**Before launch:** the reviews in `src/data/content.ts` are samples marked `published: false`. They show
-only during local development and are hidden on the live site. Replace them with real customer reviews
-and set `published: true`.
+### 8.4 Home page
 
-To use your own photos, drop files into `public/photos/` and change the `src` values in
-`src/data/images.ts` to e.g. `/photos/wedding-01.jpg`.
+| Section | Motion |
+| --- | --- |
+| **Hero** | Heading rises word by word; the background drifts and slowly zooms as you scroll while the text lifts away and fades. The crest floats, follows the mouse for depth, and sits inside a slowly spinning ring of text (*A ROYAL KITCHEN ✦ YOU CELEBRATE, WE TAKE CARE ✦ CHENNAI*). A "Scroll" cue bobs at the bottom. |
+| **Occasions ribbon** | Drifts on its own, speeds up and reverses direction with your scroll. |
+| **Our story** | Arch photo with parallax; a second photo slides in; the "Chennai" badge floats; stats count up. |
+| **Services** | Cards rise in a staggered wave and tilt in 3D with a gold glare. |
+| **Signature dishes** | Round photos scale in; on hover a dashed gold ring spins half a turn and the photo zooms. |
+| **The ARK promise** | Icons rotate and grow on hover; a gold line draws under the card. |
+| **How it works** | A gold thread **draws itself as you scroll** (horizontal on desktop, vertical on phones); numbered circles spin in with a spring. |
+| **Gallery preview** | Photos are revealed by a **wipe** from the bottom while zooming from 130% to 100%. |
+| **Reviews** | Cards lift with a deeper shadow on hover. |
+| **Call to action** | Background parallax; magnetic quote button. |
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repository.
-2. In Vercel, **Add New → Project**, import the repo (framework is detected automatically).
-3. Add environment variables (see `.env.example`):
-   - `NEXT_PUBLIC_SITE_URL` — your domain, e.g. `https://arkcaterers.com`
-   - `WEB3FORMS_ACCESS_KEY` (free, easiest) **or** `RESEND_API_KEY` to receive enquiries by email.
-4. Deploy, then add your domain under **Settings → Domains**.
+### 8.5 Menu page
 
-Without an email key the enquiry form still works: it opens WhatsApp with the full enquiry pre-filled.
+| Element | Motion |
+| --- | --- |
+| **Menu hero** | Three arch photos **fan out** with a spring, tilt with the mouse and drift on scroll; a gold badge with spinning text spins in; counters count up. |
+| **Collection tiles** | Rise in sequence; on hover the photo zooms, the tagline slides open and the arrow rotates 45°. |
+| **Signature carousel** | Drag or flick (with gentle edge resistance) or use the arrow buttons, which glide on a spring. |
+| **Filter & chips** | The Veg / Non-veg pill and the active category chip **slide** to their new spot (shared layout animation). Chips auto-scroll to keep the current category visible. |
+| **Search** | The result count animates; matching text is highlighted; dishes that no longer match slide out and the list closes the gap smoothly. |
+| **Collection banners** | Unroll with a clip-path wipe; the photo has parallax; title, label and tagline arrive in sequence. |
+| **Dish rows** | Rise in a quick cascade; on hover a gold wash sweeps across, a gold bar grows on the left and the name nudges right. |
+| **Add button** | Press squash, the **+ spins into a ✓**, and a gold ring bursts outward. |
+| **Flying dot** | A gold dot **arcs from the dish into the My Menu tray**; the tray count pops; a toast confirms "*Dish* added to your menu". |
+| **My Menu sheet** | Springs up from the bottom (phones) or the side (desktop); items slide in and out; drag the handle down to close. |
+| **Empty search** | The crest gently rocks with a friendly message. |
+
+### 8.6 Other pages
+
+| Page | Motion |
+| --- | --- |
+| **Inner page heroes** | Title rises word by word; background parallax with a slow zoom. |
+| **Gallery** | The filter pill slides; photos re-arrange smoothly when filtering; clicking a photo **zooms it out of its tile** into the lightbox; swipe or use the arrow keys between photos, which slide left and right. |
+| **Contact form** | Missing fields make the form **shake** and error messages slide open; on success a green tick pops with a ripple. |
+| **FAQ** | Plus icons rotate into ✕ when an answer opens. |
+
+### 8.7 Accessibility of motion
+
+- **Reduce motion:** `MotionConfig reducedMotion="user"` plus CSS media queries turn off movement,
+  parallax, the marquee, floating, spinning and the logo intro for anyone who has *Reduce motion*
+  turned on in their device settings. Content still appears, just without the movement.
+- Animations only use `transform`, `opacity`, `clip-path` and `filter`, which are cheap for the
+  browser and cause no layout shift.
+- Scroll reveals run **once**, so content never disappears again as you scroll back.
+- Mouse-only effects (tilt, magnetic, emblem depth) are ignored on touch screens.
+
+### 8.8 Tuning the motion
+
+| Want to… | Change |
+| --- | --- |
+| Make everything faster or slower | `dur` and `ease` in `src/components/motion/tokens.ts` |
+| Remove the logo intro | Delete the `.intro` block in `src/app/layout.tsx` (and its CSS in `globals.css`) |
+| Change how soon reveals trigger | `viewport.margin` in `src/components/ui/Reveal.tsx` |
+| Stop the header hiding on scroll | Remove the `useMotionValueEvent` block in `src/components/layout/Header.tsx` |
+| Change ribbon speed | `baseVelocity` in `src/components/motion/Marquee.tsx` |
+| Change tilt strength | `max` prop of `<Tilt>` (degrees, default 7) |
+
+---
+
+## 9. Project structure
+
+```
+ARK-Caterers-Website/
+├─ Logo/                         Original logo artwork (source files, 4500px)
+├─ public/
+│  ├─ brand/                     Web logos (gold / maroon / ivory, full + crest)
+│  └─ pattern-arch.svg           Brand arch pattern
+├─ src/
+│  ├─ app/                       Pages (Next.js App Router)
+│  │  ├─ layout.tsx              Fonts, header, footer, intro, structured data
+│  │  ├─ template.tsx            Page transition
+│  │  ├─ globals.css             Brand tokens, utilities, intro & sheen CSS
+│  │  ├─ page.tsx                Home
+│  │  ├─ about/ services/ menu/ gallery/ reviews/ faq/ contact/
+│  │  ├─ api/enquiry/route.ts    Enquiry email endpoint
+│  │  ├─ sitemap.ts robots.ts manifest.ts not-found.tsx
+│  │  └─ icon.png apple-icon.png opengraph-image.png
+│  ├─ components/
+│  │  ├─ layout/                 Header, Footer, PageHero, FloatingActions, BackToTop
+│  │  ├─ home/                   Home page sections (also reused on other pages)
+│  │  ├─ menu/                   Menu hero, collections, carousel, explorer, tray, Add button
+│  │  ├─ gallery/                Gallery grid + lightbox
+│  │  ├─ contact/                Enquiry form
+│  │  ├─ motion/                 Motion tokens & reusable motion components
+│  │  └─ ui/                     Buttons, Reveal, headings, ornament, icons
+│  ├─ data/
+│  │  ├─ menu.ts                 All dishes & categories (no prices)
+│  │  ├─ content.ts              Services, process, promises, reviews, FAQs, event types
+│  │  └─ images.ts               Photo list & gallery
+│  └─ lib/
+│     ├─ site.ts                 Business details: phone, WhatsApp, email, areas, socials
+│     ├─ enquiry.ts              Enquiry validation & message formatting
+│     ├─ selection.ts            "My Menu" shortlist store
+│     └─ menuEvents.ts           Add-to-menu event (for the flying dot)
+├─ .env.example                  Environment variables template
+└─ next.config.ts                Next.js config (image domains, Turbopack)
+```
+
+---
+
+## 10. Editing content (no coding needed)
+
+All text lives in a few files. Open one on GitHub, click the ✏️ pencil, edit the text between the
+quotes, and commit. Vercel redeploys automatically in about a minute.
+
+| What you want to change | File | Notes |
+| --- | --- | --- |
+| Phone, WhatsApp, email, address, hours | `src/lib/site.ts` | WhatsApp number is digits only, e.g. `919710872751` |
+| Service areas | `src/lib/site.ts` → `serviceAreas` | Shown on the home page and in Google data |
+| Instagram / Facebook / YouTube | `src/lib/site.ts` → `social` | Leave `""` to hide an icon |
+| Menu dishes | `src/data/menu.ts` | Add `signature: true` for the badge; `note` for portions. **Do not add prices.** |
+| Services | `src/data/content.ts` → `services` | Title, short text, description, bullet points, photo |
+| FAQs | `src/data/content.ts` → `faqs` | Also feeds Google's FAQ data |
+| Reviews | `src/data/content.ts` → `testimonials` | Set `published: true` only on **real** reviews |
+| Event types in the form | `src/data/content.ts` → `eventTypes` | |
+| Photos | `src/data/images.ts` | See below |
+
+**Adding a dish:**
+
+```ts
+{
+  name: "Chettinad Chicken Curry",
+  description: "Chicken simmered in a roasted Chettinad masala with black pepper and curry leaves.",
+  diet: "nonveg",            // "veg" | "nonveg" | "egg"
+  note: "Serves 8–10 per kg", // optional
+  signature: true,            // optional
+},
+```
+
+**Using your own photos:** put image files in `public/photos/` (e.g. `wedding-01.jpg`), then in
+`src/data/images.ts` change a `src` to `"/photos/wedding-01.jpg"` and update its `alt` text.
+Landscape photos about 2000px wide work best.
+
+**Adding a real review:**
+
+```ts
+{ name: "Priya K.", event: "Wedding", location: "Tambaram",
+  quote: "…their words…", rating: 5, published: true },
+```
+
+---
+
+## 11. Run it locally
+
+Requirements: **Node.js 20+** (tested on Node 24) and npm.
+
+```bash
+git clone https://github.com/arkcaterers/ARK-Caterers-Website.git
+cd ARK-Caterers-Website
+npm install
+npm run dev          # http://localhost:3000
+```
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server with live reload |
+| `npm run build` | Create the production build (checks types too) |
+| `npm start` | Serve the production build |
+| `npm run lint` | Check the code with ESLint |
+
+> **Tip:** the logo intro shows once per browser session. Open a new private window to see it again.
+
+---
+
+## 12. Environment variables
+
+Copy `.env.example` to `.env.local` for local work, and add the same keys in
+**Vercel → Project → Settings → Environment Variables**.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Your live domain, e.g. `https://arkcaterers.com` (sitemap, social previews, Google data) |
+| `WEB3FORMS_ACCESS_KEY` | Option A | Free key from [web3forms.com](https://web3forms.com) to email enquiries to you. Easiest. |
+| `RESEND_API_KEY` | Option B | Key from [resend.com](https://resend.com) (needs your domain verified) |
+| `ENQUIRY_FROM_EMAIL` | with Resend | Sender, e.g. `ARK Caterers Website <website@arkcaterers.com>` |
+| `ENQUIRY_TO_EMAIL` | Optional | Where enquiries go (default `contact@arkcaterers.com`) |
+
+Set **one** of Option A or B. With neither, the form still works through WhatsApp.
+**Never commit real keys**; `.env*` files are git-ignored (except `.env.example`).
+
+---
+
+## 13. Deploy to Vercel
+
+1. Go to [vercel.com](https://vercel.com) → **Add New → Project** → import
+   `arkcaterers/ARK-Caterers-Website`. The framework (Next.js) is detected automatically.
+2. Add the environment variables from [section 12](#12-environment-variables).
+3. Click **Deploy**.
+4. Add your domain under **Settings → Domains** and follow Vercel's DNS instructions.
+5. Set `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy.
+
+From then on, **every push to `main` deploys automatically**, and every pull request gets its own
+preview link.
+
+---
+
+## 14. SEO & sharing
+
+- Unique **title and description** on every page, plus canonical URLs.
+- **`/sitemap.xml`** and **`/robots.txt`**, generated automatically (`/api/` is excluded from crawling).
+- **Structured data**: `FoodEstablishment` (name, phone, email, cuisines, service areas) on every
+  page and `FAQPage` on the FAQ page, which helps Google show rich results.
+- **Social share image** (`opengraph-image.png`): the ARK logo on Deep Maroon when the link is
+  shared on WhatsApp, Facebook and others.
+- **Web app manifest** and icons, so the site can be added to a phone's home screen in brand colours.
+- Keywords target searches such as *caterers in Chennai*, *wedding catering Chennai*,
+  *South Indian catering* and *biryani catering Chennai*.
+
+After launch, add the site to **Google Search Console** and submit `https://<your-domain>/sitemap.xml`,
+and link the website from the **Google Business Profile**.
+
+---
+
+## 15. Accessibility & performance
+
+**Accessibility**
+- Semantic landmarks, a "Skip to content" link, one `h1` per page.
+- All controls are reachable by keyboard; `Esc` closes the menu sheet and the lightbox; arrow keys
+  move through gallery photos.
+- Form fields have labels; errors are linked to their fields with `aria-describedby`, and focus moves
+  to the first field that needs attention.
+- Veg / non-veg / egg markers have text labels for screen readers.
+- Gold text on ivory uses the darker `gold-deep` shade for readable contrast.
+- Motion respects *Reduce motion* (see [8.7](#87-accessibility-of-motion)).
+
+**Performance**
+- All pages are **pre-rendered as static HTML**; only `/api/enquiry` runs on the server.
+- `next/image` serves responsive **AVIF / WebP** images with lazy loading.
+- Fonts are self-hosted with `next/font` (no flash, no layout shift).
+- Animations are GPU-friendly (`transform` / `opacity`) and scroll listeners are passive.
+
+---
+
+## 16. Before-launch checklist
+
+- [ ] Replace the **sample reviews** with real ones and set `published: true`
+      (`src/data/content.ts`). Unpublished samples are hidden on the live site.
+- [ ] Confirm **opening hours** and **service areas** in `src/lib/site.ts`. They are placeholders.
+- [ ] Add a **street address** if you want one shown (`addressLine` in `src/lib/site.ts`).
+- [ ] Replace the **stock photos** with real event and food photos (`src/data/images.ts`).
+- [ ] Add **Instagram / Facebook / YouTube** links (`src/lib/site.ts` → `social`).
+- [ ] Review all **copy** (story, services, promises, FAQs) for accuracy.
+- [ ] Set `NEXT_PUBLIC_SITE_URL` and an **email key** in Vercel.
+- [ ] Send a **test enquiry** and confirm both WhatsApp and email arrive.
+- [ ] Connect the **domain** and submit the sitemap to Google Search Console.
+
+---
+
+## 17. Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Enquiry emails don't arrive | Check that `WEB3FORMS_ACCESS_KEY` (or `RESEND_API_KEY`) is set in Vercel, then redeploy. With Resend, make sure the sender domain is verified. Check Vercel → Logs for "Enquiry email failed". |
+| WhatsApp doesn't open after sending | The browser may have blocked the pop-up. The thank-you screen has an **Open WhatsApp again** button. |
+| Images don't load | Remote images must come from `images.unsplash.com` (allowed in `next.config.ts`), or be placed in `public/`. |
+| The logo intro doesn't show | It shows once per browser session, and never when *Reduce motion* is on. |
+| "My Menu" is empty on another device | The shortlist is saved in each visitor's own browser, by design. |
+| Changes don't show on the live site | Check the deployment status in Vercel, then hard-refresh (Ctrl + Shift + R). |
+| Build fails | Run `npm run build` locally to see the error; most often it's a missing comma or quote in a data file. |
+
+---
+
+## 18. Credits
+
+- **Brand identity, logo and menu:** ARK Caterers.
+- **Placeholder photography:** [Unsplash](https://unsplash.com), free to use under the Unsplash
+  License. To be replaced with ARK's own photos.
+- **Icons:** [Lucide](https://lucide.dev).
+- **Fonts:** Cormorant Garamond, Plus Jakarta Sans and Cinzel via Google Fonts.
+- **Motion:** [Motion](https://motion.dev) for React.
+
+---
+
+<div align="center">
+
+**ARK Caterers** · Chennai, Tamil Nadu · +91 97108 72751 · contact@arkcaterers.com
+
+*You Celebrate, We Take Care.*
+
+© ARK Caterers. All rights reserved.
+
+</div>
