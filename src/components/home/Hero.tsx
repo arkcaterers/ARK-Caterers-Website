@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight, ChevronDown, Leaf, Star, UtensilsCrossed } from "lucide-react";
-import { img } from "@/data/images";
 import { site } from "@/lib/site";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -21,8 +20,8 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // Scroll: background drifts down & zooms, content lifts away and fades
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.18]);
+  const patternY = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const glowY = useTransform(scrollYProgress, [0, 1], [0, -120]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -120]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
@@ -33,6 +32,9 @@ export function Hero() {
   const ey = useSpring(useTransform(my, [-1, 1], [-14, 14]), { stiffness: 80, damping: 18 });
   const ringX = useSpring(useTransform(mx, [-1, 1], [10, -10]), { stiffness: 60, damping: 18 });
   const ringY = useSpring(useTransform(my, [-1, 1], [8, -8]), { stiffness: 60, damping: 18 });
+  // Background gold light drifts gently opposite the pointer
+  const gx = useSpring(useTransform(mx, [-1, 1], [40, -40]), { stiffness: 40, damping: 20 });
+  const gy = useSpring(useTransform(my, [-1, 1], [30, -30]), { stiffness: 40, damping: 20 });
 
   return (
     <section
@@ -44,11 +46,29 @@ export function Hero() {
       }}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-maroon text-ivory"
     >
-      <motion.div className="absolute inset-0 -z-20" style={{ y: bgY, scale: bgScale }}>
-        <Image src={img.bananaLeaf.src + "&w=2400"} alt={img.bananaLeaf.alt} fill priority sizes="100vw" className="object-cover" />
+      {/* ---------- Pure-brand background (no photo) ---------- */}
+      {/* base: deep maroon with a warmer burgundy centre */}
+      <div
+        className="absolute inset-0 -z-30 bg-[radial-gradient(120%_90%_at_70%_45%,#721C2A_0%,#4A121C_45%,#340C14_100%)]"
+        aria-hidden
+      />
+      {/* gold arch pattern from the business card, drifting slowly on scroll */}
+      <motion.div className="pattern-arch absolute -inset-y-40 inset-x-0 -z-20 opacity-[0.11]" style={{ y: patternY }} aria-hidden />
+      {/* soft gold light behind the crest + a warm glow on the left, both breathing */}
+      <motion.div className="absolute inset-0 -z-20" style={{ x: gx, y: gy }} aria-hidden>
+        <motion.div style={{ y: glowY }} className="absolute inset-0">
+          <div className="hero-glow absolute right-[-8%] top-[12%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(184,147,82,.32)_0%,rgba(184,147,82,0)_65%)]" />
+          <div className="hero-glow-slow absolute -left-[12%] bottom-[-18%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(114,28,42,.9)_0%,rgba(114,28,42,0)_70%)]" />
+        </motion.div>
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(52,12,20,.96)_0%,rgba(74,18,28,.88)_45%,rgba(74,18,28,.35)_100%)]" aria-hidden />
-      <div className="pattern-arch absolute inset-y-0 left-0 -z-10 w-1/2 opacity-[0.07]" aria-hidden />
+      {/* fine gold frame lines */}
+      <div className="pointer-events-none absolute inset-4 -z-10 rounded-[28px] border border-gold/15 sm:inset-6" aria-hidden />
+      {/* vignette so text stays crisp */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(140%_100%_at_50%_40%,transparent_55%,rgba(30,6,11,.65)_100%)]" aria-hidden />
+      {/* large faint crest watermark (visible mainly on phones, where the big crest is hidden) */}
+      <div className="pointer-events-none absolute -right-24 bottom-16 -z-10 w-[420px] opacity-[0.07] lg:hidden" aria-hidden>
+        <Image src="/brand/submark-gold.png" alt="" width={420} height={392} className="animate-spin-slow h-auto w-full [animation-duration:120s]" />
+      </div>
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
