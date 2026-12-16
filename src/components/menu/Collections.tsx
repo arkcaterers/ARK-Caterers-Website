@@ -10,7 +10,7 @@ import { ease } from "@/components/motion/tokens";
 /** Four big tiles that jump to each section of the menu. */
 export function Collections() {
   return (
-    <section aria-label="Menu collections" className="relative z-10 mx-auto -mt-10 max-w-7xl px-5 lg:-mt-14 lg:px-8">
+    <section aria-label="Menu collections" className="relative z-10 mx-auto -mt-8 max-w-7xl px-5 lg:-mt-14 lg:px-8">
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
         {menuGroups.map((g, i) => {
           const count = menu.filter((c) => c.group === g.id).reduce((n, c) => n + c.dishes.length, 0);

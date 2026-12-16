@@ -13,15 +13,15 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { ease } from "@/components/motion/tokens";
 
 const fan = [
-  { image: img.biryaniDark, rotate: -14, x: -150, y: 30, z: 1 },
+  { image: img.biryaniDark, rotate: -12, x: -62, y: 30, z: 1 },
   { image: img.tamilThali, rotate: 0, x: 0, y: -10, z: 3 },
-  { image: img.gulabJamun, rotate: 13, x: 150, y: 34, z: 2 },
+  { image: img.gulabJamun, rotate: 12, x: 62, y: 34, z: 2 },
 ];
 
 export function MenuHero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const fanY = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const fanY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -36,12 +36,12 @@ export function MenuHero() {
         mx.set((e.clientX / window.innerWidth) * 2 - 1);
         my.set((e.clientY / window.innerHeight) * 2 - 1);
       }}
-      className="relative isolate overflow-hidden bg-maroon pb-20 pt-36 text-ivory lg:pb-28 lg:pt-44"
+      className="relative isolate overflow-hidden bg-maroon pb-28 pt-36 text-ivory lg:pb-28 lg:pt-44"
     >
       <div className="pattern-arch absolute inset-0 -z-10 opacity-[0.07]" aria-hidden />
       <div className="absolute -right-40 top-10 -z-10 h-[620px] w-[620px] rounded-full bg-burgundy/60 blur-3xl" aria-hidden />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-[1.05fr_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_1fr] lg:px-8">
         <motion.div style={{ y: textY }}>
           <motion.nav
             aria-label="Breadcrumb"
@@ -106,14 +106,14 @@ export function MenuHero() {
         </motion.div>
 
         {/* Fanned dish cards */}
-        <motion.div className="relative mx-auto h-[360px] w-full max-w-[520px] sm:h-[440px]" style={{ y: fanY, rotateX: rx, rotateY: ry, transformPerspective: 1200 }}>
+        <motion.div className="relative mx-auto h-[300px] w-full max-w-[520px] sm:h-[440px]" style={{ y: fanY, rotateX: rx, rotateY: ry, transformPerspective: 1200 }}>
           {fan.map((f, i) => (
             <motion.div
               key={i}
-              className="absolute left-1/2 top-1/2 w-[46%] sm:w-[48%]"
+              className="absolute left-1/2 top-1/2 w-[40%] sm:w-[46%] lg:w-[48%]"
               style={{ zIndex: f.z }}
               initial={{ x: "-50%", y: "-40%", rotate: 0, opacity: 0, scale: 0.85 }}
-              animate={{ x: `calc(-50% + ${f.x}px)`, y: `calc(-50% + ${f.y}px)`, rotate: f.rotate, opacity: 1, scale: 1 }}
+              animate={{ x: `${-50 + f.x}%`, y: `calc(-50% + ${f.y}px)`, rotate: f.rotate, opacity: 1, scale: 1 }}
               transition={{ type: "spring", stiffness: 90, damping: 15, delay: 0.5 + i * 0.12 }}
               whileHover={{ scale: 1.06, rotate: 0, zIndex: 5, transition: { type: "spring", stiffness: 260, damping: 20 } }}
             >
@@ -123,7 +123,7 @@ export function MenuHero() {
             </motion.div>
           ))}
           <motion.div
-            className="absolute -bottom-2 right-2 z-10 flex h-28 w-28 items-center justify-center rounded-full bg-gold text-center text-maroon-950 shadow-xl sm:right-6"
+            className="absolute -bottom-4 right-0 z-10 flex h-24 w-24 sm:-bottom-2 sm:right-6 sm:h-28 sm:w-28 items-center justify-center rounded-full bg-gold text-center text-maroon-950 shadow-xl"
             initial={{ scale: 0, rotate: -120 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{ type: "spring", stiffness: 200, damping: 14, delay: 1.1 }}
@@ -136,7 +136,7 @@ export function MenuHero() {
                 <textPath href="#badge">NO FIXED PACKAGES ✦ MADE FOR YOU ✦</textPath>
               </text>
             </svg>
-            <span className="font-display text-3xl font-semibold leading-none">{dishCount}+</span>
+            <span className="font-display text-2xl font-semibold leading-none sm:text-3xl">{dishCount}+</span>
           </motion.div>
         </motion.div>
       </div>
