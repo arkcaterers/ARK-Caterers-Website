@@ -194,17 +194,25 @@ note and an optional **Signature** badge.
 
 ### Page sections
 
-1. **Menu hero**: "The ARK Menu" with live counts (82 dishes, 16 categories, 4 collections), plus a
-   fan of three arch-shaped dish photos.
-2. **Collection tiles**: four photo tiles that jump to each part of the menu.
-3. **Chef's signatures**: a draggable carousel of signature dishes, each with an Add button.
-4. **Menu explorer**:
-   - A sticky toolbar with **search** (matches are highlighted), a **Veg / Non-veg filter** and
-     **category chips** that follow your scroll.
-   - A photo **banner** for each collection.
-   - For each category, an **arch photo** that stays beside its dishes on desktop.
-   - Dishes laid out like a **printed menu**, with dotted lines and an Add button.
-5. **Booking notes**: prices made for you, mix & match, welcome drink, allergies.
+The page is designed **mobile first**: every layout starts from a phone and grows for tablets and
+desktops.
+
+1. **Menu hero**: crest, "Our Menu", live dish and category counts, a **search card** that jumps into
+   the explorer and focuses its search box, and four **story-style collection circles** (gold ring)
+   that jump to each part of the menu.
+2. **Chef's signatures**: a swipeable row of signature dishes (native scroll-snap on phones; arrow
+   buttons on desktop), each with an Add button.
+3. **Menu explorer**:
+   - A sticky toolbar with **search** (matches are highlighted), a **Veg / Non-veg filter** (symbols
+     only on phones) and **category chips** that follow your scroll.
+   - A numbered **collection header** (01–04) with a maroon rule.
+   - For each category, a **photo banner** with the title, intro and dish count. On desktop it
+     becomes a tall card that stays beside its dishes.
+   - Each dish is a **card** with its diet mark, name, description (two lines on phones, with a
+     **More** toggle), tags and a round **+** button. Cards sit in one column on phones and two on
+     wider screens.
+4. **Good to know**: prices made for you, mix & match, welcome drink, allergies (a swipeable row on
+   phones, a grid on desktop).
 
 ### "My Menu" shortlist
 
@@ -306,13 +314,13 @@ keyframes.
 
 | Element | Motion |
 | --- | --- |
-| **Menu hero** | Three arch photos **fan out** with a spring, tilt with the mouse and drift on scroll; a gold badge with spinning text spins in; counters count up. |
-| **Collection tiles** | Rise in sequence; on hover the photo zooms, the tagline slides open and the arrow rotates 45°. |
-| **Signature carousel** | Drag or flick (with gentle edge resistance) or use the arrow buttons, which glide on a spring. |
+| **Menu hero** | The crest springs in with a small turn, the title arrives word by word, the search card rises, and the four collection circles rise in sequence. |
+| **Signature row** | Cards slide in from the right as they scroll into view; swipe snaps card by card; arrow buttons glide smoothly on desktop. |
 | **Filter & chips** | The Veg / Non-veg pill and the active category chip **slide** to their new spot (shared layout animation). Chips auto-scroll to keep the current category visible. |
 | **Search** | The result count animates; matching text is highlighted; dishes that no longer match slide out and the list closes the gap smoothly. |
-| **Collection banners** | Unroll with a clip-path wipe; the photo has parallax; title, label and tagline arrive in sequence. |
-| **Dish rows** | Rise in a quick cascade; on hover a gold wash sweeps across, a gold bar grows on the left and the name nudges right. |
+| **Collection headers** | Rise into place as they scroll into view. |
+| **Category banners** | Rise and settle from a slight zoom. |
+| **Dish cards** | Rise in a quick cascade; on hover the gold ring brightens and a soft shadow appears; **More** rotates its arrow as the description opens. |
 | **Add button** | Press squash, the **+ spins into a ✓**, and a gold ring bursts outward. |
 | **Flying dot** | A gold dot **arcs from the dish into the My Menu tray**; the tray count pops; a toast confirms "*Dish* added to your menu". |
 | **My Menu sheet** | Springs up from the bottom (phones) or the side (desktop); items slide in and out; drag the handle down to close. |
@@ -371,7 +379,7 @@ ARK-Caterers-Website/
 │  ├─ components/
 │  │  ├─ layout/                 Header, Footer, PageHero, FloatingActions, BackToTop
 │  │  ├─ home/                   Home page sections (also reused on other pages)
-│  │  ├─ menu/                   Menu hero, collections, carousel, explorer, tray, Add button
+│  │  ├─ menu/                   Menu hero, signature row, explorer, tray, Add button
 │  │  ├─ gallery/                Gallery grid + lightbox
 │  │  ├─ contact/                Enquiry form
 │  │  ├─ motion/                 Motion tokens & reusable motion components

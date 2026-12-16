@@ -6,7 +6,7 @@ import type { Diet } from "@/data/menu";
 import { useSelection } from "@/lib/selection";
 import { announceAdd } from "@/lib/menuEvents";
 
-type Props = { id: string; name: string; category: string; diet: Diet; tone?: "light" | "dark"; size?: "sm" | "md" };
+type Props = { id: string; name: string; category: string; diet: Diet; tone?: "light" | "dark"; size?: "sm" | "md" | "icon" };
 
 /** Add/remove a dish from "My Menu", with a pop, a ring burst and an icon morph. */
 export function AddButton({ id, name, category, diet, tone = "light", size = "md" }: Props) {
@@ -27,7 +27,7 @@ export function AddButton({ id, name, category, diet, tone = "light", size = "md
       aria-pressed={picked}
       aria-label={picked ? `Remove ${name} from my menu` : `Add ${name} to my menu`}
       className={`relative inline-flex shrink-0 items-center gap-1.5 overflow-visible rounded-full font-semibold transition-colors duration-300 ${
-        size === "sm" ? "h-8 px-3 text-[0.7rem]" : "h-9 px-3.5 text-[0.72rem] sm:h-10 sm:px-4 sm:text-xs"
+        size === "sm" ? "h-8 px-3 text-[0.7rem]" : size === "icon" ? "h-10 w-10 justify-center text-xs md:w-auto md:px-4" : "h-9 px-3.5 text-[0.72rem] sm:h-10 sm:px-4 sm:text-xs"
       } ${
         picked
           ? "bg-maroon text-ivory ring-1 ring-maroon"
@@ -60,7 +60,7 @@ export function AddButton({ id, name, category, diet, tone = "light", size = "md
           )}
         </AnimatePresence>
       </span>
-      <span className="relative">{picked ? "Added" : "Add"}</span>
+      <span className={`relative ${size === "icon" ? "sr-only md:not-sr-only" : ""}`}>{picked ? "Added" : "Add"}</span>
     </motion.button>
   );
 }
