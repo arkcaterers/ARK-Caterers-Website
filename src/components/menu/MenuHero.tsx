@@ -1,5 +1,6 @@
 "use client";
 
+import { smoothScrollTo } from "@/components/motion/SmoothScroll";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -12,7 +13,8 @@ import { ease } from "@/components/motion/tokens";
 /** Jump to the explorer and put the cursor in its search box. */
 function focusSearch() {
   const box = document.getElementById("menu-search") as HTMLInputElement | null;
-  document.getElementById("explore")?.scrollIntoView({ behavior: "smooth" });
+  const el = document.getElementById("explore");
+  if (el) smoothScrollTo(el);
   window.setTimeout(() => box?.focus({ preventScroll: true }), 650);
 }
 

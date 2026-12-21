@@ -185,7 +185,7 @@ export function MyMenuTray() {
                   </button>
                 </div>
               </div>
-              <ul className="flex-1 overflow-y-auto px-6 py-2">
+              <ul data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain px-6 py-2">
                 <AnimatePresence initial={false}>
                   {selection.items.map((d) => (
                     <motion.li

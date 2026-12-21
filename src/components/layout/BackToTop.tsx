@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { smoothScrollTo } from "@/components/motion/SmoothScroll";
 
 /**
  * Round "back to top" button. Appears after scrolling down a bit; the gold
@@ -22,7 +23,7 @@ export function BackToTop() {
         <motion.button
           type="button"
           aria-label="Back to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
+          onClick={() => smoothScrollTo(0, { immediate: !!reduce })}
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}

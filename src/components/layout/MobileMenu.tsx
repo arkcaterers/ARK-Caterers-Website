@@ -52,6 +52,7 @@ export function MobileMenu() {
       {open ? (
         <motion.div
           id="mobile-menu"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"

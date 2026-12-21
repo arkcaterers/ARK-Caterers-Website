@@ -68,7 +68,8 @@
   html[data-header="hidden"] {
     --header-offset: 0px;
   }
-  html {
+  /* native smooth scrolling is the fallback; Lenis takes over when it runs */
+  html:not(.lenis) {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }

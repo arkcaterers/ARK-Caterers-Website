@@ -7,6 +7,7 @@ import { BackToTop } from "@/components/layout/BackToTop";
 import { site } from "@/lib/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Cursor } from "@/components/motion/Cursor";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import Image from "next/image";
 import "./globals.css";
 
@@ -113,6 +114,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <FloatingActions />
           <BackToTop />
           <Cursor />
+          <SmoothScroll />
         </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
