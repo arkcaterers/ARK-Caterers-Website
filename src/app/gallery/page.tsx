@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { img } from "@/data/images";
 import { PageHero } from "@/components/layout/PageHero";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { CtaBand } from "@/components/home/CtaBand";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photos of feasts, biryani, tiffin, grills and sweets from the ARK Caterers kitchen.",
+  description: "ARK Caterers posters and photos: chicken and mutton biriyani on the banana leaf, wedding feasts and our serving team.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -17,8 +16,8 @@ export default function GalleryPage() {
         crumb="Gallery"
         eyebrow="A feast for the eyes"
         title="Gallery"
-        intro="Plates, spreads and celebrations from our kitchen."
-        image={img.appamThali}
+        intro="Biriyani on the leaf, celebrations and our posters. You celebrate, we take care."
+        image={{ src: "/gallery/banquet-feast.webp", alt: "" }}
       />
       <section className="py-20 lg:py-24">
         <GalleryGrid />

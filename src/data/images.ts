@@ -36,28 +36,3 @@ export const img = {
 } as const;
 
 export type ImageKey = keyof typeof img;
-
-export type GalleryCategory = "Weddings" | "Feasts" | "Biryani" | "Tiffin" | "Grills" | "Sweets";
-
-export const gallery: { key: keyof typeof img; category: GalleryCategory; tall?: boolean }[] = [
-  { key: "bananaLeaf", category: "Feasts", tall: true },
-  { key: "buffet", category: "Weddings" },
-  { key: "biryaniServe", category: "Biryani" },
-  { key: "tiffinSpread", category: "Tiffin", tall: true },
-  { key: "tamilThali", category: "Feasts" },
-  { key: "tandoori", category: "Grills", tall: true },
-  { key: "sadhya", category: "Weddings" },
-  { key: "biryaniDark", category: "Biryani" },
-  { key: "sweets", category: "Sweets", tall: true },
-  { key: "appamThali", category: "Feasts", tall: true },
-  { key: "buffetSpread", category: "Weddings" },
-  { key: "idliSambar", category: "Tiffin" },
-  { key: "biryaniSpoon", category: "Biryani", tall: true },
-  { key: "grill", category: "Grills" },
-  { key: "gulabJamun", category: "Sweets", tall: true },
-  { key: "chafingDishes", category: "Weddings", tall: true },
-  { key: "dosa", category: "Tiffin" },
-  { key: "biryaniBowl", category: "Biryani" },
-  { key: "appamSpread", category: "Feasts" },
-  { key: "idliChutney", category: "Tiffin" },
-];

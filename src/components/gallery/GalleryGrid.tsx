@@ -4,10 +4,10 @@ import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import { gallery, img, type GalleryCategory } from "@/data/images";
+import { gallery, galleryCategories, type GalleryCategory } from "@/data/gallery";
 import { ease } from "@/components/motion/tokens";
 
-const categories: ("All" | GalleryCategory)[] = ["All", "Weddings", "Feasts", "Biryani", "Tiffin", "Grills", "Sweets"];
+const categories: ("All" | GalleryCategory)[] = ["All", ...galleryCategories];
 
 export function GalleryGrid() {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
@@ -67,10 +67,9 @@ export function GalleryGrid() {
       <motion.ul layout className="mt-12 grid grid-flow-dense auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {items.map((g, i) => {
-            const photo = img[g.key];
             return (
               <motion.li
-                key={g.key}
+                key={g.id}
                 layout
                 className={g.tall ? "sm:row-span-2" : ""}
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -82,21 +81,21 @@ export function GalleryGrid() {
                   type="button"
                   onClick={() => setOpen(i)}
                   className="group relative block h-full w-full overflow-hidden rounded-2xl"
-                  aria-label={`Open photo: ${photo.alt}`}
+                  aria-label={`Open photo: ${g.alt}`}
                 >
-                  <motion.div layoutId={`photo-${g.key}`} className="absolute inset-0">
+                  <motion.div layoutId={`photo-${g.id}`} className="absolute inset-0">
                     <Image
-                      src={photo.src + "&w=900"}
-                      alt={photo.alt}
+                      src={g.src}
+                      alt={g.alt}
                       fill
                       sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                      className="object-cover transition duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
+                      className={`object-cover ${g.category === "Posters" ? "object-top" : ""} transition duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110`}
                     />
                   </motion.div>
                   <div className="theme-keep absolute inset-0 flex items-end justify-between bg-gradient-to-t from-maroon-950/85 via-maroon/10 to-transparent p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span className="translate-y-3 text-left transition duration-500 group-hover:translate-y-0">
                       <span className="eyebrow block text-[0.6rem] text-gold">{g.category}</span>
-                      <span className="mt-1 block font-display text-xl text-ivory">{photo.alt}</span>
+                      <span className="mt-1 line-clamp-2 block font-display text-lg leading-snug text-ivory">{g.alt}</span>
                     </span>
                     <span className="flex h-10 w-10 shrink-0 scale-50 items-center justify-center rounded-full bg-gold text-maroon-950 transition duration-500 group-hover:scale-100">
                       <Expand className="h-4 w-4" aria-hidden />
@@ -114,7 +113,7 @@ export function GalleryGrid() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={img[current.key].alt}
+            aria-label={current.alt}
             className="fixed inset-0 z-[70] flex items-center justify-center p-4"
             initial={{ opacity: 1 }}
             exit={{ opacity: 1 }}
@@ -131,8 +130,8 @@ export function GalleryGrid() {
             <figure className="relative z-10 flex w-full max-w-5xl flex-col items-center">
               <AnimatePresence mode="popLayout" custom={dir} initial={false}>
                 <motion.div
-                  key={current.key}
-                  layoutId={`photo-${current.key}`}
+                  key={current.id}
+                  layoutId={`photo-${current.id}`}
                   className="relative h-[70vh] w-full overflow-hidden rounded-2xl"
                   custom={dir}
                   variants={{
@@ -152,17 +151,17 @@ export function GalleryGrid() {
                     else if (info.offset.x > 80) step(-1);
                   }}
                 >
-                  <Image src={img[current.key].src + "&w=2000"} alt={img[current.key].alt} fill sizes="100vw" className="pointer-events-none object-contain" draggable={false} />
+                  <Image src={current.src} alt={current.alt} fill sizes="100vw" className="pointer-events-none object-contain" draggable={false} />
                 </motion.div>
               </AnimatePresence>
               <motion.figcaption
-                key={`cap-${current.key}`}
+                key={`cap-${current.id}`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="mt-4 text-center text-sm text-ivory/80"
               >
                 <span className="eyebrow mr-2 text-[0.6rem] text-gold">{current.category}</span>
-                {img[current.key].alt}
+                {current.alt}
                 <span className="ml-3 text-ivory/50">
                   {(open ?? 0) + 1} / {items.length}
                 </span>

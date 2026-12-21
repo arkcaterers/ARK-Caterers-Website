@@ -10,7 +10,7 @@ export function AboutIntro() {
   const stats = [
     { value: `${Math.floor(dishCount / 10) * 10}+`, label: "Dishes to choose from" },
     { value: "100%", label: "Served on fresh banana leaf" },
-    { value: "100+", label: "Guests: ice cream on us" },
+    { value: "200+", label: "Guests: ice cream on us" },
     { value: "Fresh", label: "Cooked on the day, never reheated" },
   ];
   return (
