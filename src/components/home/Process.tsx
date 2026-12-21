@@ -1,54 +1,76 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { processSteps } from "@/data/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ease } from "@/components/motion/tokens";
+import { ProcessArt } from "./ProcessArt";
 
-export function Process() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 55%"] });
-  const line = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
-  const lineH = useTransform(line, [0, 1], ["0%", "100%"]);
+/** accent colour for each card's illustration (maroon on the gold card) */
+const accents = ["#ba914f", "#ba914f", "#4a121d", "#ba914f"];
+
+const tones = [
+  "bg-ivory text-maroon",
+  "bg-sand text-maroon",
+  "bg-gold text-maroon-950",
+  "bg-maroon text-ivory",
+];
+
+function StepCard({ i, total, progress }: { i: number; total: number; progress: MotionValue<number> }) {
+  const step = processSteps[i];
+  // as later cards arrive, earlier ones shrink back and dim slightly
+  const start = i / total;
+  const scale = useTransform(progress, [start, 1], [1, 1 - (total - i) * 0.045]);
+  const brightness = useTransform(progress, [start, 1], [1, 1 - (total - 1 - i) * 0.08]);
+  const filter = useTransform(brightness, (b) => `brightness(${b})`);
 
   return (
-    <section className="relative overflow-hidden bg-leaf py-24 text-ivory lg:py-32">
-      <div className="pattern-arch absolute inset-0 opacity-[0.07]" aria-hidden />
-      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading dark eyebrow="How it works" title="From first call to the last plate" />
-        <div ref={ref} className="relative mt-16">
-          {/* the gold thread draws itself as you scroll */}
-          <div className="absolute left-0 right-0 top-8 hidden h-px bg-gold/20 lg:block" aria-hidden />
-          <motion.div className="absolute left-0 top-8 hidden h-px origin-left bg-gold lg:block" style={{ scaleX: line, right: 0 }} aria-hidden />
-          <div className="absolute bottom-0 left-8 top-0 w-px bg-gold/20 lg:hidden" aria-hidden />
-          <motion.div className="absolute left-8 top-0 w-px bg-gold lg:hidden" style={{ height: lineH }} aria-hidden />
+    <div className="sticky h-[62vh] min-h-[22rem] lg:h-[66vh]" style={{ top: `calc(6.5rem + ${i * 1.6}rem)` }}>
+      <motion.article
+        style={{ scale, filter }}
+        className={`relative flex h-[88%] origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-7 shadow-[0_-20px_50px_-30px_rgba(43,10,17,.55)] ring-1 ring-maroon/10 sm:p-10 lg:p-14 ${tones[i % tones.length]}`}
+      >
+        <div className="flex items-start justify-between gap-6">
+          <span className="text-xs font-extrabold uppercase tracking-[0.24em] opacity-60">Step {i + 1} of {total}</span>
+          <span className="font-display text-[3.6rem] font-medium italic leading-[0.8] opacity-90 sm:text-[6rem] lg:text-[7.5rem]">
+            0{i + 1}
+          </span>
+        </div>
+        <div className="-mt-6 flex min-h-0 flex-1 items-center py-3 sm:-mt-10 lg:-mt-16">
+          <div className="h-full max-h-[9.5rem] w-full sm:max-h-[12rem] lg:max-h-[15rem]">
+            <ProcessArt step={i} accent={accents[i]} />
+          </div>
+        </div>
+        <div>
+          <h3 className="max-w-xl text-4xl leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">{step.title}</h3>
+          <p className="mt-4 max-w-lg text-base leading-relaxed opacity-75 sm:text-lg">{step.text}</p>
+        </div>
+      </motion.article>
+    </div>
+  );
+}
 
-          <ol className="relative grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-            {processSteps.map((step, i) => (
-              <motion.li
-                key={step.title}
-                className="relative pl-24 lg:pl-0"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                transition={{ duration: 0.8, ease, delay: i * 0.12 }}
-              >
-                <motion.span
-                  className="absolute left-0 top-0 flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-leaf font-display text-3xl text-gold lg:relative"
-                  initial={{ scale: 0.4, rotate: -90 }}
-                  whileInView={{ scale: 1, rotate: 0 }}
-                  viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                  transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 + i * 0.12 }}
-                  whileHover={{ scale: 1.08, backgroundColor: "#B89352", color: "#340C14" }}
-                >
-                  {i + 1}
-                </motion.span>
-                <h3 className="text-2xl lg:mt-6">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-ivory/75">{step.text}</p>
-              </motion.li>
-            ))}
-          </ol>
+/** "How it works": the step cards stack on top of each other as you scroll. */
+export function Process() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const total = processSteps.length;
+
+  return (
+    <section className="relative bg-cream py-24 lg:py-36">
+      <div className="mx-auto grid max-w-[1500px] gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+            <SectionHeading align="left" index="05" eyebrow="How it works" title="From first call to the last leaf." />
+            <p className="mt-6 max-w-sm text-ember-soft">
+              Four simple steps. We usually send your menu and quote within a few hours.
+            </p>
+          </div>
+        </div>
+        <div ref={ref} className="lg:col-span-8">
+          {processSteps.map((_, i) => (
+            <StepCard key={i} i={i} total={total} progress={scrollYProgress} />
+          ))}
         </div>
       </div>
     </section>

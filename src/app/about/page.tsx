@@ -81,12 +81,11 @@ export default function AboutPage() {
       </section>
 
       <section className="relative overflow-hidden bg-maroon py-24 text-ivory lg:py-32">
-        <div className="pattern-arch absolute inset-0 opacity-[0.06]" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading dark eyebrow="Our emblem" title="What the crest stands for" />
           <div className="mt-16 grid items-center gap-14 lg:grid-cols-[1fr_1.3fr]">
             <Reveal className="flex justify-center">
-              <Image src="/brand/submark-gold.png" alt="ARK Caterers crest" width={420} height={392} className="h-auto w-72 lg:w-96" />
+              <Image src="/brand/crest-gold.svg" alt="ARK Caterers crest" width={420} height={392} className="h-auto w-72 lg:w-96" />
             </Reveal>
             <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
               {values.map((v, i) => (

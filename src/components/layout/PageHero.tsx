@@ -20,7 +20,6 @@ export function PageHero({ eyebrow, title, intro, image, crumb }: Props) {
         <Image src={image.src + "&w=1920"} alt="" fill priority sizes="100vw" className="animate-slow-zoom object-cover" />
       </Parallax>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-maroon-950/85 via-maroon/80 to-maroon/95" aria-hidden />
-      <div className="pattern-arch absolute inset-0 -z-10 opacity-[0.06]" aria-hidden />
       <div className="mx-auto max-w-4xl px-5 text-center">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-center gap-1.5 text-xs text-ivory/70">
           <Link href="/" className="hover:text-gold">Home</Link>

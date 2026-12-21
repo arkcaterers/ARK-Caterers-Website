@@ -23,7 +23,6 @@ function focusSearch() {
 export function MenuHero() {
   return (
     <section className="relative isolate overflow-hidden bg-maroon pb-10 pt-24 text-ivory md:pb-16 md:pt-36">
-      <div className="pattern-arch absolute inset-0 -z-10 opacity-[0.08]" aria-hidden />
       <div className="hero-glow-slow absolute left-1/2 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-burgundy/70 blur-3xl md:h-[620px] md:w-[620px]" aria-hidden />
 
       <div className="mx-auto max-w-3xl px-5 text-center">
@@ -45,7 +44,7 @@ export function MenuHero() {
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 160, damping: 16, delay: 0.15 }}
         >
-          <Image src="/brand/submark-gold.png" alt="" width={64} height={60} priority />
+          <Image src="/brand/crest-gold.svg" alt="" width={64} height={60} priority />
         </motion.div>
 
         <h1 className="mt-4 text-[2.9rem] leading-[0.95] md:text-7xl">

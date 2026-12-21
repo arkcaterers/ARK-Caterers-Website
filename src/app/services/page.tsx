@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Ornament } from "@/components/ui/Ornament";
 import { Reveal } from "@/components/ui/Reveal";
 import { Process } from "@/components/home/Process";
+import { StickyBar } from "@/components/ui/StickyBar";
 import { CtaBand } from "@/components/home/CtaBand";
 
 export const metadata: Metadata = {
@@ -28,17 +29,17 @@ export default function ServicesPage() {
         image={img.buffet}
       />
 
-      <nav aria-label="Services" className="sticky top-20 z-30 border-b border-gold/30 bg-ivory/95 backdrop-blur lg:top-24">
-        <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 lg:justify-center lg:px-8">
+      <StickyBar as="nav" label="Services">
+        <ul className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 lg:justify-center lg:px-8">
           {services.map((s) => (
             <li key={s.slug} className="shrink-0">
-              <a href={`#${s.slug}`} className="block rounded-full px-4 py-2 text-sm font-medium text-maroon ring-1 ring-gold/40 transition hover:bg-maroon hover:text-ivory">
+              <a href={`#${s.slug}`} className="block rounded-full bg-cream px-4 py-2 text-sm font-semibold text-maroon ring-1 ring-maroon/10 transition hover:-translate-y-0.5 hover:bg-maroon hover:text-ivory hover:ring-maroon">
                 {s.title}
               </a>
             </li>
           ))}
         </ul>
-      </nav>
+      </StickyBar>
 
       <div className="py-12 lg:py-20">
         {services.map((s, i) => (

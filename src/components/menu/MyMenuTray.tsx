@@ -173,7 +173,6 @@ export function MyMenuTray() {
             >
               <div className="relative touch-none bg-maroon px-6 pb-6 pt-4 text-ivory" onPointerDown={(e) => drag.start(e)}>
                 <span className="mx-auto mb-4 block h-1.5 w-12 rounded-full bg-ivory/30 sm:hidden" aria-hidden />
-                <div className="pattern-arch absolute inset-0 opacity-[0.08]" aria-hidden />
                 <div className="relative flex items-center justify-between">
                   <div>
                     <p className="eyebrow text-[0.6rem] text-gold">Your shortlist</p>

@@ -6,6 +6,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Search, Sparkles, X } from "lucide-react";
 import { img } from "@/data/images";
 import { dishCount, dishId, menu, menuGroups, type Diet, type Dish, type MenuCategory } from "@/data/menu";
+import { StickyBar } from "@/components/ui/StickyBar";
 import { DietMark } from "@/components/ui/Icons";
 import { ease } from "@/components/motion/tokens";
 import { AddButton } from "./AddButton";
@@ -80,7 +81,7 @@ export function MenuExplorer() {
   return (
     <div id="explore" className="scroll-mt-[var(--header-offset)]">
       {/* ---------- Sticky toolbar ---------- */}
-      <div className="sticky top-[var(--header-offset)] z-30 border-b border-gold/25 bg-ivory/92 shadow-[0_14px_30px_-26px_rgba(52,12,20,.6)] backdrop-blur-md transition-[top] duration-500 ease-[cubic-bezier(.22,1,.36,1)]">
+      <StickyBar>
         <div className="mx-auto max-w-7xl px-4 pt-3 md:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             <label className="relative min-w-0 flex-1">
@@ -121,7 +122,7 @@ export function MenuExplorer() {
                   aria-label={label}
                   onClick={() => setDiet(v)}
                   className={`relative flex h-full min-w-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors md:px-3.5 md:text-sm ${
-                    diet === v ? "text-ivory" : "text-maroon hover:text-burgundy"
+                    diet === v ? "theme-keep text-ivory" : "text-maroon hover:text-burgundy"
                   }`}
                 >
                   {diet === v ? (
@@ -145,7 +146,7 @@ export function MenuExplorer() {
                     data-chip={c.id}
                     aria-current={on ? "true" : undefined}
                     className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                      on ? "text-ivory" : "text-maroon/80 hover:text-maroon"
+                      on ? "theme-keep text-ivory" : "text-maroon/80 hover:text-maroon"
                     }`}
                   >
                     {on ? (
@@ -163,7 +164,7 @@ export function MenuExplorer() {
             </nav>
           </LayoutGroup>
         </div>
-      </div>
+      </StickyBar>
 
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <motion.p key={`${total}-${diet}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-5 text-sm text-ember-soft" aria-live="polite">
@@ -202,7 +203,7 @@ export function MenuExplorer() {
               className="mt-10 rounded-3xl bg-cream p-8 text-center ring-1 ring-gold/30 md:p-12"
             >
               <motion.div animate={{ rotate: [0, -8, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1 }} className="mx-auto w-14">
-                <Image src="/brand/submark-maroon.png" alt="" width={64} height={60} />
+                <Image src="/brand/crest-maroon.svg" alt="" width={64} height={60} />
               </motion.div>
               <p className="mt-4 font-display text-2xl text-maroon md:text-3xl">No dishes match “{query}”.</p>
               <p className="mt-2 text-sm text-ember-soft">Can&apos;t find a favourite? Ask us. We cook many dishes on request.</p>
@@ -250,7 +251,7 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
     >
       {/* Photo banner (sticky on desktop) */}
       <motion.div
-        className="relative overflow-hidden rounded-[1.5rem] lg:sticky lg:top-44 lg:self-start"
+        className="theme-keep relative overflow-hidden rounded-[1.5rem] lg:sticky lg:top-44 lg:self-start"
         initial={{ opacity: 0, y: 24, scale: 0.98 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}

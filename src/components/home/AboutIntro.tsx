@@ -1,69 +1,89 @@
 import Image from "next/image";
-import { img } from "@/data/images";
-import { dishCount, menu } from "@/data/menu";
+import { dishCount } from "@/data/menu";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { Ornament } from "@/components/ui/Ornament";
 import { Parallax } from "@/components/motion/Parallax";
 import { CountUp } from "@/components/motion/CountUp";
+import { ScrollText } from "@/components/motion/ScrollText";
 
 export function AboutIntro() {
   const stats = [
-    { value: `${Math.floor(dishCount / 10) * 10}+`, label: "Dishes on our menu" },
-    { value: `${menu.length}`, label: "Menu categories" },
-    { value: "Veg", label: "& non-veg menus" },
-    { value: "Fresh", label: "Cooked on the day" },
+    { value: `${Math.floor(dishCount / 10) * 10}+`, label: "Dishes to choose from" },
+    { value: "100%", label: "Served on fresh banana leaf" },
+    { value: "100+", label: "Guests: ice cream on us" },
+    { value: "Fresh", label: "Cooked on the day, never reheated" },
   ];
   return (
-    <section id="story" className="relative scroll-mt-20 overflow-hidden py-24 lg:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8">
-        <Reveal className="relative" variant="scale">
-          <Parallax offset={50} className="frame-gold aspect-[4/5] rounded-t-full">
-            <Image src={img.tamilThaliTall.src + "&w=1200"} alt={img.tamilThaliTall.alt} fill sizes="(min-width:1024px) 40vw, 90vw" className="object-cover" />
-          </Parallax>
-          <Reveal delay={350} variant="right" className="absolute -bottom-8 -right-2 w-[46%] overflow-hidden rounded-2xl border-[6px] border-ivory shadow-2xl sm:-right-8">
-            <div className="relative aspect-square">
-              <Image src={img.biryaniSpoon.src + "&w=700"} alt={img.biryaniSpoon.alt} fill sizes="25vw" className="object-cover transition duration-700 hover:scale-110" />
+    <section id="story" className="relative scroll-mt-24 overflow-hidden bg-ivory pb-24 pt-16 lg:pb-36 lg:pt-28">
+      <div className="mx-auto grid max-w-[1500px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        {/* Arches */}
+        <div className="relative lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow inline-flex items-center gap-3 text-gold-deep">
+              <span className="tabular-nums text-maroon/40">(01)</span>
+              <span className="h-px w-8 bg-gold-deep" aria-hidden />
+              Our story
+            </p>
+            <h2 className="sr-only">Our story</h2>
+            <div className="relative mt-8 grid grid-cols-[1.25fr_1fr] items-end gap-4 sm:gap-6">
+              <Reveal variant="scale">
+                <Parallax offset={40} className="aspect-[1102/1282]">
+                  <Image
+                    src="/photos/arch-hall.webp"
+                    alt="ARK servers in maroon waistcoats serving guests at long banana-leaf tables"
+                    fill
+                    sizes="(min-width:1024px) 24vw, 55vw"
+                    className="object-contain"
+                  />
+                </Parallax>
+              </Reveal>
+              <Reveal variant="scale" delay={200} className="-mb-10">
+                <Parallax offset={80} className="aspect-[760/1212]">
+                  <Image
+                    src="/photos/arch-biriyani.webp"
+                    alt="Hot biriyani served from a steel basin onto banana leaves"
+                    fill
+                    sizes="(min-width:1024px) 18vw, 42vw"
+                    className="object-contain"
+                  />
+                </Parallax>
+              </Reveal>
             </div>
-          </Reveal>
-          <div className="animate-float-soft absolute -left-3 top-10 rounded-2xl bg-maroon px-5 py-4 text-ivory shadow-xl sm:-left-8">
-            <p className="font-display text-4xl text-gold">Chennai</p>
-            <p className="eyebrow mt-1 text-[0.6rem] text-ivory/80">Tamil Nadu</p>
           </div>
-        </Reveal>
+        </div>
 
-        <div>
-          <Reveal>
-            <p className="eyebrow text-gold-deep">Our story</p>
-            <h2 className="mt-4 text-4xl text-maroon sm:text-5xl lg:text-[3.4rem]">
-              A royal kitchen, <em className="text-burgundy">with a family heart.</em>
-            </h2>
-            <Ornament className="mt-5" />
-          </Reveal>
-          <Reveal delay={100}>
-            <p className="mt-6 text-lg leading-relaxed text-ember-soft">
-              ARK Caterers began with a simple belief: the food at your celebration should taste like it was cooked
-              at home, by people who care, only on a grander scale. Our recipes come from Tamil kitchens: the slow
-              Chettinad masalas, the tamarind-dark vatha kulambu, the biryani that perfumes the whole hall.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-ember-soft">
-              Whether it is a banana-leaf virundhu for a thousand wedding guests or lunch boxes for a busy office, we
-              plan, cook and serve every meal with the same promise: <strong className="font-semibold text-maroon">you celebrate, we take care.</strong>
-            </p>
-          </Reveal>
-          <Reveal delay={200}>
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-gold/40 pt-8 sm:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-4xl font-semibold text-maroon"><CountUp value={s.value} /></dd>
-                  <dd className="mt-1 text-xs leading-snug text-ember-soft">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <ButtonLink href="/about" variant="maroon" className="mt-10">
+        {/* Manifesto */}
+        <div className="lg:col-span-7 lg:pl-6 lg:pt-24">
+          <ScrollText
+            className="font-display text-[1.85rem] leading-[1.22] tracking-[-0.02em] text-maroon sm:text-[2.6rem] lg:text-[3.1rem]"
+            parts={[
+              "ARK began with a simple belief: the food at your celebration should taste like it was cooked",
+              { text: "at home,", accent: true },
+              "by people who care, only on a",
+              { text: "royal scale.", accent: true },
+              "Every guest gets a fresh banana leaf, every dish is cooked on the day, and every server wears gloves and a hair net.",
+            ]}
+          />
+
+          <dl className="mt-16 grid grid-cols-2 border-t border-maroon/15 sm:grid-cols-4">
+            {stats.map((s, i) => (
+              <Reveal key={s.label} delay={i * 90} className="border-b border-maroon/10 py-6 pr-4 sm:border-b-0 sm:border-r sm:last:border-r-0 sm:[&:not(:first-child)]:pl-5">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-5xl font-medium tracking-tight text-maroon lg:text-6xl">
+                  <CountUp value={s.value} />
+                </dd>
+                <dd className="mt-2 text-sm leading-snug text-ember-soft">{s.label}</dd>
+              </Reveal>
+            ))}
+          </dl>
+
+          <Reveal delay={200} className="mt-12 flex flex-wrap items-center gap-6">
+            <ButtonLink href="/about" variant="maroon">
               Read our story
             </ButtonLink>
+            <p className="max-w-xs text-sm text-ember-soft">
+              Our kitchen is in Avadi, Chennai. We cook, serve and clean up, so you can celebrate.
+            </p>
           </Reveal>
         </div>
       </div>

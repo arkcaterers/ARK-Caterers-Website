@@ -1,32 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Mulish, Playfair_Display } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { site } from "@/lib/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Cursor } from "@/components/motion/Cursor";
 import Image from "next/image";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const mulish = Mulish({
+  variable: "--font-mulish",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -59,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4A121C",
+  themeColor: "#4A121D",
 };
 
 const jsonLd = {
@@ -89,20 +82,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${jakarta.variable} ${cinzel.variable} antialiased`}
+      className={`${playfair.variable} ${mulish.variable} antialiased`}
     >
       <head>
-        {/* Show the logo intro once per browser session */}
+        {/* Logo intro once per session + apply the saved/system theme before first paint (no flash) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("ark-intro")){document.documentElement.classList.add("intro-seen")}else{sessionStorage.setItem("ark-intro","1")}}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(sessionStorage.getItem("ark-intro")){d.classList.add("intro-seen")}else{sessionStorage.setItem("ark-intro","1")}var t=localStorage.getItem("ark-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark"){d.classList.add("dark")}d.style.colorScheme=t}catch(e){}`,
           }}
         />
       </head>
       <body className="min-h-dvh">
         <div className="intro" aria-hidden>
           <div className="intro-inner">
-            <Image src="/brand/submark-gold.png" alt="" width={180} height={168} priority className="intro-logo h-auto w-36" />
+            <Image src="/brand/crest-gold.svg" alt="" width={180} height={168} priority className="intro-logo h-auto w-36" />
             <span className="intro-line" />
             <span className="intro-text eyebrow text-gold">{site.tagline}</span>
           </div>
@@ -119,6 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <FloatingActions />
           <BackToTop />
+          <Cursor />
         </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>

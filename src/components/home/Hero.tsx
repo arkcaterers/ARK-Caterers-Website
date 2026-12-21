@@ -1,190 +1,168 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowRight, ChevronDown, Leaf, Star, UtensilsCrossed } from "lucide-react";
+import { useRef, useState } from "react";
+import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { ArrowDown, ArrowRight, Phone } from "lucide-react";
 import { site } from "@/lib/site";
-import { SplitWords } from "@/components/motion/SplitWords";
+import { KineticText } from "@/components/motion/KineticText";
+import { RotatingWord } from "@/components/motion/RotatingWord";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ease } from "@/components/motion/tokens";
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, ease, delay },
-});
+const occasions = ["celebration.", "wedding.", "reception.", "function.", "birthday.", "feast."];
+
+/** On the first visit the logo intro covers the page for ~2s; start the hero after it. */
+function introDelay() {
+  if (typeof document === "undefined") return 0.2;
+  const playing = !document.documentElement.classList.contains("intro-seen") && performance.now() < 2400;
+  return playing ? 1.7 : 0.15;
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  // Scroll: background drifts down & zooms, content lifts away and fades
-  const patternY = useTransform(scrollYProgress, [0, 1], [0, 160]);
-  const glowY = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const [d] = useState(introDelay);
 
-  // Pointer: emblem follows the cursor slightly (depth)
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const ex = useSpring(useTransform(mx, [-1, 1], [-18, 18]), { stiffness: 80, damping: 18 });
-  const ey = useSpring(useTransform(my, [-1, 1], [-14, 14]), { stiffness: 80, damping: 18 });
-  const ringX = useSpring(useTransform(mx, [-1, 1], [10, -10]), { stiffness: 60, damping: 18 });
-  const ringY = useSpring(useTransform(my, [-1, 1], [8, -8]), { stiffness: 60, damping: 18 });
-  // Background gold light drifts gently opposite the pointer
-  const gx = useSpring(useTransform(mx, [-1, 1], [40, -40]), { stiffness: 40, damping: 20 });
-  const gy = useSpring(useTransform(my, [-1, 1], [30, -30]), { stiffness: 40, damping: 20 });
+  // Scroll: the two headline lines drift apart, details lift away
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
+  const line1X = useTransform(p, [0, 1], ["0%", "-14%"]);
+  const line2X = useTransform(p, [0, 1], ["0%", "12%"]);
+  const headScale = useTransform(p, [0, 1], [1, 0.92]);
+  const detailsY = useTransform(p, [0, 1], [0, -90]);
+  const detailsO = useTransform(p, [0, 0.55], [1, 0]);
+
+  // Pointer: a soft gold light follows the cursor / finger across the ivory
+  const mx = useMotionValue(70);
+  const my = useMotionValue(30);
+  const sx = useSpring(mx, { stiffness: 60, damping: 20 });
+  const sy = useSpring(my, { stiffness: 60, damping: 20 });
+  const light = useMotionTemplate`radial-gradient(38rem 38rem at ${sx}% ${sy}%, rgba(220,192,140,.42), transparent 62%)`;
+
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: 22 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, ease, delay: d + delay },
+  });
 
   return (
     <section
       ref={ref}
       onPointerMove={(e) => {
-        if (e.pointerType !== "mouse") return;
-        mx.set((e.clientX / window.innerWidth) * 2 - 1);
-        my.set((e.clientY / window.innerHeight) * 2 - 1);
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set(((e.clientX - r.left) / r.width) * 100);
+        my.set(((e.clientY - r.top) / r.height) * 100);
       }}
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-maroon text-ivory"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ivory text-maroon"
     >
-      {/* ---------- Pure-brand background (no photo) ---------- */}
-      {/* base: deep maroon with a warmer burgundy centre */}
-      <div
-        className="absolute inset-0 -z-30 bg-[radial-gradient(120%_90%_at_70%_45%,#721C2A_0%,#4A121C_45%,#340C14_100%)]"
-        aria-hidden
-      />
-      {/* gold arch pattern from the business card, drifting slowly on scroll */}
-      <motion.div className="pattern-arch absolute -inset-y-40 inset-x-0 -z-20 opacity-[0.11]" style={{ y: patternY }} aria-hidden />
-      {/* soft gold light behind the crest + a warm glow on the left, both breathing */}
-      <motion.div className="absolute inset-0 -z-20" style={{ x: gx, y: gy }} aria-hidden>
-        <motion.div style={{ y: glowY }} className="absolute inset-0">
-          <div className="hero-glow absolute right-[-8%] top-[12%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(184,147,82,.32)_0%,rgba(184,147,82,0)_65%)]" />
-          <div className="hero-glow-slow absolute -left-[12%] bottom-[-18%] h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(114,28,42,.9)_0%,rgba(114,28,42,0)_70%)]" />
-        </motion.div>
-      </motion.div>
-      {/* fine gold frame lines */}
-      <div className="pointer-events-none absolute inset-4 -z-10 rounded-[28px] border border-gold/15 sm:inset-6" aria-hidden />
-      {/* vignette so text stays crisp */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(140%_100%_at_50%_40%,transparent_55%,rgba(30,6,11,.65)_100%)]" aria-hidden />
-      {/* large faint crest watermark (visible mainly on phones, where the big crest is hidden) */}
-      <div className="pointer-events-none absolute -right-24 bottom-16 -z-10 w-[420px] opacity-[0.07] lg:hidden" aria-hidden>
-        <Image src="/brand/submark-gold.png" alt="" width={420} height={392} className="animate-spin-slow h-auto w-full [animation-duration:120s]" />
+      {/* ---------- Background: ivory paper, cursor light, editorial column rules ---------- */}
+      <motion.div className="absolute inset-0 -z-20 dark:opacity-45" style={{ background: light }} aria-hidden />
+      <div className="grain absolute inset-0 -z-10 opacity-60" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 -z-10 mx-auto grid max-w-[1500px] grid-cols-2 px-5 sm:px-8 lg:grid-cols-4" aria-hidden>
+        {[0, 1, 2, 3].map((i) => (
+          <motion.span
+            key={i}
+            className={`h-full origin-top border-l border-maroon/[0.07] ${i > 1 ? "hidden lg:block" : ""} ${i === 3 ? "border-r" : ""}`}
+            initial={{ scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: 1.6, ease, delay: d + i * 0.12 }}
+          />
+        ))}
       </div>
 
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-28 pt-36 lg:grid-cols-[1.25fr_1fr] lg:px-8 lg:pt-32"
-      >
-        <div>
-          <motion.p {...fadeUp(0.2)} className="eyebrow flex items-center gap-3 text-gold">
-            <motion.span
-              className="h-px w-10 origin-left bg-gold"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, ease, delay: 0.3 }}
-              aria-hidden
-            />
+      <div className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col px-5 pb-28 pt-28 sm:px-8 lg:pb-10 lg:pt-36">
+        {/* Meta row */}
+        <motion.div {...fade(0.1)} className="grid grid-cols-2 gap-4 text-[0.7rem] font-extrabold uppercase tracking-[0.24em] text-maroon/70 lg:grid-cols-4">
+          <p className="flex items-center gap-2.5">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-gold" aria-hidden />
+              <span className="relative h-2 w-2 rounded-full bg-gold" aria-hidden />
+            </span>
             {site.city} · {site.region}
+          </p>
+          <p className="hidden lg:block">Banana-leaf catering</p>
+          <p className="hidden lg:block">Weddings · Functions · Offices</p>
+          <p className="text-right">{site.seal}</p>
+        </motion.div>
+
+        {/* Headline */}
+        <motion.h1
+          style={{ scale: headScale }}
+          className="mt-10 origin-left font-display text-[clamp(3.1rem,15vw,6rem)] leading-[0.92] tracking-[-0.045em] sm:text-[clamp(5rem,11vw,9rem)] lg:text-[clamp(5rem,10.6vw,10.5rem)] lg:mt-auto"
+        >
+          <span className="sr-only">Royal taste, every celebration.</span>
+          <motion.span aria-hidden className="block" style={{ x: line1X }}>
+            <KineticText text="Royal taste," delay={d + 0.15} />
+          </motion.span>
+          <motion.span aria-hidden className="flex flex-wrap items-baseline gap-x-[0.22em] sm:pl-[8%] lg:flex-nowrap" style={{ x: line2X }}>
+            <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
+              <motion.span
+                className="inline-block"
+                initial={{ y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1.1, ease, delay: d + 0.55 }}
+              >
+                every
+              </motion.span>
+            </span>
+            <motion.span
+              className="block w-full sm:inline-block sm:w-auto"
+              initial={{ opacity: 0, y: "40%", filter: "blur(10px)" }}
+              animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
+              transition={{ duration: 1.1, ease, delay: d + 0.75 }}
+            >
+              <RotatingWord
+                words={occasions}
+                startDelay={d + 2.2}
+                className="font-medium italic text-gold"
+              />
+            </motion.span>
+          </motion.span>
+        </motion.h1>
+
+        {/* Details row */}
+        <motion.div
+          style={{ y: detailsY, opacity: detailsO }}
+          className="mt-10 grid gap-8 border-t border-maroon/15 pt-8 lg:mt-12 lg:grid-cols-4 lg:gap-0"
+        >
+          <motion.p {...fade(0.9)} className="max-w-md text-base leading-relaxed text-ember-soft sm:text-lg lg:col-span-2 lg:pr-12">
+            Fresh banana-leaf feasts, slow-cooked biriyani and gloved, hair-netted service for weddings, family
+            functions and offices across Chennai.{" "}
+            <span className="font-display text-lg italic text-maroon sm:text-xl">{site.tagline}.</span>
           </motion.p>
-          <h1 className="mt-6 text-[3.3rem] leading-[0.98] sm:text-7xl lg:text-[5.6rem]">
-            <SplitWords text="Tradition served" delay={0.35} className="block" />
-            <SplitWords text="with heart." delay={0.6} className="block italic text-gold" />
-          </h1>
-          <motion.p {...fadeUp(0.9)} className="mt-7 max-w-xl text-lg leading-relaxed text-ivory/85 sm:text-xl">
-            Banana-leaf feasts, Chettinad specialities and slow-cooked biryani for weddings, family functions and
-            corporate events. <span className="text-ivory">{site.tagline}.</span>
-          </motion.p>
-          <motion.div {...fadeUp(1.05)} className="mt-10 flex flex-wrap gap-4">
-            <Magnetic>
+
+          <motion.div {...fade(1.05)} className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:px-6">
+            <Magnetic strength={0.3}>
               <Link
                 href="/contact"
-                className="sheen group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-4 font-semibold text-maroon-950 shadow-[0_18px_40px_-14px_rgba(184,147,82,.9)] transition hover:bg-gold-light"
+                className="sheen group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-maroon py-2 pl-6 pr-2 font-bold text-ivory shadow-[0_22px_40px_-18px_rgba(74,18,29,.95)] transition hover:bg-burgundy"
               >
-                Get a Free Quote
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+                Plan your feast
+                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-gold text-maroon-950">
+                  <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-[150%]" aria-hidden />
+                  <ArrowRight className="absolute h-5 w-5 -translate-x-[150%] transition-transform duration-500 group-hover:translate-x-0" aria-hidden />
+                </span>
               </Link>
             </Magnetic>
-            <Magnetic>
-              <Link
-                href="/menu"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/70 px-7 py-4 font-semibold text-ivory transition hover:bg-gold hover:text-maroon-950"
-              >
-                Explore the Menu
-              </Link>
-            </Magnetic>
+            <a href={site.phoneHref} className="link-draw inline-flex items-center gap-2 font-bold text-maroon">
+              <Phone className="h-4 w-4 text-gold-deep" aria-hidden />
+              {site.phone}
+            </a>
           </motion.div>
 
-          <motion.ul
-            initial="hidden"
-            animate="show"
-            transition={{ staggerChildren: 0.08, delayChildren: 1.2 }}
-            className="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-gold/25 pt-8"
-          >
-            {[
-              { Icon: Leaf, label: "Pure-veg & non-veg menus" },
-              { Icon: UtensilsCrossed, label: "Banana-leaf & buffet service" },
-              { Icon: Star, label: "Cooked fresh on the day" },
-            ].map(({ Icon, label }) => (
-              <motion.li
-                key={label}
-                variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } }}
-                className="flex flex-col gap-2 text-sm text-ivory/80"
-              >
-                <Icon className="h-5 w-5 text-gold" aria-hidden />
-                {label}
-              </motion.li>
-            ))}
-          </motion.ul>
-        </div>
-
-        {/* Emblem with orbiting text ring */}
-        <motion.div
-          className="relative hidden justify-center lg:flex"
-          initial={{ opacity: 0, scale: 0.9, rotate: -6 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1.2, ease, delay: 0.5 }}
-        >
-          <div className="relative aspect-square w-full max-w-[460px]">
-            <motion.div className="absolute inset-0" style={{ x: ringX, y: ringY }}>
-              <svg viewBox="0 0 200 200" className="animate-spin-slow h-full w-full" aria-hidden>
-                <defs>
-                  <path id="ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
-                </defs>
-                <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(184,147,82,.35)" strokeWidth=".5" />
-                <text fill="#B89352" fontSize="7.2" letterSpacing="4.4" style={{ fontFamily: "var(--font-cinzel)" }}>
-                  <textPath href="#ring">A ROYAL KITCHEN ✦ YOU CELEBRATE, WE TAKE CARE ✦ CHENNAI ✦</textPath>
-                </text>
-              </svg>
-            </motion.div>
-            <div className="absolute inset-[13%] rounded-full border border-gold/25 bg-maroon-950/55 backdrop-blur-sm" aria-hidden />
-            <motion.div className="absolute inset-0 flex items-center justify-center" style={{ x: ex, y: ey }}>
-              <div className="animate-float-soft w-[56%]">
-                <Image
-                  src="/brand/submark-gold.png"
-                  alt="ARK Caterers emblem: A Royal Kitchen"
-                  width={360}
-                  height={336}
-                  priority
-                  className="h-auto w-full drop-shadow-[0_14px_30px_rgba(0,0,0,.5)]"
-                />
-              </div>
-            </motion.div>
-          </div>
+          <motion.div {...fade(1.2)} className="hidden items-end justify-end lg:flex lg:pl-6">
+            <a
+              href="#story"
+              aria-label="Scroll to our story"
+              className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-full border border-maroon/20 text-maroon transition hover:border-maroon hover:bg-maroon hover:text-ivory lg:flex"
+            >
+              <motion.span animate={{ y: [0, 5, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>
+                <ArrowDown className="h-5 w-5" aria-hidden />
+              </motion.span>
+            </a>
+          </motion.div>
         </motion.div>
-      </motion.div>
-
-      <motion.a
-        href="#story"
-        aria-label="Scroll to our story"
-        className="absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-gold lg:bottom-8 lg:flex"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.8 }}
-      >
-        <span className="eyebrow text-[0.55rem]">Scroll</span>
-        <motion.span animate={{ y: [0, 8, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>
-          <ChevronDown className="h-5 w-5" />
-        </motion.span>
-      </motion.a>
+      </div>
     </section>
   );
 }

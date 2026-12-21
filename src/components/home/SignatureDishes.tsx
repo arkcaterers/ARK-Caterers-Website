@@ -1,98 +1,167 @@
-import Image from "next/image";
-import { img } from "@/data/images";
-import { ButtonLink } from "@/components/ui/Button";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { DietMark } from "@/components/ui/Icons";
+"use client";
 
-const dishes = [
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { ButtonLink } from "@/components/ui/Button";
+import { DietMark } from "@/components/ui/Icons";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const courses = [
   {
-    name: "Mutton Biryani",
-    text: "Rice layered and slow-cooked with tender mutton, mint and whole spices, so every grain carries the flavour of the meat.",
-    image: img.biryaniDark,
-    diet: "nonveg" as const,
-    tag: "Most requested",
-  },
-  {
-    name: "Banana-Leaf Virundhu",
-    text: "Sambar, rasam, vatha kulambu, kootu, poriyal, appalam and payasam: the full traditional feast, served on the leaf.",
-    image: img.tamilThali,
+    name: "Bread Halwa",
+    note: "or Pineapple Kesari",
+    text: "Served first, top-left of the leaf: a warm, ghee-rich sweet to begin the feast.",
+    src: "/photos/med-halwa.webp",
     diet: "veg" as const,
-    tag: "Weddings",
   },
   {
-    name: "Mutton Kola Urundai",
-    text: "A Chettinad classic: minced mutton with roasted gram and coconut, fried crisp outside and soft inside.",
-    image: img.grill,
-    diet: "nonveg" as const,
-    tag: "Chettinad",
-  },
-  {
-    name: "South Indian Tiffin",
-    text: "Paniyaram, idiyappam, Mysore bonda and filter coffee for the muhurtham morning.",
-    image: img.tiffinSpread,
+    name: "Onion Raita",
+    note: "from the steel bucket",
+    text: "Cool curd with crisp onion, ladled at the table to balance the spice.",
+    src: "/photos/med-raita.webp",
     diet: "veg" as const,
-    tag: "Breakfast",
   },
   {
-    name: "Chicken Tikka & Tandoor",
-    text: "Spiced yoghurt marinades, grilled until charred and smoky. Served with mint chutney.",
-    image: img.tandoori,
-    diet: "nonveg" as const,
-    tag: "Grills",
-  },
-  {
-    name: "Traditional Sweets",
-    text: "Warm gulab jamun, chilled elaneer payasam and pineapple kesari: the sweet finish guests remember.",
-    image: img.gulabJamun,
+    name: "Brinjal Gravy",
+    note: "the biriyani partner",
+    text: "Tangy, tamarind-rich brinjal gravy, the way Chennai likes it with biriyani.",
+    src: "/photos/med-brinjal.webp",
     diet: "veg" as const,
-    tag: "Dessert",
+  },
+  {
+    name: "Chicken 65",
+    note: "crisp & fiery",
+    text: "Red-chilli fried chicken, crunchy outside and juicy inside. It disappears first.",
+    src: "/photos/med-chicken65.webp",
+    diet: "nonveg" as const,
   },
 ];
 
-export function SignatureDishes() {
+function Course({ c, i, progress }: { c: (typeof courses)[number]; i: number; progress?: MotionValue<number> }) {
+  const fallback = useSpring(0);
+  const rotate = useTransform(progress ?? fallback, [0, 1], [-40 + i * 10, 140 + i * 10]);
   return (
-    <section className="relative overflow-hidden bg-maroon py-24 text-ivory lg:py-32">
-      <div className="pattern-arch absolute inset-0 opacity-[0.06]" aria-hidden />
-      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading
-          dark
-          eyebrow="From our kitchen"
-          title="Signature dishes"
-          intro="The plates our guests talk about long after the celebration."
+    <article className="group relative flex w-[78vw] shrink-0 snap-center flex-col self-stretch rounded-[2rem] lg:min-h-[34rem] lg:self-auto bg-ivory/[0.04] p-6 ring-1 ring-ivory/10 transition-colors duration-500 hover:bg-ivory/[0.07] sm:w-[22rem] lg:w-[24rem] lg:p-8">
+      <span className="text-outline absolute right-6 top-4 font-display text-7xl text-gold/40 lg:text-8xl" aria-hidden>
+        {i + 1}
+      </span>
+      <motion.div className="relative mx-auto aspect-square w-[78%]" style={progress ? { rotate } : undefined}>
+        <Image src={c.src} alt={`${c.name} on a banana leaf`} fill sizes="(min-width:1024px) 18rem, 60vw" className="object-contain transition-transform duration-700 group-hover:scale-105" />
+      </motion.div>
+      <p className="mt-6 text-[0.65rem] font-extrabold uppercase tracking-[0.24em] text-gold">Course {i + 1} · {c.note}</p>
+      <h3 className="mt-2 flex items-center gap-2.5 text-[2.1rem] leading-tight">
+        <span className="rounded-[4px] bg-ivory p-[2px]">
+          <DietMark diet={c.diet} />
+        </span>
+        {c.name}
+      </h3>
+      <p className="mt-3 leading-relaxed text-ivory/70">{c.text}</p>
+    </article>
+  );
+}
+
+function Finale() {
+  return (
+    <article className="relative flex w-[88vw] shrink-0 snap-center flex-col justify-between rounded-[2rem] bg-gold p-6 text-maroon-950 sm:w-[30rem] lg:w-[40rem] lg:p-10">
+      <div>
+        <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.24em]">Course 5 · the centre of the leaf</p>
+        <h3 className="mt-3 text-[2.6rem] leading-[0.95] tracking-tight lg:text-6xl">
+          Mutton <em className="font-medium">or</em> Chicken Biriyani
+        </h3>
+      </div>
+      <div className="relative -mx-4 my-4 aspect-[3/2] lg:my-2">
+        <Image
+          src="/photos/leaf-meal.webp"
+          alt="Biriyani with a chicken piece, Chicken 65, raita and halwa on a banana leaf"
+          fill
+          sizes="(min-width:1024px) 36rem, 85vw"
+          className="object-contain drop-shadow-[0_30px_30px_rgba(43,10,17,.35)]"
         />
-        <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {dishes.map((d, i) => (
-            <Reveal key={d.name} delay={(i % 3) * 100} variant="scale" className="group">
-              <div className="relative mx-auto aspect-square w-[82%]">
-                <svg viewBox="0 0 100 100" className="absolute -inset-[7%] h-[114%] w-[114%] transition-transform duration-[1.6s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:rotate-180" aria-hidden>
-                  <circle cx="50" cy="50" r="48.5" fill="none" stroke="#B89352" strokeWidth=".4" strokeDasharray="1.5 3" />
-                  <circle cx="50" cy="1.5" r="1.3" fill="#B89352" />
-                </svg>
-              <div className="relative h-full w-full overflow-hidden rounded-full ring-1 ring-gold/50">
-                <Image
-                  src={d.image.src + "&w=800"}
-                  alt={d.image.alt}
-                  fill
-                  sizes="(min-width:1024px) 28vw, (min-width:640px) 42vw, 80vw"
-                  className="object-cover transition duration-700 group-hover:scale-110"
-                />
-              </div>
-              </div>
-              <div className="mt-8 text-center">
-                <span className="eyebrow text-[0.62rem] text-gold">{d.tag}</span>
-                <h3 className="mt-2 flex items-center justify-center gap-2.5 text-3xl">
-                  <span className="rounded-[4px] bg-ivory p-[2px]"><DietMark diet={d.diet} /></span>
-                  {d.name}
-                </h3>
-                <p className="mx-auto mt-3 max-w-xs leading-relaxed text-ivory/75">{d.text}</p>
-              </div>
-            </Reveal>
+      </div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <p className="max-w-xs text-sm font-semibold leading-relaxed">
+          Slow-cooked and served hot from a wide steel basin, with a piece on every leaf and a sealed water bottle
+          beside it.
+        </p>
+        <ButtonLink href="/menu" variant="maroon">
+          See all packages
+        </ButtonLink>
+      </div>
+    </article>
+  );
+}
+
+export function SignatureDishes() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [dist, setDist] = useState(0);
+
+  useEffect(() => {
+    const measure = () => {
+      if (!track.current) return;
+      setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (track.current) ro.observe(track.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+  const x = useTransform(progress, (v) => -v * dist);
+  const bar = useTransform(progress, [0, 1], ["0%", "100%"]);
+  const [step, setStep] = useState(1);
+  useMotionValueEvent(scrollYProgress, "change", (v) => setStep(Math.min(5, Math.floor(v * 5) + 1)));
+
+  const heading = (
+    <SectionHeading
+      dark
+      align="left"
+      index="03"
+      eyebrow="On the leaf"
+      title="Our biriyani feast, course by course."
+      intro="This is how every ARK guest is served: one fresh banana leaf, five courses, in the same order every time."
+    />
+  );
+
+  return (
+    <section className="relative bg-maroon text-ivory">
+
+      {/* Desktop: pinned, scroll moves the track sideways */}
+      <div ref={wrap} className="relative hidden lg:block" style={{ height: `calc(100vh + ${dist}px)` }}>
+        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+          <motion.div ref={track} className="flex w-max items-center gap-8 pl-[max(2rem,calc((100vw-1500px)/2+2rem))] pr-16" style={{ x }}>
+            <div className="flex w-[30rem] shrink-0 flex-col justify-center pr-8">{heading}</div>
+            {courses.map((c, i) => (
+              <Course key={c.name} c={c} i={i} progress={progress} />
+            ))}
+            <Finale />
+          </motion.div>
+          <div className="mx-auto mt-10 flex w-full max-w-[1500px] items-center gap-6 px-8">
+            <span className="w-16 text-sm font-extrabold tabular-nums text-gold">0{step} / 05</span>
+            <span className="relative h-px flex-1 bg-ivory/15">
+              <motion.span className="absolute inset-y-0 left-0 bg-gold" style={{ width: bar }} />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Phones & tablets: swipe carousel */}
+      <div className="relative py-24 lg:hidden">
+        <div className="px-5 sm:px-8">{heading}</div>
+        <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-8">
+          {courses.map((c, i) => (
+            <Course key={c.name} c={c} i={i} />
           ))}
+          <Finale />
         </div>
-        <div className="mt-16 flex justify-center">
-          <ButtonLink href="/menu" variant="outline-light">View the full menu</ButtonLink>
-        </div>
+        <p className="mt-4 px-5 text-xs font-bold uppercase tracking-[0.24em] text-ivory/40 sm:px-8">Swipe for the next course →</p>
       </div>
     </section>
   );

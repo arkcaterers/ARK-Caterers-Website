@@ -51,7 +51,7 @@ export function GalleryGrid() {
               type="button"
               aria-selected={cat === c}
               onClick={() => setCat(c)}
-              className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${cat === c ? "text-ivory" : "text-maroon hover:text-burgundy"}`}
+              className={`relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${cat === c ? "theme-keep text-ivory" : "text-maroon hover:text-burgundy"}`}
             >
               {cat === c ? (
                 <motion.span layoutId="gallery-pill" className="absolute inset-0 rounded-full bg-maroon" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
@@ -93,7 +93,7 @@ export function GalleryGrid() {
                       className="object-cover transition duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
                     />
                   </motion.div>
-                  <div className="absolute inset-0 flex items-end justify-between bg-gradient-to-t from-maroon-950/85 via-maroon/10 to-transparent p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <div className="theme-keep absolute inset-0 flex items-end justify-between bg-gradient-to-t from-maroon-950/85 via-maroon/10 to-transparent p-5 opacity-0 transition duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span className="translate-y-3 text-left transition duration-500 group-hover:translate-y-0">
                       <span className="eyebrow block text-[0.6rem] text-gold">{g.category}</span>
                       <span className="mt-1 block font-display text-xl text-ivory">{photo.alt}</span>

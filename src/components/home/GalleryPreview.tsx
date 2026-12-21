@@ -1,59 +1,69 @@
 "use client";
 
 import Image from "next/image";
+import { useRef } from "react";
 import { motion } from "motion/react";
-import { img } from "@/data/images";
+import { MoveHorizontal } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ease } from "@/components/motion/tokens";
 
 const tiles = [
-  { i: img.buffet, c: "col-span-2 row-span-2" },
-  { i: img.biryaniServe, c: "" },
-  { i: img.idliSambar, c: "" },
-  { i: img.appamThali, c: "row-span-2" },
-  { i: img.sweets, c: "" },
-  { i: img.sadhya, c: "col-span-2" },
-  { i: img.tandoori, c: "" },
+  { src: "/photos/arch-hall.webp", alt: "The dining hall, guests seated at banana-leaf tables", caption: "The hall, ready", w: "w-[15rem] sm:w-[19rem]", ratio: "aspect-[1102/1282]", y: "mt-0" },
+  { src: "/photos/med-chicken65.webp", alt: "Chicken 65 on a banana leaf", caption: "Chicken 65", w: "w-[11rem] sm:w-[13rem]", ratio: "aspect-square", y: "mt-16" },
+  { src: "/photos/arch-biriyani.webp", alt: "Biriyani served from a steel basin", caption: "Biriyani, hot from the basin", w: "w-[13rem] sm:w-[16rem]", ratio: "aspect-[760/1212]", y: "mt-6" },
+  { src: "/photos/med-raita.webp", alt: "Onion raita on a banana leaf", caption: "Onion raita", w: "w-[10rem] sm:w-[12rem]", ratio: "aspect-square", y: "mt-28" },
+  { src: "/photos/arch-halwa.webp", alt: "Bread halwa served first on the leaf", caption: "Halwa, served first", w: "w-[13rem] sm:w-[16rem]", ratio: "aspect-[762/1212]", y: "mt-2" },
+  { src: "/photos/med-brinjal.webp", alt: "Brinjal gravy on a banana leaf", caption: "Brinjal gravy", w: "w-[11rem] sm:w-[13rem]", ratio: "aspect-square", y: "mt-20" },
+  { src: "/photos/arch-sides.webp", alt: "Sides served from steel buckets", caption: "Sides from the bucket", w: "w-[13rem] sm:w-[16rem]", ratio: "aspect-[762/1212]", y: "mt-8" },
+  { src: "/photos/med-halwa.webp", alt: "Bread halwa on a banana leaf", caption: "Bread halwa", w: "w-[10rem] sm:w-[12rem]", ratio: "aspect-square", y: "mt-24" },
 ];
 
 export function GalleryPreview() {
+  const box = useRef<HTMLDivElement>(null);
   return (
-    <section className="bg-cream py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading eyebrow="Gallery" title="A feast for the eyes" intro="Moments and plates from our kitchen." />
-        <div className="mt-14 grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4">
-          {tiles.map(({ i, c }, idx) => (
-            <motion.div
-              key={idx}
-              className={`group relative overflow-hidden rounded-2xl ${c}`}
-              initial={{ clipPath: "inset(100% 0% 0% 0% round 16px)" }}
-              whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+    <section className="overflow-hidden bg-ivory py-24 lg:py-36">
+      <div className="mx-auto flex max-w-[1500px] flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end">
+        <SectionHeading align="left" index="06" eyebrow="Gallery" title="A feast for the eyes." />
+        <div className="flex items-center gap-5">
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.22em] text-maroon/50">
+            <MoveHorizontal className="h-4 w-4" aria-hidden /> Drag to explore
+          </span>
+          <ButtonLink href="/gallery" variant="outline-dark">
+            Full gallery
+          </ButtonLink>
+        </div>
+      </div>
+
+      <div ref={box} className="mt-14 cursor-grab overflow-visible active:cursor-grabbing">
+        <motion.ul
+          drag="x"
+          dragConstraints={box}
+          dragElastic={0.12}
+          dragTransition={{ power: 0.25, timeConstant: 260 }}
+          className="flex w-max gap-6 px-5 sm:gap-10 sm:px-8 lg:pl-[max(2rem,calc((100vw-1500px)/2+2rem))]"
+        >
+          {tiles.map((t, i) => (
+            <motion.li
+              key={t.src}
+              className={`${t.w} ${t.y} shrink-0 select-none`}
+              initial={{ opacity: 0, y: 60, rotate: i % 2 ? 4 : -4 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              transition={{ duration: 1.1, ease, delay: (idx % 4) * 0.1 }}
+              transition={{ duration: 1, ease, delay: Math.min(i, 5) * 0.08 }}
             >
-              <motion.div
-                className="absolute inset-0"
-                initial={{ scale: 1.3 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ duration: 1.6, ease, delay: (idx % 4) * 0.1 }}
-              >
-                <Image
-                  src={i.src + "&w=900"}
-                  alt={i.alt}
-                  fill
-                  sizes="(min-width:768px) 25vw, 50vw"
-                  className="object-cover transition duration-700 group-hover:scale-110"
-                />
+              <motion.div whileHover={{ y: -10, rotate: i % 2 ? 2 : -2 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
+                <div className={`relative ${t.ratio}`}>
+                  <Image src={t.src} alt={t.alt} fill draggable={false} sizes="20rem" className="pointer-events-none object-contain drop-shadow-[0_20px_24px_rgba(43,10,17,.18)]" />
+                </div>
+                <p className="mt-4 flex items-center gap-2 text-sm font-bold text-maroon">
+                  <span className="text-xs tabular-nums text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+                  {t.caption}
+                </p>
               </motion.div>
-              <div className="absolute inset-0 bg-maroon/0 transition duration-500 group-hover:bg-maroon/20" aria-hidden />
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
-        <div className="mt-12 flex justify-center">
-          <ButtonLink href="/gallery" variant="maroon">See the full gallery</ButtonLink>
-        </div>
+        </motion.ul>
       </div>
     </section>
   );

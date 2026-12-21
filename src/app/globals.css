@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
-/* ARK Caterers brand system — Brand Quick Reference v3.0 */
+/* class-based dark mode: <html class="dark"> (set by ThemeToggle + the inline script in layout) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ARK Caterers brand system — Brand Guideline (Dec 2026) */
 @theme {
-  /* Official six-colour palette */
-  --color-maroon: #4a121c; /* Deep Maroon — primary brand */
-  --color-burgundy: #721c2a; /* Rich Burgundy — secondary */
-  --color-ivory: #f7f1e5; /* Warm Ivory — background */
-  --color-gold: #b89352; /* Muted Gold — primary accent */
-  --color-leaf: #3b4d36; /* Earthy Leaf Green — heritage accent */
-  --color-ember: #261e1d; /* Charcoal Ember — body ink */
+  /* Official palette */
+  --color-maroon: #4a121d; /* Royal Maroon — primary brand */
+  --color-burgundy: #571a26; /* Deep Wine — secondary */
+  --color-gold: #ba914f; /* Heritage Gold — logo, accents, key words */
+  --color-gold-deep: #86622a; /* Antique Gold — AA gold for small text on ivory */
+  --color-ivory: #fff6e6; /* Ivory Cream — space */
+  --color-sand: #f3e4c6; /* Sand — soft panels */
 
-  /* Supporting tints (derived, for UI states and accessibility) */
-  --color-maroon-950: #340c14;
-  --color-gold-light: #d8bf8c;
-  --color-gold-deep: #84662f; /* AA-contrast gold for small text on ivory */
-  --color-ivory-deep: #efe6d4;
-  --color-cream: #fbf8f1;
-  --color-ember-soft: #5b4f4c;
+  /* Supporting tints (derived, for UI states) */
+  --color-maroon-950: #2b0a11;
+  --color-maroon-900: #3a0e17;
+  --color-gold-light: #dcc08c;
+  --color-ivory-deep: #f3e4c6;
+  --color-cream: #fffbf3;
+  --color-leaf: #3b4d36;
+  --color-ember: #2a1a1c; /* body ink */
+  --color-ember-soft: #6a5552;
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-label: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-mulish), "Mulish", system-ui, sans-serif;
+  --font-label: var(--font-mulish), "Mulish", system-ui, sans-serif;
 
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-slow-zoom: slow-zoom 18s ease-out both;
@@ -53,11 +58,11 @@
 
 @layer base {
   :root {
-    --header-offset: 5rem;
+    --header-offset: 4.6rem;
   }
   @media (min-width: 1024px) {
     :root {
-      --header-offset: 6rem;
+      --header-offset: 5.4rem;
     }
   }
   html[data-header="hidden"] {
@@ -78,9 +83,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
     text-wrap: balance;
   }
   p {
@@ -112,15 +117,10 @@
   /* Cinzel label / eyebrow */
   .eyebrow {
     font-family: var(--font-label);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.28em;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-  }
-  /* Brand arch pattern (from the business card) */
-  .pattern-arch {
-    background-image: url("/pattern-arch.svg");
-    background-size: 60px 140px;
   }
   .gold-rule {
     height: 1px;
@@ -145,7 +145,7 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: var(--color-maroon);
+  background: #4a121d;
   animation: intro-out 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.15s forwards;
 }
 .intro-inner {
@@ -290,4 +290,221 @@ html.intro-seen .intro {
   .animate-spin-slow {
     animation: none;
   }
+}
+
+/* =====================================================================
+   2026 redesign utilities
+   ===================================================================== */
+body {
+  overflow-x: clip;
+}
+
+/* Fine paper grain (inline SVG noise) */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .07 0 0 0 0 .11 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Heritage-gold gradient type (copper → gold → antique, like the posters) */
+.text-gold-gradient {
+  background: linear-gradient(100deg, #86622a 0%, #ba914f 38%, #dcc08c 52%, #ba914f 66%, #86622a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-pan 7s ease-in-out infinite alternate;
+}
+.text-gold-gradient * {
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes gold-pan {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Underline that draws in on hover */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 2px;
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Rotating gold edge (conic) for small highlight cards */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.shine-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), rgba(186, 145, 79, 0.15), #ba914f, rgba(186, 145, 79, 0.15) 30%, rgba(186, 145, 79, 0.15));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Spotlight cards: a gold light follows the pointer (vars set from JS) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(22rem circle at var(--sx, 50%) var(--sy, 50%), rgba(220, 192, 140, 0.28), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Outlined display type */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* Smooth <details> open/close where supported */
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 0.5s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-gradient,
+  .shine-border::before {
+    animation: none;
+  }
+}
+
+.footer-wordmark {
+  background: linear-gradient(180deg, rgba(186, 145, 79, 0.6), rgba(186, 145, 79, 0.04) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Sticky sub-navigation (Menu categories, Services tabs) — see StickyBar.tsx.
+   ONE frosted-glass surface: its top padding reaches up behind the floating
+   header pills (a matching negative margin keeps the page layout unchanged),
+   so there is no seam between header and bar. Before it pins, the padding
+   area is clipped away so it never covers the content above. */
+.sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: var(--header-offset);
+  margin-top: calc(-1 * var(--header-offset));
+  pointer-events: none;
+  background: color-mix(in oklab, var(--color-ivory) 70%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-maroon) 10%, transparent);
+  clip-path: inset(var(--header-offset) 0 0 0);
+  transition:
+    padding-top 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.3s,
+    box-shadow 0.4s;
+}
+.sticky-bar > * {
+  pointer-events: auto;
+}
+.sticky-bar.is-stuck {
+  clip-path: inset(0 0 -60px 0);
+  box-shadow: 0 18px 34px -26px rgba(43, 10, 17, 0.55);
+}
+
+/* =====================================================================
+   Dark theme ("Royal Night")
+   Light surfaces turn deep wine-black and maroon ink turns cream.
+   Surfaces that are already maroon keep the original palette, so the
+   royal sections, footer, curtain menu and dock look the same in both.
+   ===================================================================== */
+html.dark {
+  color-scheme: dark;
+  --color-ivory: #150a0d; /* page */
+  --color-cream: #1c0d11; /* raised panels */
+  --color-sand: #2a1319; /* cards */
+  --color-ivory-deep: #2a1319;
+  --color-maroon: #f6e7cc; /* headings & ink */
+  --color-burgundy: #e9cf9f;
+  --color-ember: #f1e2cb;
+  --color-ember-soft: #bda796;
+  --color-gold-deep: #d6b27a; /* readable gold on dark */
+}
+html.dark
+  :is(
+    .bg-maroon,
+    .bg-burgundy,
+    .bg-maroon-950,
+    .bg-maroon-900,
+    .theme-keep,
+    .hover\:bg-maroon:hover,
+    .theme-keep-hover:hover,
+    .theme-keep-hover:focus-visible
+  ),
+html.dark [class*="bg-maroon-950/"] {
+  --color-ivory: #fff6e6;
+  --color-cream: #fffbf3;
+  --color-sand: #f3e4c6;
+  --color-ivory-deep: #f3e4c6;
+  --color-maroon: #4a121d;
+  --color-burgundy: #571a26;
+  --color-ember: #2a1a1c;
+  --color-ember-soft: #6a5552;
+  --color-gold-deep: #86622a;
+}
+/* maroon buttons need an edge to stand off the dark page */
+html.dark :is(a, button).bg-maroon {
+  box-shadow:
+    inset 0 0 0 1px rgba(186, 145, 79, 0.45),
+    0 18px 36px -18px rgba(0, 0, 0, 0.9);
+}
+html.dark .grain {
+  opacity: 0.25;
+}
+
+/* Theme switch: circular reveal from the toggle (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
 }
