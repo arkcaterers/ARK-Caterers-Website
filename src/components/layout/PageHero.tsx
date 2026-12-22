@@ -9,16 +9,18 @@ type Props = {
   eyebrow: string;
   title: string;
   intro?: string;
-  image: { src: string; alt: string };
+  image?: { src: string; alt: string };
   crumb: string;
 };
 
 export function PageHero({ eyebrow, title, intro, image, crumb }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-maroon pb-20 pt-40 text-ivory lg:pb-28 lg:pt-48">
-      <Parallax offset={80} className="!absolute inset-0 -z-20">
-        <Image src={image.src.startsWith("http") ? image.src + "&w=1920" : image.src} alt="" fill priority sizes="100vw" className="animate-slow-zoom object-cover" />
-      </Parallax>
+      {image ? (
+        <Parallax offset={80} className="!absolute inset-0 -z-20">
+          <Image src={image.src.startsWith("http") ? image.src + "&w=1920" : image.src} alt="" fill priority sizes="100vw" className="animate-slow-zoom object-cover" />
+        </Parallax>
+      ) : null}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-maroon-950/85 via-maroon/80 to-maroon/95" aria-hidden />
       <div className="mx-auto max-w-4xl px-5 text-center">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-center gap-1.5 text-xs text-ivory/70">
