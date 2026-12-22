@@ -9,6 +9,7 @@ import { img } from "@/data/images";
 import { dishCount, menu, menuGroups } from "@/data/menu";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { ease } from "@/components/motion/tokens";
+import { useMenuView } from "@/lib/menuView";
 
 /** Jump to the explorer and put the cursor in its search box. */
 function focusSearch() {
@@ -19,10 +20,11 @@ function focusSearch() {
 }
 
 /**
- * Mobile-first menu hero: crest, title, a search "field" that jumps into the
- * explorer, and four story-style collection circles.
+ * Mobile-first menu hero: crest and title. In the Customize view it also has a
+ * search "field" that jumps into the explorer and four collection circles.
  */
 export function MenuHero() {
+  const customizing = useMenuView() === "customize";
   return (
     <section className="relative isolate overflow-hidden bg-maroon pb-10 pt-24 text-ivory md:pb-16 md:pt-36">
       <div className="hero-glow-slow absolute left-1/2 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-burgundy/70 blur-3xl md:h-[620px] md:w-[620px]" aria-hidden />
@@ -60,11 +62,17 @@ export function MenuHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.5 }}
         >
-          {dishCount} dishes across {menu.length} categories. Tap <strong className="text-gold">+</strong> on anything you love to
-          build your own menu.
+          {customizing ? (
+            <>
+              {dishCount} dishes across {menu.length} categories. Tap <strong className="text-gold">+</strong> on anything you
+              love to build your own menu.
+            </>
+          ) : (
+            "Firewood biriyani, served on the banana leaf. Pick a package, or customize your own menu."
+          )}
         </motion.p>
 
-        <motion.button
+        {customizing ? <motion.button
           type="button"
           onClick={focusSearch}
           className="group mx-auto mt-7 flex w-full max-w-md items-center gap-3 rounded-2xl bg-ivory px-4 py-3.5 text-left text-ember shadow-[0_20px_40px_-20px_rgba(0,0,0,.6)] ring-1 ring-gold/40 transition hover:ring-gold"
@@ -81,11 +89,11 @@ export function MenuHero() {
             <span className="block text-xs text-ember-soft">Biryani, chicken 65, payasam…</span>
           </span>
           <ChevronRight className="h-4 w-4 text-gold-deep transition group-hover:translate-x-0.5" aria-hidden />
-        </motion.button>
+        </motion.button> : null}
       </div>
 
       {/* Story-style collection circles */}
-      <nav aria-label="Menu collections" className="mx-auto mt-9 max-w-3xl px-3 md:mt-12">
+      {customizing ? <nav aria-label="Menu collections" className="mx-auto mt-9 max-w-3xl px-3 md:mt-12">
         <ul className="grid grid-cols-4 gap-1">
           {menuGroups.map((g, i) => {
             const count = menu.filter((c) => c.group === g.id).reduce((n, c) => n + c.dishes.length, 0);
@@ -117,7 +125,7 @@ export function MenuHero() {
             );
           })}
         </ul>
-      </nav>
+      </nav> : null}
     </section>
   );
 }

@@ -57,6 +57,12 @@ export function useSelection() {
     has: (id: string) => items.some((d) => d.id === id),
     toggle: (dish: SelectedDish) =>
       write(items.some((d) => d.id === dish.id) ? items.filter((d) => d.id !== dish.id) : [...items, dish]),
+    /** One package per meat: choosing Gold replaces Silver. Dishes already added stay. */
+    togglePackage: (pkg: SelectedDish) => {
+      const family = pkg.id.slice(0, pkg.id.lastIndexOf("-") + 1);
+      const others = items.filter((d) => !d.id.startsWith(family));
+      write(items.some((d) => d.id === pkg.id) ? others : [pkg, ...others]);
+    },
     remove: (id: string) => write(items.filter((d) => d.id !== id)),
     clear: () => write([]),
   };

@@ -2,41 +2,34 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { ChevronUp, ClipboardList, Trash2, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, ChevronUp, ClipboardList, Trash2, X } from "lucide-react";
 import { useSelection } from "@/lib/selection";
 import type { AddedDetail } from "@/lib/menuEvents";
+import { isPackage } from "@/data/packages";
 import { whatsappLink } from "@/lib/site";
 import { DietMark, WhatsAppIcon } from "@/components/ui/Icons";
 
-type Flyer = { id: number; x: number; y: number };
-
 /**
- * Floating "My Menu" tray: a gold dot flies from each Add button into it,
- * a toast confirms the dish, and the tray opens into a sheet.
+ * Floating "My Menu" tray: its count zooms in on every add, a tick message
+ * slides in to confirm, and the tray opens into a sheet.
  */
 export function MyMenuTray() {
   const selection = useSelection();
   const count = selection.items.length;
   const [open, setOpen] = useState(false);
-  const [flyers, setFlyers] = useState<Flyer[]>([]);
-  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
-  const trayRef = useRef<HTMLButtonElement>(null);
-  const [target, setTarget] = useState({ x: 0, y: 0 });
+  const [toast, setToast] = useState<{ id: number; text: string; added: boolean } | null>(null);
   const drag = useDragControls();
 
   useEffect(() => {
     let n = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const onAdd = (e: Event) => {
-      const { x, y, name, added } = (e as CustomEvent<AddedDetail>).detail;
+      const { name, added } = (e as CustomEvent<AddedDetail>).detail;
       const id = ++n;
-      const r = trayRef.current?.getBoundingClientRect();
-      setTarget(r ? { x: r.left + 28, y: r.top + r.height / 2 } : { x: window.innerWidth / 2, y: window.innerHeight - 60 });
-      if (added) setFlyers((f) => [...f, { id, x, y }]);
-      setToast({ id, text: added ? `${name} added to your menu` : `${name} removed` });
+      setToast({ id, text: added ? `${name} added to your menu` : `${name} removed`, added });
       clearTimeout(timer);
-      timer = setTimeout(() => setToast(null), 2200);
+      timer = setTimeout(() => setToast(null), 3500);
     };
     window.addEventListener("ark:menu-add", onAdd);
     return () => {
@@ -57,7 +50,7 @@ export function MyMenuTray() {
   }, [open]);
 
   const waMessage = [
-    "Hello ARK Caterers! I'd like a quote for these dishes:",
+    "Hello ARK Caterers! I'd like a quote for this menu:",
     ...selection.items.map((d, i) => `${i + 1}. ${d.name}`),
     "",
     "Event date: ",
@@ -65,52 +58,53 @@ export function MyMenuTray() {
     "Location: ",
   ].join("\n");
 
-  const veg = selection.items.filter((d) => d.diet === "veg").length;
+  const packs = selection.items.filter((d) => isPackage(d.id)).length;
+  const dishes = count - packs;
+  const summary = [
+    packs ? `${packs} package${packs === 1 ? "" : "s"}` : null,
+    dishes ? `${dishes} dish${dishes === 1 ? "" : "es"}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <>
-      {/* Flying dots */}
-      <div className="pointer-events-none fixed inset-0 z-[65]" aria-hidden>
-        <AnimatePresence>
-          {flyers.map((f) => (
-            <motion.span
-              key={f.id}
-              className="absolute left-0 top-0 h-4 w-4 rounded-full bg-gold shadow-[0_0_0_4px_rgba(184,147,82,.25)]"
-              initial={{ x: f.x - 8, y: f.y - 8, scale: 1, opacity: 1 }}
-              animate={{
-                x: [f.x - 8, (f.x + target.x) / 2, target.x - 8],
-                y: [f.y - 8, Math.min(f.y, target.y) - 140, target.y - 8],
-                scale: [1, 1.3, 0.5],
-              }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.75, ease: [0.45, 0, 0.2, 1] }}
-              onAnimationComplete={() => setFlyers((all) => all.filter((x) => x.id !== f.id))}
-            />
-          ))}
+      {/* Confirmation message: slides up on phones, in from the right on desktop */}
+      <div className="pointer-events-none fixed inset-x-4 bottom-[9.75rem] z-[41] flex justify-center lg:inset-x-auto lg:bottom-28 lg:right-8" role="status">
+        <AnimatePresence mode="popLayout">
+          {toast ? (
+            <motion.div
+              key={toast.id}
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 24, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl bg-cream py-3 pl-4 pr-3 text-sm font-semibold text-ember shadow-[0_20px_50px_-16px_rgba(0,0,0,.5)] ring-1 ring-gold/40 lg:w-[22rem]"
+            >
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 500, damping: 20, delay: 0.12 }}
+                className="theme-keep flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-maroon text-ivory"
+              >
+                {toast.added ? <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden /> : <X className="h-3.5 w-3.5" aria-hidden />}
+              </motion.span>
+              <span className="min-w-0 flex-1 leading-snug">{toast.text}</span>
+              {count ? (
+                <button type="button" onClick={() => setOpen(true)} className="shrink-0 rounded-full px-3 py-2 text-burgundy transition hover:bg-maroon/10 active:scale-95">
+                  View
+                </button>
+              ) : null}
+            </motion.div>
+          ) : null}
         </AnimatePresence>
       </div>
 
-      {/* Tray + toast */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex flex-col items-center gap-2 px-4 lg:bottom-8">
-        <AnimatePresence>
-          {toast ? (
-            <motion.p
-              key={toast.id}
-              role="status"
-              initial={{ opacity: 0, y: 12, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              className="rounded-full bg-ember px-4 py-2 text-xs font-medium text-ivory shadow-lg"
-            >
-              {toast.text}
-            </motion.p>
-          ) : null}
-        </AnimatePresence>
+      {/* Tray */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex flex-col items-center px-4 lg:bottom-8">
         <AnimatePresence>
           {count > 0 ? (
             <motion.button
-              ref={trayRef}
               type="button"
               onClick={() => setOpen(true)}
               initial={{ y: 80, opacity: 0 }}
@@ -118,15 +112,15 @@ export function MyMenuTray() {
               exit={{ y: 80, opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 28 }}
               whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.97 }}
+              whileTap={{ scale: 0.95 }}
               className="pointer-events-auto flex items-center gap-4 rounded-full bg-maroon py-2.5 pl-2.5 pr-5 text-ivory shadow-[0_24px_60px_-18px_rgba(0,0,0,.65)] ring-1 ring-gold/50"
-              aria-label={`Open my menu, ${count} dishes`}
+              aria-label={`Open my menu, ${summary}`}
             >
               <motion.span
                 key={count}
-                initial={{ scale: 1.5 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 500, damping: 18 }}
                 className="flex h-11 w-11 items-center justify-center rounded-full bg-gold font-display text-xl font-bold text-maroon-950"
               >
                 {count}
@@ -134,7 +128,7 @@ export function MyMenuTray() {
               <span className="text-left leading-tight">
                 <span className="block text-sm font-semibold">My Menu</span>
                 <span className="block text-[0.7rem] text-ivory/70">
-                  {veg} veg · {count - veg} non-veg
+                  {summary}
                 </span>
               </span>
               <ChevronUp className="h-4 w-4 text-gold" aria-hidden />
@@ -213,7 +207,7 @@ export function MyMenuTray() {
                     </motion.li>
                   ))}
                 </AnimatePresence>
-                {!count ? <li className="py-12 text-center text-ember-soft">Your menu is empty. Add a few dishes!</li> : null}
+                {!count ? <li className="py-12 text-center text-ember-soft">Your menu is empty. Choose a package or add a few dishes.</li> : null}
               </ul>
               <div className="space-y-3 border-t border-gold/30 bg-cream p-6">
                 <Link

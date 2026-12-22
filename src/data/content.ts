@@ -131,7 +131,7 @@ export const promises = [
   },
   {
     title: "Menus made for you",
-    text: "No fixed packages you must squeeze into. We build the menu around your guests, traditions and budget.",
+    text: "Start with a biryani package or customize every dish. We build the menu around your guests, traditions and budget.",
   },
   {
     title: "Clear, honest quotes",
@@ -220,7 +220,7 @@ export const faqs = [
   },
   {
     q: "What is the minimum number of guests?",
-    a: "We cater gatherings of all sizes, from small family functions to weddings with over a thousand guests. For bulk biryani, orders are taken by the kilo.",
+    a: "We cater gatherings of all sizes, from small family functions to weddings with over a thousand guests. Our biryani packages are for 100 guests and above. For bulk biryani, orders are taken by the kilo.",
   },
   {
     q: "Do you offer pure vegetarian catering?",
@@ -236,7 +236,7 @@ export const faqs = [
   },
   {
     q: "Can I customise the menu?",
-    a: "Absolutely. Pick dishes from our menu, mix vegetarian and non-vegetarian items, or ask for a family recipe. You can even build a shortlist on our Menu page and send it to us.",
+    a: "Absolutely. Choose a chicken or mutton package, or tap Customize menu to pick your own dishes, mix vegetarian and non-vegetarian items, or ask for a family recipe. Then send your list to us from the Menu page.",
   },
   {
     q: "How do I confirm a booking?",

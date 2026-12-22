@@ -17,7 +17,7 @@ export function AddButton({ id, name, category, diet, tone = "light", size = "md
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: 0.88 }}
+      whileTap={{ scale: 0.95 }}
       whileHover={{ scale: 1.05 }}
       transition={{ type: "spring", stiffness: 500, damping: 22 }}
       onClick={(e) => {

@@ -1,0 +1,90 @@
+/**
+ * Biriyani packages, taken from the 2026 Chicken and Mutton menu cards.
+ * Like the rest of the site, prices are intentionally NOT listed here.
+ */
+export type Meat = "chicken" | "mutton";
+export type Tier = "silver" | "gold" | "platinum";
+
+export type PackageItem = {
+  name: string;
+  /** choices or detail shown under the name */
+  detail?: string;
+  /** not in the package below this one */
+  extra?: boolean;
+};
+
+export type MenuPackage = {
+  id: string;
+  meat: Meat;
+  tier: Tier;
+  name: string;
+  summary: string;
+  items: PackageItem[];
+};
+
+export const meats: { id: Meat; label: string; photo: { src: string; alt: string } }[] = [
+  {
+    id: "chicken",
+    label: "Chicken",
+    photo: { src: "/gallery/chicken-biriyani-leaf.webp", alt: "Chicken biriyani with sides on a banana leaf" },
+  },
+  {
+    id: "mutton",
+    label: "Mutton",
+    photo: { src: "/gallery/mutton-biriyani-leaf.webp", alt: "Mutton biriyani on a banana leaf" },
+  },
+];
+
+const sweet: PackageItem = { name: "Sweet", detail: "Pineapple Kesari or Bread Halwa" };
+const sides: PackageItem = { name: "Onion Raitha & Brinjal Pachadi" };
+const starter: PackageItem = { name: "Chicken 65 or Chicken Masala" };
+const service: PackageItem = { name: "Water bottle, banana leaf & service" };
+
+const tiers: { tier: Tier; label: string; summary: string; items: (biriyani: PackageItem) => PackageItem[] }[] = [
+  {
+    tier: "silver",
+    label: "Silver",
+    summary: "The essentials: biriyani, sides and a sweet.",
+    items: (b) => [b, sweet, sides, { name: "Ice Cream" }, service],
+  },
+  {
+    tier: "gold",
+    label: "Gold",
+    summary: "Everything in Silver, plus a chicken dish on every leaf.",
+    items: (b) => [b, { ...starter, extra: true }, sweet, sides, { name: "Ice Cream" }, service],
+  },
+  {
+    tier: "platinum",
+    label: "Platinum",
+    summary: "The Gold feast with curd rice and a bigger dessert course.",
+    items: (b) => [
+      b,
+      starter,
+      sweet,
+      sides,
+      { name: "Curd Rice with Pickle", extra: true },
+      { name: "Fruit Salad with Ice Cream", extra: true },
+      { name: "Abukatta Ice Cream", extra: true },
+      service,
+    ],
+  },
+];
+
+export const packages: MenuPackage[] = meats.flatMap((m) =>
+  tiers.map((t) => ({
+    id: `package:${m.id}-${t.tier}`,
+    meat: m.id,
+    tier: t.tier,
+    name: `${m.label} ${t.label}`,
+    summary: t.summary,
+    items: t.items({ name: `${m.label} Biriyani`, detail: "Cooked over firewood" }),
+  })),
+);
+
+export const isPackage = (id: string) => id.startsWith("package:");
+
+export const packageTerms = [
+  "Packages are for 100 guests and above.",
+  "Transport and service are charged extra below 200 guests.",
+  "Buffet setup, table frills and leaf cleaning are extra.",
+];

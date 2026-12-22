@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { CalendarCheck, Info, Leaf, Utensils } from "lucide-react";
 import { MenuHero } from "@/components/menu/MenuHero";
-import { SignatureStrip } from "@/components/menu/SignatureStrip";
-import { MenuExplorer } from "@/components/menu/MenuExplorer";
+import { MenuExperience } from "@/components/menu/MenuExperience";
 import { MyMenuTray } from "@/components/menu/MyMenuTray";
 import { CtaBand } from "@/components/home/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Catering Menu",
   description:
-    "Explore the ARK Caterers menu: mutton and chicken firewood biryani, meat and seafood dishes, South Indian tiffin, banana-leaf meals, sweets and live counters. Build your own menu and get a quote.",
+    "Chicken and mutton firewood biryani packages from ARK Caterers: Silver, Gold and Platinum, served on the banana leaf. Pick a package or customize your own menu and get a quote.",
   alternates: { canonical: "/menu" },
 };
 
@@ -25,10 +24,7 @@ export default function MenuPage() {
   return (
     <>
       <MenuHero />
-      <SignatureStrip />
-      <div className="pb-16 md:pb-24">
-        <MenuExplorer />
-      </div>
+      <MenuExperience />
 
       <section aria-label="Good to know" className="border-t border-gold/30 bg-cream py-10 md:py-16">
         <p className="eyebrow mx-auto max-w-7xl px-5 text-[0.6rem] text-gold-deep lg:px-8">Good to know</p>
