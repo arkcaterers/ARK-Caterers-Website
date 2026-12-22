@@ -12,10 +12,10 @@ export const site = {
     "ARK Caterers is a Chennai catering kitchen for weddings, birthdays, corporate events and daily meals: traditional South Indian vegetarian feasts, Chettinad non-veg specialities, slow-cooked biryani and live counters.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://arkcaterers.com",
 
-  phone: "+91 97108 72751",
-  phoneHref: "tel:+919710872751",
+  phone: "+91 8825 742 506",
+  phoneHref: "tel:+918825742506",
   /** WhatsApp number in international format, digits only */
-  whatsapp: "919710872751",
+  whatsapp: "918825742506",
   email: "contact@arkcaterers.com",
 
   city: "Chennai",

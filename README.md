@@ -60,7 +60,7 @@ This website is the business's online home. It is designed to:
 | | |
 | --- | --- |
 | **Business** | ARK Caterers, Chennai, Tamil Nadu |
-| **Phone / WhatsApp** | +91 97108 72751 |
+| **Phone / WhatsApp** | +91 8825 742 506 |
 | **Email** | contact@arkcaterers.com |
 | **Tagline** | You Celebrate, We Take Care |
 | **Seal** | A Royal Kitchen |
@@ -406,7 +406,7 @@ quotes, and commit. Vercel redeploys automatically in about a minute.
 
 | What you want to change | File | Notes |
 | --- | --- | --- |
-| Phone, WhatsApp, email, address, hours | `src/lib/site.ts` | WhatsApp number is digits only, e.g. `919710872751` |
+| Phone, WhatsApp, email, address, hours | `src/lib/site.ts` | WhatsApp number is digits only, e.g. `918825742506` |
 | Service areas | `src/lib/site.ts` → `serviceAreas` | Shown on the home page and in Google data |
 | Instagram / Facebook / YouTube | `src/lib/site.ts` → `social` | Leave `""` to hide an icon |
 | Menu dishes | `src/data/menu.ts` | Add `signature: true` for the badge; `note` for portions. **Do not add prices.** |
@@ -574,7 +574,7 @@ and link the website from the **Google Business Profile**.
 
 <div align="center">
 
-**ARK Caterers** · Chennai, Tamil Nadu · +91 97108 72751 · contact@arkcaterers.com
+**ARK Caterers** · Chennai, Tamil Nadu · +91 8825 742 506 · contact@arkcaterers.com
 
 *You Celebrate, We Take Care.*
 
