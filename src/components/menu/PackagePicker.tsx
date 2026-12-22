@@ -9,13 +9,13 @@ import { useSelection } from "@/lib/selection";
 import { announceAdd } from "@/lib/menuEvents";
 import { ease, springPop } from "@/components/motion/tokens";
 
-/** Chicken / Mutton switch and three packages, with Gold in the middle as the recommended one. */
+/** Chicken / Mutton switch and three packages, with Package 2 in the middle as the recommended one. */
 export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
   const [meat, setMeat] = useState<Meat>("chicken");
   const rail = useRef<HTMLUListElement>(null);
   const shown = packages.filter((p) => p.meat === meat);
 
-  // On phones the cards swipe sideways: start on Gold, with the other two peeking in
+  // On phones the cards swipe sideways: start on Package 2, with the other two peeking in
   useLayoutEffect(() => {
     const el = rail.current;
     const gold = el?.querySelector<HTMLElement>('[data-tier="gold"]');
@@ -105,8 +105,8 @@ function PackageCard({ pkg }: { pkg: MenuPackage }) {
   const photo = meats.find((m) => m.id === pkg.meat)!.photo;
 
   const pick = (el: HTMLElement) => {
-    selection.togglePackage({ id: pkg.id, name: `${pkg.name} Package`, category: "Biriyani package", diet: "nonveg" });
-    announceAdd(el, `${pkg.name} Package`, !picked);
+    selection.togglePackage({ id: pkg.id, name: pkg.name, category: "Biriyani package", diet: "nonveg" });
+    announceAdd(el, pkg.name, !picked);
   };
 
   return (
@@ -147,7 +147,7 @@ function PackageCard({ pkg }: { pkg: MenuPackage }) {
       </div>
 
       <div className={`flex flex-1 flex-col p-5 md:p-6 ${gold ? "lg:pb-8" : ""}`}>
-        <h3 className={`text-[1.8rem] leading-none ${gold ? "text-gold md:text-4xl" : "text-maroon"}`}>{pkg.name}</h3>
+        <h3 className={`text-[1.8rem] lining-nums leading-none ${gold ? "text-gold md:text-4xl" : "text-maroon"}`}>{pkg.name}</h3>
         <p className={`mt-2 text-[0.88rem] leading-relaxed ${gold ? "text-ivory/80" : "text-ember-soft"}`}>{pkg.summary}</p>
 
         <ul className={`mt-4 flex-1 space-y-2.5 border-t pt-4 text-[0.92rem] ${gold ? "border-gold/30" : "border-gold/25"}`}>

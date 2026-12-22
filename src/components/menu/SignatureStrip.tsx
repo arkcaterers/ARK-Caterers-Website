@@ -8,13 +8,15 @@ import { img } from "@/data/images";
 import { dishId, menu } from "@/data/menu";
 import { DietMark } from "@/components/ui/Icons";
 import { ease } from "@/components/motion/tokens";
+import { useDragScroll } from "@/lib/useDragScroll";
 import { AddButton } from "./AddButton";
 
 const signatures = menu.flatMap((c) => c.dishes.filter((d) => d.signature).map((d) => ({ dish: d, cat: c })));
 
-/** Swipeable (scroll-snap) row of the chef's signature dishes. */
+/** Swipeable, mouse-draggable (scroll-snap) row of the chef's signature dishes. */
 export function SignatureStrip() {
   const rail = useRef<HTMLUListElement>(null);
+  useDragScroll(rail);
   const nudge = (dir: 1 | -1) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
 
   return (
@@ -38,7 +40,7 @@ export function SignatureStrip() {
 
       <ul
         ref={rail}
-        className="no-scrollbar mt-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto scroll-smooth px-5 pb-4 md:mt-10 md:gap-5 lg:scroll-px-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
+        className="no-scrollbar mt-6 flex cursor-grab select-none snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto scroll-smooth px-5 pb-4 md:mt-10 md:gap-5 lg:scroll-px-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
       >
         {signatures.map(({ dish, cat }, i) => (
           <motion.li

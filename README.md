@@ -198,8 +198,8 @@ The page is designed **mobile first**: every layout starts from a phone and grow
 desktops.
 
 The page opens on the **biriyani packages** (`PackagePicker.tsx`, data in `src/data/packages.ts`): a
-Chicken / Mutton switch and three cards, Silver, Gold and Platinum. Gold sits in the middle, larger and
-marked as recommended; on phones the cards swipe and start on Gold. Prices are never shown.
+Chicken / Mutton switch and three cards, Package 1, 2 and 3. Package 2 sits in the middle, larger and
+marked as recommended; on phones the cards swipe and start on Package 2. Prices are never shown.
 
 **Customize menu** opens everything below. The view is kept in the URL hash (`src/lib/menuView.ts`), so
 Back returns to the packages.
@@ -207,7 +207,7 @@ Back returns to the packages.
 1. **Menu hero**: crest and "Our Menu"; in the Customize view also a **search card** that jumps into
    the explorer and focuses its search box, and four **story-style collection circles** (gold ring)
    that jump to each part of the menu.
-2. **Chef's signatures**: a swipeable row of signature dishes (native scroll-snap on phones; arrow
+2. **Chef's signatures**: a swipeable row of signature dishes (native scroll-snap on phones; mouse drag and arrow
    buttons on desktop), each with an Add button.
 3. **Menu explorer**:
    - A sticky toolbar with **search** (matches are highlighted), a **Veg / Non-veg filter** (symbols

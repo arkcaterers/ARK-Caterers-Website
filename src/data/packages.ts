@@ -3,6 +3,7 @@
  * Like the rest of the site, prices are intentionally NOT listed here.
  */
 export type Meat = "chicken" | "mutton";
+/** Internal keys only: visitors see Package 1, 2 and 3. */
 export type Tier = "silver" | "gold" | "platinum";
 
 export type PackageItem = {
@@ -43,20 +44,20 @@ const service: PackageItem = { name: "Water bottle, banana leaf & service" };
 const tiers: { tier: Tier; label: string; summary: string; items: (biriyani: PackageItem) => PackageItem[] }[] = [
   {
     tier: "silver",
-    label: "Silver",
+    label: "Package 1",
     summary: "The essentials: biriyani, sides and a sweet.",
     items: (b) => [b, sweet, sides, { name: "Ice Cream" }, service],
   },
   {
     tier: "gold",
-    label: "Gold",
-    summary: "Everything in Silver, plus a chicken dish on every leaf.",
+    label: "Package 2",
+    summary: "Everything in Package 1, plus a chicken dish on every leaf.",
     items: (b) => [b, { ...starter, extra: true }, sweet, sides, { name: "Ice Cream" }, service],
   },
   {
     tier: "platinum",
-    label: "Platinum",
-    summary: "The Gold feast with curd rice and a bigger dessert course.",
+    label: "Package 3",
+    summary: "Everything in Package 2, with curd rice and a bigger dessert course.",
     items: (b) => [
       b,
       starter,

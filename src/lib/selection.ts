@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { packages } from "@/data/packages";
 
 /**
  * "My menu" shortlist. Visitors add dishes on the Menu page and the list is
@@ -18,7 +19,9 @@ function read(): SelectedDish[] {
   if (cache) return cache;
   try {
     const raw = window.localStorage.getItem(KEY);
-    cache = raw ? (JSON.parse(raw) as SelectedDish[]) : EMPTY;
+    const saved = raw ? (JSON.parse(raw) as SelectedDish[]) : EMPTY;
+    // Packages always show their current name, even if saved under an older one
+    cache = saved.map((d) => ({ ...d, name: packages.find((p) => p.id === d.id)?.name ?? d.name }));
   } catch {
     cache = EMPTY;
   }
@@ -57,7 +60,7 @@ export function useSelection() {
     has: (id: string) => items.some((d) => d.id === id),
     toggle: (dish: SelectedDish) =>
       write(items.some((d) => d.id === dish.id) ? items.filter((d) => d.id !== dish.id) : [...items, dish]),
-    /** One package per meat: choosing Gold replaces Silver. Dishes already added stay. */
+    /** One package per meat: choosing Package 2 replaces Package 1. Dishes already added stay. */
     togglePackage: (pkg: SelectedDish) => {
       const family = pkg.id.slice(0, pkg.id.lastIndexOf("-") + 1);
       const others = items.filter((d) => !d.id.startsWith(family));

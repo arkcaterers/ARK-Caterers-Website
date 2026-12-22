@@ -193,7 +193,7 @@ export function MyMenuTray() {
                     >
                       <DietMark diet={d.diet} />
                       <div className="min-w-0 flex-1">
-                        <p className="font-display text-xl font-semibold leading-tight text-maroon">{d.name}</p>
+                        <p className="font-display text-xl lining-nums font-semibold leading-tight text-maroon">{d.name}</p>
                         <p className="text-xs text-ember-soft">{d.category}</p>
                       </div>
                       <button

@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Catering Menu",
   description:
-    "Chicken and mutton firewood biryani packages from ARK Caterers: Silver, Gold and Platinum, served on the banana leaf. Pick a package or customize your own menu and get a quote.",
+    "Chicken and mutton firewood biryani packages from ARK Caterers, served on the banana leaf. Pick Package 1, 2 or 3 or customize your own menu and get a quote.",
   alternates: { canonical: "/menu" },
 };
 

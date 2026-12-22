@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { nav, site, whatsappLink, defaultWhatsappMessage } from "@/lib/site";
 import { services } from "@/data/content";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YoutubeIcon } from "@/components/ui/Icons";
@@ -11,7 +11,6 @@ export function Footer() {
     { href: site.social.instagram, label: "Instagram", Icon: InstagramIcon },
     { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },
     { href: site.social.youtube, label: "YouTube", Icon: YoutubeIcon },
-    { href: site.url, label: "Website", Icon: Globe },
   ].filter((s) => s.href);
 
   return (
@@ -42,7 +41,7 @@ export function Footer() {
                   aria-label={label}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 text-gold transition duration-300 hover:-translate-y-0.5 hover:bg-gold hover:text-maroon-950"
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon />
                 </a>
               ))}
             </div>
