@@ -57,9 +57,9 @@ export default function AboutPage() {
                 arrive on time, hot, and served with a smile.
               </p>
               <p>
-                Our menu brings together the best of Tamil cooking: banana-leaf virundhu with sambar, rasam and
-                vatha kulambu; Chettinad mutton and kola urundai; seafood from the coast; and the slow-cooked biryani
-                that has become our signature.
+                Our signature is firewood biryani, cooked our own style and served hot to your guests. Around it we
+                build the rest of the feast: mutton and chicken fries and gravies, kola urundai and seafood, with
+                banana-leaf vegetarian meals for those who prefer them.
               </p>
               <p>
                 We plan every event with you, cook fresh on the day, and look after the details: serving staff,

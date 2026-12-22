@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Catering Menu",
   description:
-    "Explore the ARK Caterers menu: mutton and chicken biryani, Chettinad specialities, seafood, South Indian tiffin, banana-leaf meals, sweets and live counters. Build your own menu and get a quote.",
+    "Explore the ARK Caterers menu: mutton and chicken firewood biryani, meat and seafood dishes, South Indian tiffin, banana-leaf meals, sweets and live counters. Build your own menu and get a quote.",
   alternates: { canonical: "/menu" },
 };
 

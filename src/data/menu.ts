@@ -30,7 +30,7 @@ export type MenuCategory = {
 export type MenuGroupId = "nonveg" | "veg" | "sweets" | "counters";
 
 export const menuGroups: { id: MenuGroupId; title: string; tagline: string; image: ImageKey }[] = [
-  { id: "nonveg", title: "Meat, Seafood & Egg", tagline: "Chettinad masalas, slow-cooked biryani and coastal seafood", image: "biryaniSpoon" },
+  { id: "nonveg", title: "Meat, Seafood & Egg", tagline: "Firewood biryani, mutton and chicken masalas, and coastal seafood", image: "biryaniSpoon" },
   { id: "veg", title: "Vegetarian", tagline: "Banana-leaf virundhu, tiffin favourites and comforting gravies", image: "tamilThali" },
   { id: "sweets", title: "Sweets & Refreshments", tagline: "Payasam, ice creams, juices and filter coffee", image: "sweets" },
   { id: "counters", title: "Counters & Extras", tagline: "Live counters and the finishing touches guests remember", image: "buffet" },
@@ -55,48 +55,10 @@ export const menu: MenuCategory[] = [
       {
         name: "Mutton Kola Urundai",
         description:
-          "A Chettinad classic. Minced mutton ground with roasted gram, coconut and spices, shaped into small balls and fried crisp outside, soft inside.",
+          "Minced mutton ground with roasted gram, coconut and spices, shaped into small balls and fried crisp outside, soft inside.",
         diet: "nonveg",
         note: "Serves 8–10 per kg",
         signature: true,
-      },
-      {
-        name: "Mutton Nalli Masala",
-        description:
-          "Marrow-filled shank bones simmered slowly in a deep red onion and tomato masala enriched by the marrow.",
-        diet: "nonveg",
-        note: "Serves 8–10 per kg",
-      },
-      {
-        name: "Mutton Keema Balls",
-        description:
-          "Seasoned minced mutton with onion, green chilli and herbs, rolled and fried golden. Served as a starter with chutney.",
-        diet: "nonveg",
-        note: "Serves 8–10 per kg",
-      },
-      {
-        name: "Mutton Head Curry (Thalakari)",
-        description:
-          "Meat from the head slow-cooked in a pepper-forward gravy until soft, giving a rich, full-bodied curry.",
-        diet: "nonveg",
-      },
-      {
-        name: "Mutton Brain Curry",
-        description:
-          "A delicate, creamy dish cooked gently with onion, pepper and turmeric, finished with ginger and coriander.",
-        diet: "nonveg",
-      },
-      {
-        name: "Mutton Liver Curry",
-        description:
-          "Cubes of liver cooked briefly with onion, pepper and warm spices so they stay soft, coated in a thick, dark gravy.",
-        diet: "nonveg",
-      },
-      {
-        name: "Mutton Kudal Curry",
-        description:
-          "A traditional Tamil curry of goat intestine simmered until tender in a spiced coconut and tomato gravy. Good with idli, dosa or rice.",
-        diet: "nonveg",
       },
     ],
   },
@@ -110,7 +72,7 @@ export const menu: MenuCategory[] = [
       {
         name: "Mutton Biryani",
         description:
-          "Fragrant rice layered and slow-cooked with tender mutton, fried onions, mint, coriander and whole spices, so every grain carries the flavour of the meat.",
+          "Fragrant rice cooked over firewood with tender mutton, fried onions, mint, coriander and whole spices, so every grain carries the flavour of the meat.",
         diet: "nonveg",
         note: "Serves 7–8 per kg",
         signature: true,
@@ -140,15 +102,8 @@ export const menu: MenuCategory[] = [
     image: "tandoori",
     title: "Chicken Preparations",
     group: "nonveg",
-    intro: "Starters and grills for a crowd.",
+    intro: "Crisp, spicy chicken starters for a crowd.",
     dishes: [
-      {
-        name: "Dragon Chicken",
-        description:
-          "Crisp-fried chicken strips tossed in a sticky, sweet and spicy Indo-Chinese chilli sauce with sesame and spring onion.",
-        diet: "nonveg",
-        note: "Serves 8–10 per kg",
-      },
       {
         name: "Chicken Lollipop",
         description:
@@ -156,22 +111,9 @@ export const menu: MenuCategory[] = [
         diet: "nonveg",
       },
       {
-        name: "Chicken Tikka",
-        description:
-          "Boneless chicken in spiced yoghurt, skewered with peppers and onion and grilled until lightly charred. Served with mint chutney.",
-        diet: "nonveg",
-        signature: true,
-      },
-      {
-        name: "Chicken Malai Kabab",
-        description:
-          "A mild, creamy kabab marinated in cream, yoghurt, cardamom and white pepper, grilled so it stays soft and juicy.",
-        diet: "nonveg",
-      },
-      {
         name: "Chicken Kola Urundai",
         description:
-          "The chicken version of the Chettinad meatball: minced chicken with roasted gram, coconut and spices, fried crunchy and golden.",
+          "Our chicken kola: minced chicken with roasted gram, coconut and spices, fried crunchy and golden.",
         diet: "nonveg",
       },
       {
@@ -186,18 +128,6 @@ export const menu: MenuCategory[] = [
           "Bite-sized chicken in a red chilli, ginger and garlic marinade with curry leaves. Crisp and dry, or tossed in a spiced masala.",
         diet: "nonveg",
       },
-      {
-        name: "Dum Tandoori",
-        description:
-          "Large pieces of chicken in a smoky red tandoori marinade, cooked covered so they stay moist.",
-        diet: "nonveg",
-      },
-      {
-        name: "Tandoor Chicken",
-        description:
-          "Chicken on the bone in yoghurt, chilli and garam masala, roasted at high heat for charred edges and a smoky flavour.",
-        diet: "nonveg",
-      },
     ],
   },
   {
@@ -210,7 +140,7 @@ export const menu: MenuCategory[] = [
       {
         name: "Chicken Biryani",
         description:
-          "Aromatic rice cooked with marinated chicken on the bone, fried onions, mint, coriander and whole spices.",
+          "Aromatic rice cooked over firewood with marinated chicken on the bone, fried onions, mint, coriander and whole spices.",
         diet: "nonveg",
         note: "Serves 7–8 per kg",
         signature: true,
@@ -231,12 +161,6 @@ export const menu: MenuCategory[] = [
         diet: "nonveg",
       },
       {
-        name: "Crab Lollipop",
-        description:
-          "Seasoned crab meat shaped around the claw, crumbed and fried crisp so it can be eaten by hand.",
-        diet: "nonveg",
-      },
-      {
         name: "Prawn Masala / Fry",
         description:
           "Prawns cooked quickly so they stay juicy, in a curry-leaf masala or fried dry with chilli and pepper.",
@@ -248,18 +172,6 @@ export const menu: MenuCategory[] = [
           "Fish in a red chilli, turmeric and lemon masala, fried crisp outside and moist inside. Served with onion rings and lemon.",
         diet: "nonveg",
         signature: true,
-      },
-      {
-        name: "Sura Puttu",
-        description:
-          "A coastal Tamil speciality. Shark steamed, flaked and scrambled with onion, garlic, green chilli and curry leaves.",
-        diet: "nonveg",
-      },
-      {
-        name: "Fish Curry",
-        description:
-          "Fish simmered in a tangy tamarind gravy with red chilli, shallots and curry leaves. Best with steamed rice.",
-        diet: "nonveg",
       },
     ],
   },
@@ -346,7 +258,7 @@ export const menu: MenuCategory[] = [
     image: "tiffinSpread",
     title: "South Indian Tiffin",
     group: "veg",
-    intro: "Paniyaram, idiyappam and other tiffin favourites.",
+    intro: "Sweet and spicy paniyaram, and cooling curd rice.",
     dishes: [
       {
         name: "Sweet Kuzhi Paniyaram",
@@ -361,27 +273,9 @@ export const menu: MenuCategory[] = [
         diet: "veg",
       },
       {
-        name: "Mysore Bonda",
-        description:
-          "Light, airy fritters with a thin crisp crust, served hot with coconut chutney and sambar.",
-        diet: "veg",
-      },
-      {
-        name: "Idiyappam",
-        description:
-          "Fine strings of rice dough pressed into nests and steamed. Good with stew, kurma or sweet coconut milk.",
-        diet: "veg",
-      },
-      {
         name: "Curd Rice & Pickle",
         description:
           "Soft rice folded through cool yoghurt with a mustard and curry leaf tempering, topped with spicy pickle.",
-        diet: "veg",
-      },
-      {
-        name: "Chapati / Phulka",
-        description:
-          "Soft whole-wheat flatbreads, griddle-cooked or flame-puffed. Served with kurma or curry.",
         diet: "veg",
       },
     ],
@@ -401,12 +295,6 @@ export const menu: MenuCategory[] = [
         signature: true,
       },
       {
-        name: "Veg Pulao",
-        description:
-          "A mild, aromatic rice of vegetables and whole spices, topped with crisp fried onions.",
-        diet: "veg",
-      },
-      {
         name: "Paneer Butter Masala",
         description:
           "Soft paneer in a smooth, gently sweet tomato, butter and cashew gravy with a swirl of cream.",
@@ -422,12 +310,6 @@ export const menu: MenuCategory[] = [
         name: "Bisi Bele Bath",
         description:
           "Rice, lentils and vegetables cooked with tamarind, ghee and a roasted spice blend until soft and comforting.",
-        diet: "veg",
-      },
-      {
-        name: "Idiyappam with Veg Paya",
-        description:
-          "Steamed string hoppers with a thin, peppery coconut-milk stew of mixed vegetables.",
         diet: "veg",
       },
     ],
@@ -498,7 +380,7 @@ export const menu: MenuCategory[] = [
       {
         name: "Kara Chutney",
         description:
-          "A spicy red chutney of onion, tomato, garlic and dried chilli. For idli, dosa and paniyaram.",
+          "A spicy red chutney of onion, tomato, garlic and dried chilli. For paniyaram and tiffin.",
         diet: "veg",
       },
       {
@@ -526,18 +408,6 @@ export const menu: MenuCategory[] = [
         name: "Gulab Jamun",
         description:
           "Soft milk dumplings fried deep golden and soaked in warm cardamom syrup.",
-        diet: "veg",
-      },
-      {
-        name: "Falooda",
-        description:
-          "Rose syrup, chilled milk, vermicelli and basil seeds, crowned with ice cream and nuts.",
-        diet: "veg",
-      },
-      {
-        name: "Phirni",
-        description:
-          "Creamy ground-rice pudding slow-cooked in milk with cardamom, served chilled with pistachio.",
         diet: "veg",
       },
       {
@@ -599,11 +469,6 @@ export const menu: MenuCategory[] = [
       {
         name: "Butter Milk",
         description: "Chilled spiced yoghurt drink with ginger, green chilli and curry leaves.",
-        diet: "veg",
-      },
-      {
-        name: "Mocktails",
-        description: "Colourful alcohol-free drinks of fruit juice, syrups and soda over ice.",
         diet: "veg",
       },
       {

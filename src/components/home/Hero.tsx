@@ -126,8 +126,8 @@ export function Hero() {
           className="mt-10 grid gap-8 border-t border-maroon/15 pt-8 lg:mt-12 lg:grid-cols-4 lg:gap-0"
         >
           <motion.p {...fade(0.9)} className="max-w-md text-base leading-relaxed text-ember-soft sm:text-lg lg:col-span-2 lg:pr-12">
-            Fresh banana-leaf feasts, slow-cooked biriyani and gloved, hair-netted service for weddings, family
-            functions and offices across Chennai.{" "}
+            Firewood biriyani cooked our own style, non-veg feasts on the banana leaf and gloved, hair-netted service
+            for weddings, parties and events across Chennai.{" "}
             <span className="font-display text-lg italic text-maroon sm:text-xl">{site.tagline}.</span>
           </motion.p>
 

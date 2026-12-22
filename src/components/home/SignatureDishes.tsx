@@ -81,7 +81,7 @@ function Finale() {
       </div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <p className="max-w-xs text-sm font-semibold leading-relaxed">
-          Slow-cooked and served hot from a wide steel basin, with a piece on every leaf and a sealed water bottle
+          Cooked over firewood and served hot from a wide steel basin, with a piece on every leaf and a sealed water bottle
           beside it.
         </p>
         <ButtonLink href="/menu" variant="maroon">

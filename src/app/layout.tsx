@@ -37,6 +37,8 @@ export const metadata: Metadata = {
     "South Indian catering",
     "banana leaf meals catering",
     "biryani catering Chennai",
+    "firewood biryani Chennai",
+    "non veg catering Chennai",
     "corporate catering Chennai",
     "veg catering Chennai",
     "ARK Caterers",
@@ -68,7 +70,7 @@ const jsonLd = {
   email: site.email,
   image: `${site.url}/opengraph-image.png`,
   logo: `${site.url}/brand/logo-maroon.png`,
-  servesCuisine: ["South Indian", "Chettinad", "Tamil", "Biryani"],
+  servesCuisine: ["Biryani", "South Indian", "Tamil"],
   address: {
     "@type": "PostalAddress",
     addressLocality: site.city,

@@ -78,7 +78,7 @@ export function MenuHero() {
           </span>
           <span className="flex-1">
             <span className="block text-sm font-semibold text-maroon">Search the menu</span>
-            <span className="block text-xs text-ember-soft">Biryani, payasam, live dosa…</span>
+            <span className="block text-xs text-ember-soft">Biryani, chicken 65, payasam…</span>
           </span>
           <ChevronRight className="h-4 w-4 text-gold-deep transition group-hover:translate-x-0.5" aria-hidden />
         </motion.button>

@@ -45,8 +45,8 @@ family functions, corporate events and daily office meals.
 
 ## 1. About the project
 
-ARK Caterers is a Chennai catering kitchen. Its menu covers banana-leaf virundhu, Chettinad
-mutton and chicken specialities, coastal seafood, slow-cooked biryani, South Indian tiffin,
+ARK Caterers is a Chennai catering kitchen. Its signature is firewood biryani cooked
+in its own style. The menu also covers mutton, chicken and seafood dishes, South Indian tiffin,
 traditional sweets and live counters.
 
 This website is the business's online home. It is designed to:
@@ -64,14 +64,14 @@ This website is the business's online home. It is designed to:
 | **Email** | contact@arkcaterers.com |
 | **Tagline** | You Celebrate, We Take Care |
 | **Seal** | A Royal Kitchen |
-| **Catering focus** | South Indian veg, veg + non-veg, corporate & daily meals |
+| **Catering focus** | Firewood biryani and non-veg feasts, veg on request, corporate & daily meals |
 
 ---
 
 ## 2. Feature highlights
 
 - 🍛 **8 pages**: Home, About, Services, Menu, Gallery, Reviews, FAQ, Contact, plus a custom 404.
-- 📜 **82 dishes in 16 categories and 4 collections**, with veg / non-veg / egg markers and no prices.
+- 📜 **60 dishes in 16 categories and 4 collections**, with veg / non-veg / egg markers and no prices.
 - 🧾 **"My Menu" shortlist**: visitors add dishes, then request a quote or send the list on WhatsApp.
 - 💬 **Enquiry form → WhatsApp + email**: works with no setup; email turns on with one key in Vercel.
 - ✨ **Premium motion**: logo intro, word-by-word headings, parallax, scroll-drawn lines, 3D tilt,
@@ -420,8 +420,8 @@ quotes, and commit. Vercel redeploys automatically in about a minute.
 
 ```ts
 {
-  name: "Chettinad Chicken Curry",
-  description: "Chicken simmered in a roasted Chettinad masala with black pepper and curry leaves.",
+  name: "Pepper Chicken Curry",
+  description: "Chicken simmered in a roasted masala with black pepper and curry leaves.",
   diet: "nonveg",            // "veg" | "nonveg" | "egg"
   note: "Serves 8–10 per kg", // optional
   signature: true,            // optional

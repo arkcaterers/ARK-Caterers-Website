@@ -9,7 +9,7 @@ export const site = {
   motto: "Tradition served with heart.",
   seal: "A Royal Kitchen",
   description:
-    "ARK Caterers is a Chennai catering kitchen for weddings, birthdays, corporate events and daily meals: traditional South Indian vegetarian feasts, Chettinad non-veg specialities, slow-cooked biryani and live counters.",
+    "ARK Caterers is a Chennai catering kitchen for weddings, birthdays, corporate events and daily meals: firewood biryani cooked our own style, mutton, chicken and seafood dishes, banana-leaf feasts and live counters. Vegetarian menus on request.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://arkcaterers.com",
 
   phone: "+91 8825 742 506",

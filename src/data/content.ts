@@ -9,7 +9,7 @@ export const services = [
       "From the muhurtham breakfast to the reception dinner, we plan every meal of the wedding. Choose a traditional banana-leaf feast served at the table, a buffet with live counters, or both across the days of your celebration.",
     points: [
       "Muhurtham tiffin, lunch virundhu and reception dinner",
-      "Pure-veg or veg + non-veg menus, cooked in separate setups on request",
+      "Non-veg, mixed or pure-veg menus, cooked in separate setups on request",
       "Welcome drinks, live counters and a dessert course",
       "Trained serving staff for leaf service or buffet",
     ],
@@ -64,9 +64,9 @@ export const services = [
   {
     slug: "biryani-orders",
     title: "Bulk Biryani Orders",
-    short: "Slow-cooked mutton and chicken biryani by the kilo, with all the traditional sides.",
+    short: "Firewood mutton and chicken biryani by the kilo, with all the traditional sides.",
     description:
-      "Our biryani is the dish guests ask about. Order it by the kilo for parties, festivals and get-togethers, with raitha, brinjal gravy, chicken 65 and a sweet to round off the meal.",
+      "Our firewood biryani, cooked our own style, is the dish guests ask about. Order it by the kilo for parties, festivals and get-togethers, with raitha, brinjal gravy, chicken 65 and a sweet to round off the meal.",
     points: [
       "Mutton, chicken and vegetable biryani",
       "Raitha, brinjal pachadi, chicken 65 and bread halwa",
@@ -118,8 +118,8 @@ export const promises = [
     text: "Every dish is prepared on the day of your event from fresh ingredients. Nothing is reheated from yesterday.",
   },
   {
-    title: "Authentic Tamil recipes",
-    text: "Chettinad masalas, banana-leaf virundhu and slow-cooked biryani, made the way families in Tamil Nadu cook them.",
+    title: "Our own style of cooking",
+    text: "Firewood biryani, mutton and chicken dishes made to our own recipes and served hot on the banana leaf.",
   },
   {
     title: "Hygiene you can see",
