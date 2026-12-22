@@ -40,7 +40,7 @@ export const site = {
 
   /** Leave a value empty ("") to hide that icon. */
   social: {
-    instagram: "",
+    instagram: "https://www.instagram.com/ark_caterers/",
     facebook: "",
     youtube: "",
   },

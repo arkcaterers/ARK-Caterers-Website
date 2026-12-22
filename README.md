@@ -547,7 +547,7 @@ and link the website from the **Google Business Profile**.
 - [ ] Confirm **opening hours** and **service areas** in `src/lib/site.ts`. They are placeholders.
 - [ ] Add a **street address** if you want one shown (`addressLine` in `src/lib/site.ts`).
 - [ ] Replace the **stock photos** with real event and food photos (`src/data/images.ts`).
-- [ ] Add **Instagram / Facebook / YouTube** links (`src/lib/site.ts` → `social`).
+- [ ] Add **Facebook / YouTube** links (`src/lib/site.ts` → `social`).
 - [ ] Review all **copy** (story, services, promises, FAQs) for accuracy.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` and an **email key** in Vercel.
 - [ ] Send a **test enquiry** and confirm both WhatsApp and email arrive.
