@@ -5,7 +5,7 @@ import { CtaBand } from "@/components/home/CtaBand";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "ARK Caterers posters and photos: chicken and mutton biriyani on the banana leaf, wedding feasts and our serving team.",
+  description: "The ARK Caterers gallery. New photos coming soon.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -16,8 +16,7 @@ export default function GalleryPage() {
         crumb="Gallery"
         eyebrow="A feast for the eyes"
         title="Gallery"
-        intro="Biriyani on the leaf, celebrations and our posters. You celebrate, we take care."
-        image={{ src: "/gallery/banquet-feast.webp", alt: "" }}
+        intro="You celebrate, we take care."
       />
       <section className="py-20 lg:py-24">
         <GalleryGrid />

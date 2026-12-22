@@ -40,6 +40,10 @@ export function GalleryGrid() {
 
   const current = open !== null ? items[open] : null;
 
+  if (gallery.length === 0) {
+    return <p className="px-5 text-center font-display text-2xl text-maroon">New photos coming soon.</p>;
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-5 lg:px-8">
       <LayoutGroup id="gallery-tabs">
