@@ -1,22 +1,20 @@
-import type { Metadata } from "next";
+import { getSite, pageMetadata } from "@/lib/liveSite";
 import { PageHero } from "@/components/layout/PageHero";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { CtaBand } from "@/components/home/CtaBand";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "The ARK Caterers gallery. New photos coming soon.",
-  alternates: { canonical: "/gallery" },
-};
+export const generateMetadata = () => pageMetadata("galleryPage", "/gallery");
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const { galleryPage: page, nav } = await getSite();
   return (
     <>
       <PageHero
-        crumb="Gallery"
-        eyebrow="A feast for the eyes"
-        title="Gallery"
-        intro="You celebrate, we take care."
+        crumb={nav.find((n) => n.id === "/gallery")?.label ?? "Gallery"}
+        eyebrow={page.eyebrow}
+        title={page.title}
+        intro={page.intro}
+        image={page.photo}
       />
       <section className="py-20 lg:py-24">
         <GalleryGrid />

@@ -1,12 +1,13 @@
 import { Plus } from "lucide-react";
-import { faqs } from "@/data/content";
+import { getSite } from "@/lib/liveSite";
 
-export function FaqList({ limit }: { limit?: number }) {
+export async function FaqList({ limit }: { limit?: number }) {
+  const { faqs } = await getSite();
   const list = limit ? faqs.slice(0, limit) : faqs;
   return (
     <div className="border-b border-maroon/15">
       {list.map((f, i) => (
-        <details key={f.q} name="faq" className="group border-t border-maroon/15">
+        <details key={i} name="faq" className="group border-t border-maroon/15">
           <summary className="flex cursor-pointer list-none items-center gap-5 py-6 text-left [&::-webkit-details-marker]:hidden">
             <span className="w-6 shrink-0 text-xs font-extrabold tabular-nums text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
             <span className="flex-1 font-display text-[1.45rem] leading-snug text-maroon transition-all duration-300 group-hover:translate-x-1 group-open:italic sm:text-2xl">

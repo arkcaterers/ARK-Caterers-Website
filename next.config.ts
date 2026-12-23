@@ -13,7 +13,11 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      // Photos uploaded from the ARK CATERERS app
+      { protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/ark-caterers.firebasestorage.app/o/**" },
+    ],
   },
 };
 

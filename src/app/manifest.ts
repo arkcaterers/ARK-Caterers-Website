@@ -1,15 +1,16 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { getSite } from "@/lib/liveSite";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { business, seo, colors } = await getSite();
   return {
-    name: site.name,
-    short_name: "ARK Caterers",
-    description: site.description,
+    name: business.name,
+    short_name: business.name,
+    description: seo.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#F7F1E5",
-    theme_color: "#4A121C",
+    background_color: colors.ivory,
+    theme_color: colors.maroon,
     icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
   };
 }

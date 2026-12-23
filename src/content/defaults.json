@@ -1,0 +1,702 @@
+{
+  "business": {
+    "name": "ARK Caterers",
+    "seal": "A Royal Kitchen",
+    "tagline": "You Celebrate, We Take Care",
+    "phone": "+91 8825 742 506",
+    "whatsapp": "918825742506",
+    "whatsappMessage": "Hello ARK Caterers! I'd like to enquire about catering for my event.",
+    "email": "contact@arkcaterers.com",
+    "city": "Chennai",
+    "region": "Tamil Nadu",
+    "address": "Chennai, Tamil Nadu",
+    "hours": "Every day, 8:00 AM – 9:00 PM",
+    "areas": [
+      "Chennai City",
+      "Tambaram",
+      "Velachery",
+      "OMR & ECR",
+      "Anna Nagar",
+      "Porur",
+      "Avadi",
+      "Chengalpattu",
+      "Kanchipuram",
+      "Tiruvallur"
+    ],
+    "instagram": "https://www.instagram.com/ark_caterers/",
+    "facebook": "",
+    "youtube": ""
+  },
+  "announcement": {
+    "show": false,
+    "text": "",
+    "button": "",
+    "link": "/contact"
+  },
+  "colors": {
+    "maroon": "#4a121d",
+    "burgundy": "#571a26",
+    "gold": "#ba914f",
+    "goldDeep": "#86622a",
+    "ivory": "#fff6e6",
+    "sand": "#f3e4c6"
+  },
+  "seo": {
+    "title": "Wedding & Event Caterers in Chennai",
+    "description": "ARK Caterers is a Chennai catering kitchen for weddings, birthdays, corporate events and daily meals: firewood biryani cooked our own style, mutton, chicken and seafood dishes, banana-leaf feasts and live counters. Vegetarian menus on request.",
+    "keywords": [
+      "caterers in Chennai",
+      "wedding catering Chennai",
+      "South Indian catering",
+      "banana leaf meals catering",
+      "biryani catering Chennai",
+      "firewood biryani Chennai",
+      "non veg catering Chennai",
+      "corporate catering Chennai",
+      "veg catering Chennai",
+      "ARK Caterers"
+    ]
+  },
+  "nav": [
+    {
+      "id": "/",
+      "label": "Home",
+      "show": true
+    },
+    {
+      "id": "/about",
+      "label": "About",
+      "show": true
+    },
+    {
+      "id": "/services",
+      "label": "Services",
+      "show": true
+    },
+    {
+      "id": "/menu",
+      "label": "Menu",
+      "show": true
+    },
+    {
+      "id": "/gallery",
+      "label": "Gallery",
+      "show": true
+    },
+    {
+      "id": "/reviews",
+      "label": "Reviews",
+      "show": true
+    },
+    {
+      "id": "/faq",
+      "label": "FAQ",
+      "show": true
+    },
+    {
+      "id": "/contact",
+      "label": "Contact",
+      "show": true
+    }
+  ],
+  "home": [
+    {
+      "id": "hero",
+      "show": true
+    },
+    {
+      "id": "ribbons",
+      "show": true
+    },
+    {
+      "id": "story",
+      "show": true
+    },
+    {
+      "id": "services",
+      "show": true
+    },
+    {
+      "id": "feast",
+      "show": true
+    },
+    {
+      "id": "promises",
+      "show": true
+    },
+    {
+      "id": "process",
+      "show": true
+    },
+    {
+      "id": "gallery",
+      "show": true
+    },
+    {
+      "id": "reviews",
+      "show": true
+    },
+    {
+      "id": "areas",
+      "show": true
+    },
+    {
+      "id": "cta",
+      "show": true
+    }
+  ],
+  "hero": {
+    "note1": "Banana-leaf catering",
+    "note2": "Weddings · Functions · Offices",
+    "line1": "Royal taste,",
+    "line2": "every",
+    "words": [
+      "celebration.",
+      "wedding.",
+      "reception.",
+      "function.",
+      "birthday.",
+      "feast."
+    ],
+    "text": "Firewood biriyani cooked our own style, non-veg feasts on the banana leaf and gloved, hair-netted service for weddings, parties and events across Chennai.",
+    "button": "Plan your feast"
+  },
+  "ribbons": {
+    "occasions": [
+      "Weddings",
+      "Receptions",
+      "Birthdays",
+      "Gruhapravesam",
+      "Seemantham",
+      "Corporate Events",
+      "Daily Office Meals",
+      "Biriyani Orders",
+      "Festivals"
+    ],
+    "promises": [
+      "Fresh banana leaf",
+      "Hair nets",
+      "Gloved hands",
+      "Sealed water",
+      "Cooked on the day",
+      "Served at your table"
+    ]
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "photo1": {
+      "src": "/photos/arch-hall.webp",
+      "alt": "ARK servers in maroon waistcoats serving guests at long banana-leaf tables"
+    },
+    "photo2": {
+      "src": "/photos/arch-biriyani.webp",
+      "alt": "Hot biriyani served from a steel basin onto banana leaves"
+    },
+    "text": "ARK began with a simple belief: the food at your celebration should taste like it was cooked *at home,* by people who care, only on a *royal scale.* Every guest gets a fresh banana leaf, every dish is cooked on the day, and every server wears gloves and a hair net.",
+    "stats": [
+      {
+        "value": "{dishes}+",
+        "label": "Dishes to choose from"
+      },
+      {
+        "value": "100%",
+        "label": "Served on fresh banana leaf"
+      },
+      {
+        "value": "200+",
+        "label": "Guests: ice cream on us"
+      },
+      {
+        "value": "Fresh",
+        "label": "Cooked on the day, never reheated"
+      }
+    ],
+    "button": "Read our story",
+    "note": "Our kitchen is in Avadi, Chennai. We cook, serve and clean up, so you can celebrate."
+  },
+  "servicesHome": {
+    "eyebrow": "What we cater",
+    "title": "Every occasion, one royal kitchen.",
+    "text": "From the wedding muhurtham to a Monday office lunch, the same care goes onto every leaf."
+  },
+  "services": [
+    {
+      "id": "weddings",
+      "title": "Weddings & Receptions",
+      "short": "Grand banana-leaf virundhu or elegant buffets for the biggest day of your family.",
+      "description": "From the muhurtham breakfast to the reception dinner, we plan every meal of the wedding. Choose a traditional banana-leaf feast served at the table, a buffet with live counters, or both across the days of your celebration.",
+      "points": [
+        "Muhurtham tiffin, lunch virundhu and reception dinner",
+        "Non-veg, mixed or pure-veg menus, cooked in separate setups on request",
+        "Welcome drinks, live counters and a dessert course",
+        "Trained serving staff for leaf service or buffet"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1788619378696-c77352c43a88?auto=format&fit=crop&q=80",
+        "alt": "Guests enjoying a feast served on banana leaves"
+      },
+      "homePhoto": {
+        "src": "/photos/arch-hall.webp",
+        "alt": "Guests at long tables being served on banana leaves"
+      }
+    },
+    {
+      "id": "family-functions",
+      "title": "Birthdays & Family Functions",
+      "short": "Seemantham, naming ceremonies, birthdays, housewarmings and anniversaries.",
+      "description": "Intimate gatherings deserve the same care as big ones. We cater family functions at home, in halls and terraces, with menus that suit both the elders and the children at the table.",
+      "points": [
+        "Gruhapravesam, seemantham, ear-piercing and naming ceremonies",
+        "Birthday menus with kid-friendly starters and live counters",
+        "Flexible guest counts, from small gatherings to large halls",
+        "Doorstep delivery or full service with staff"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1742281257687-092746ad6021?auto=format&fit=crop&q=80",
+        "alt": "A traditional vegetarian Tamil lunch with rice, sambar and sides"
+      },
+      "homePhoto": {
+        "src": "/photos/arch-halwa.webp",
+        "alt": "Bread halwa being served first on the leaf"
+      }
+    },
+    {
+      "id": "corporate-events",
+      "title": "Corporate Events",
+      "short": "Conferences, product launches, team celebrations and festive office lunches.",
+      "description": "Reliable, on-time catering for offices across Chennai. We handle setup and service so your team can focus on the event, with clear menus, tidy buffets and food that arrives hot.",
+      "points": [
+        "Breakfast, lunch, high-tea and dinner buffets",
+        "Pongal, Diwali and year-end celebration menus",
+        "Packed meal boxes for training days and off-sites",
+        "Proper invoices for your accounts team"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80",
+        "alt": "A buffet table with silver chafing dishes"
+      },
+      "homePhoto": {
+        "src": "/photos/arch-sides.webp",
+        "alt": "Sides served from steel buckets onto banana leaves"
+      }
+    },
+    {
+      "id": "daily-meals",
+      "title": "Corporate & Daily Meals",
+      "short": "Fresh, home-style lunches delivered daily to offices, factories and teams.",
+      "description": "Wholesome South Indian meals delivered every working day. A rotating weekly menu keeps it interesting, and we can scale portions up or down as your headcount changes.",
+      "points": [
+        "Daily veg and non-veg meal plans",
+        "Rotating weekly menus with rice, sambar, poriyal and more",
+        "Bulk supply for offices, factories and site teams",
+        "Monthly billing for regular clients"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&fit=crop&q=80",
+        "alt": "Vegetarian Tamil lunch served on a platter"
+      },
+      "homePhoto": {
+        "src": "/photos/leaf-meal.webp",
+        "alt": "A biriyani meal with sides on a banana leaf"
+      }
+    },
+    {
+      "id": "biryani-orders",
+      "title": "Bulk Biryani Orders",
+      "short": "Firewood mutton and chicken biryani by the kilo, with all the traditional sides.",
+      "description": "Our firewood biryani, cooked our own style, is the dish guests ask about. Order it by the kilo for parties, festivals and get-togethers, with raitha, brinjal gravy, chicken 65 and a sweet to round off the meal.",
+      "points": [
+        "Mutton, chicken and vegetable biryani",
+        "Raitha, brinjal pachadi, chicken 65 and bread halwa",
+        "Festive specials such as Christmas bucket biryani",
+        "Banana leaves and water bottles on request"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1782541370275-6761522e39d1?auto=format&fit=crop&q=80",
+        "alt": "Chicken biryani being served with lemon"
+      },
+      "homePhoto": {
+        "src": "/photos/arch-biriyani.webp",
+        "alt": "Biriyani served from a steel basin"
+      }
+    },
+    {
+      "id": "live-counters",
+      "title": "Live Counters & Desserts",
+      "short": "Chocolate fountains, ice cream scooping, popcorn and candy counters.",
+      "description": "Add theatre to your event. Our live counters are staffed and prepared in front of your guests, a favourite with children and adults alike.",
+      "points": [
+        "Chocolate fountain with dippers",
+        "Ice cream scooping counter with toppings",
+        "Popcorn and sugar candy stall",
+        "Beeda and finishing touches after the meal"
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1758910536889-43ce7b3199fd?auto=format&fit=crop&q=80",
+        "alt": "An assortment of colourful Indian sweets"
+      },
+      "homePhoto": {
+        "src": "/photos/med-halwa.webp",
+        "alt": "Bread halwa on a banana leaf"
+      }
+    }
+  ],
+  "feast": {
+    "eyebrow": "On the leaf",
+    "title": "Our biriyani feast, course by course.",
+    "text": "This is how every ARK guest is served: one fresh banana leaf, five courses, in the same order every time.",
+    "courses": [
+      {
+        "name": "Bread Halwa",
+        "note": "or Pineapple Kesari",
+        "text": "Served first, top-left of the leaf: a warm, ghee-rich sweet to begin the feast.",
+        "photo": {
+          "src": "/photos/med-halwa.webp",
+          "alt": "Bread Halwa on a banana leaf"
+        },
+        "nonveg": false
+      },
+      {
+        "name": "Onion Raita",
+        "note": "from the steel bucket",
+        "text": "Cool curd with crisp onion, ladled at the table to balance the spice.",
+        "photo": {
+          "src": "/photos/med-raita.webp",
+          "alt": "Onion Raita on a banana leaf"
+        },
+        "nonveg": false
+      },
+      {
+        "name": "Brinjal Gravy",
+        "note": "the biriyani partner",
+        "text": "Tangy, tamarind-rich brinjal gravy, the way Chennai likes it with biriyani.",
+        "photo": {
+          "src": "/photos/med-brinjal.webp",
+          "alt": "Brinjal Gravy on a banana leaf"
+        },
+        "nonveg": false
+      },
+      {
+        "name": "Chicken 65",
+        "note": "crisp & fiery",
+        "text": "Red-chilli fried chicken, crunchy outside and juicy inside. It disappears first.",
+        "photo": {
+          "src": "/photos/med-chicken65.webp",
+          "alt": "Chicken 65 on a banana leaf"
+        },
+        "nonveg": true
+      }
+    ],
+    "lastNote": "the centre of the leaf",
+    "lastTitle": "Mutton *or* Chicken Biriyani",
+    "lastText": "Cooked over firewood and served hot from a wide steel basin, with a piece on every leaf and a sealed water bottle beside it.",
+    "lastPhoto": {
+      "src": "/photos/leaf-meal.webp",
+      "alt": "Biriyani with a chicken piece, Chicken 65, raita and halwa on a banana leaf"
+    },
+    "button": "See all packages"
+  },
+  "promises": {
+    "eyebrow": "The ARK promise",
+    "title": "Why families trust us with their day.",
+    "mainTitle": "Hygiene you can see",
+    "mainText": "Clean kitchens, uniformed staff with gloves and caps, covered transport and food-grade containers.",
+    "badges": [
+      "Fresh banana leaf",
+      "Hair nets",
+      "Gloved hands",
+      "Sealed water"
+    ],
+    "items": [
+      {
+        "title": "Cooked fresh, the same day",
+        "text": "Every dish is prepared on the day of your event from fresh ingredients. Nothing is reheated from yesterday."
+      },
+      {
+        "title": "Our own style of cooking",
+        "text": "Firewood biryani, mutton and chicken dishes made to our own recipes and served hot on the banana leaf."
+      },
+      {
+        "title": "On time, every time",
+        "text": "We plan backwards from your muhurtham or event time, so food is hot and ready when your guests are."
+      },
+      {
+        "title": "Menus made for you",
+        "text": "Start with a biryani package or customize every dish. We build the menu around your guests, traditions and budget."
+      },
+      {
+        "title": "Clear, honest quotes",
+        "text": "A written menu and quote before you book, with everything included spelled out. No surprises on the day."
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "title": "From first call to the last leaf.",
+    "text": "Four simple steps. We usually send your menu and quote within a few hours.",
+    "steps": [
+      {
+        "title": "Tell us about your event",
+        "text": "Share the date, venue, guest count and the kind of food you love, by phone, WhatsApp or our enquiry form."
+      },
+      {
+        "title": "Plan the menu together",
+        "text": "We suggest a menu for your occasion and budget. Pick dishes from our menu, swap items, or ask for a family favourite."
+      },
+      {
+        "title": "Confirm your date",
+        "text": "Once the menu and quote are agreed, a small advance confirms your booking. We share a clear written menu."
+      },
+      {
+        "title": "We cook, serve & clean up",
+        "text": "Our team cooks fresh on the day, sets up, serves your guests and leaves the place tidy, so you can celebrate."
+      }
+    ]
+  },
+  "galleryHome": {
+    "eyebrow": "Gallery",
+    "title": "A feast for the eyes.",
+    "empty": "New photos coming soon.",
+    "button": "Full gallery"
+  },
+  "galleryGroups": [
+    "Posters",
+    "Biriyani",
+    "Celebrations",
+    "Serving"
+  ],
+  "gallery": [],
+  "reviewsHome": {
+    "eyebrow": "Kind words",
+    "title": "What our guests say.",
+    "emptyTitle": "Celebrated with us recently?",
+    "emptyText": "We would love to hear about it. Share your experience and it may appear here.",
+    "button": "Share your feedback"
+  },
+  "reviews": [],
+  "areas": {
+    "eyebrow": "Where we cater",
+    "title": "Across Chennai & beyond.",
+    "text": "Our kitchen is in Avadi, Chennai. We cater weddings, functions and offices across the city and nearby districts. Planning an event a little further away? Just ask."
+  },
+  "faqHome": {
+    "eyebrow": "Good to know",
+    "title": "Frequently asked."
+  },
+  "faqs": [
+    {
+      "q": "How far in advance should I book?",
+      "a": "For weddings and large events, we recommend booking 4–8 weeks ahead, especially during muhurtham season. For smaller functions and biryani orders, a few days' notice is usually enough. Call or WhatsApp us to check your date."
+    },
+    {
+      "q": "What is the minimum number of guests?",
+      "a": "We cater gatherings of all sizes, from small family functions to weddings with over a thousand guests. Our biryani packages are for 100 guests and above. For bulk biryani, orders are taken by the kilo."
+    },
+    {
+      "q": "Do you offer pure vegetarian catering?",
+      "a": "Yes. We prepare traditional South Indian vegetarian feasts and can arrange a separate vegetarian setup for your event on request."
+    },
+    {
+      "q": "Why are prices not shown on the website?",
+      "a": "Every event is different: guest count, menu, service style and venue all change the cost. Tell us about your event and we will send a clear, written quote, usually within a few hours."
+    },
+    {
+      "q": "Do you provide serving staff, buffet setup and banana leaves?",
+      "a": "Yes. We can provide uniformed serving staff, banana-leaf service, and buffet setup. Buffet setup, table frills and leaf cleaning are quoted separately so you only pay for what you need."
+    },
+    {
+      "q": "Can I customise the menu?",
+      "a": "Absolutely. Choose a chicken or mutton package, or tap Customize menu to pick your own dishes, mix vegetarian and non-vegetarian items, or ask for a family recipe. Then send your list to us from the Menu page."
+    },
+    {
+      "q": "How do I confirm a booking?",
+      "a": "Once the menu and quote are agreed, a small advance confirms your date. The balance is settled before and after the function as per the terms in your quote."
+    },
+    {
+      "q": "Which areas do you serve?",
+      "a": "We cater across Chennai and nearby areas including Tambaram, OMR, ECR, Chengalpattu, Kanchipuram and Tiruvallur. For events further away, just ask."
+    },
+    {
+      "q": "Can you handle allergies and dietary needs?",
+      "a": "Please tell us about allergies, Jain requirements or other dietary needs when you book, and we will plan the menu accordingly."
+    },
+    {
+      "q": "Is a welcome drink included?",
+      "a": "A welcome drink is included with our wedding menus. For other events it can be added from our drinks menu."
+    }
+  ],
+  "cta": {
+    "title": "Let's plan *your feast.*",
+    "text": "Tell us your date, guest count and favourite dishes. We plan the menu, cook fresh on the day and serve every guest on the leaf.",
+    "badges": [
+      "Fresh banana leaf",
+      "Cooked on the day",
+      "Gloved service"
+    ],
+    "quoteTitle": "Get a free quote",
+    "quoteText": "Your menu and a clear price, usually within a few hours",
+    "whatsappTitle": "WhatsApp us",
+    "whatsappText": "Chat with our team, share your date and guest count",
+    "slogan": "You celebrate, *we take care.*"
+  },
+  "footer": {
+    "line": "Royal taste, *every celebration.*",
+    "button": "Plan your event"
+  },
+  "aboutPage": {
+    "seoTitle": "About Us",
+    "seoText": "The story behind ARK Caterers, a Chennai catering kitchen bringing home-style Tamil cooking to weddings, family functions and corporate events.",
+    "eyebrow": "Our story",
+    "title": "A Royal Kitchen",
+    "intro": "Home-style Tamil cooking, served on the scale of a celebration.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1789993494828-735441249a30?auto=format&fit=crop&q=80",
+      "alt": "A traditional South Indian spread with many curries"
+    },
+    "whoEyebrow": "Who we are",
+    "whoTitle": "You celebrate. We take care.",
+    "whoText": "ARK Caterers is a Chennai-based catering kitchen built on one idea: the food at your celebration should feel personal. It should taste like the meals you grew up with, only grander, and it should arrive on time, hot, and served with a smile.\n\nOur signature is firewood biryani, cooked our own style and served hot to your guests. Around it we build the rest of the feast: mutton and chicken fries and gravies, kola urundai and seafood, with banana-leaf vegetarian meals for those who prefer them.\n\nWe plan every event with you, cook fresh on the day, and look after the details: serving staff, banana leaves, live counters and the clean-up, so you can be with your guests.",
+    "photo1": {
+      "src": "https://images.unsplash.com/photo-1787024231387-edccb8c44700?auto=format&fit=crop&q=80",
+      "alt": "Idli, vada, dosa and chutney on a banana leaf"
+    },
+    "photo2": {
+      "src": "https://images.unsplash.com/photo-1782541370275-6761522e39d1?auto=format&fit=crop&q=80",
+      "alt": "Chicken biryani being served with lemon"
+    },
+    "crestEyebrow": "Our emblem",
+    "crestTitle": "What the crest stands for",
+    "values": [
+      {
+        "title": "Tradition",
+        "text": "Recipes passed down through Tamil kitchens, cooked the slow way, with whole spices ground fresh."
+      },
+      {
+        "title": "Heart",
+        "text": "We cook for your guests the way we would cook for our own family: generously, and with care."
+      },
+      {
+        "title": "Royalty",
+        "text": "Every guest is treated like royalty, from the welcome drink to the beeda at the end of the meal."
+      }
+    ]
+  },
+  "servicesPage": {
+    "seoTitle": "Catering Services",
+    "seoText": "Wedding catering, family functions, corporate events, daily office meals, bulk biryani orders and live counters across Chennai.",
+    "eyebrow": "What we do",
+    "title": "Catering Services",
+    "intro": "One kitchen, every kind of celebration. Choose the service you need, and we will shape the menu around you.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80",
+      "alt": "A buffet table with silver chafing dishes"
+    },
+    "button": "Enquire now"
+  },
+  "menuPage": {
+    "seoTitle": "Catering Menu",
+    "seoText": "Chicken and mutton firewood biryani packages from ARK Caterers, served on the banana leaf. Pick Package 1, 2 or 3 or customize your own menu and get a quote.",
+    "title": "Our *Menu*",
+    "intro": "Firewood biriyani, served on the banana leaf. Pick a package, or customize your own menu.",
+    "notes": [
+      {
+        "title": "Prices made for you",
+        "text": "Every quote depends on guest count, menu and service style."
+      },
+      {
+        "title": "Mix & match freely",
+        "text": "Combine veg and non-veg dishes, or ask for a family recipe."
+      },
+      {
+        "title": "Welcome drink",
+        "text": "Included with wedding menus: grape or mango juice."
+      },
+      {
+        "title": "Allergies & diets",
+        "text": "Tell us when you book and we will plan around them."
+      }
+    ],
+    "ctaTitle": "Can't see a family favourite?",
+    "ctaText": "We cook many dishes on request. Tell us what you'd love to serve and we'll make it happen."
+  },
+  "galleryPage": {
+    "seoTitle": "Gallery",
+    "seoText": "The ARK Caterers gallery. New photos coming soon.",
+    "eyebrow": "A feast for the eyes",
+    "title": "Gallery",
+    "intro": "You celebrate, we take care.",
+    "photo": {
+      "src": "",
+      "alt": ""
+    }
+  },
+  "reviewsPage": {
+    "seoTitle": "Reviews",
+    "seoText": "Feedback from families and companies who celebrated with ARK Caterers.",
+    "eyebrow": "Kind words",
+    "title": "Guest Feedback",
+    "intro": "Every celebration we cater is a promise kept. Here is what our guests have to say.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1788619378696-c77352c43a88?auto=format&fit=crop&q=80",
+      "alt": "Guests enjoying a feast served on banana leaves"
+    },
+    "ctaTitle": "Let's make your event the next story."
+  },
+  "faqPage": {
+    "seoTitle": "FAQ",
+    "seoText": "Answers to common questions about booking ARK Caterers: menus, guest counts, service areas, staff and more.",
+    "eyebrow": "Good to know",
+    "title": "Questions & Answers",
+    "intro": "",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1561881660-d1964f853130?auto=format&fit=crop&q=80",
+      "alt": "Steel catering containers ready for service"
+    },
+    "infoTitle": "Booking information",
+    "info": [
+      {
+        "title": "Welcome drink",
+        "text": "Grape or mango juice is included with wedding menus."
+      },
+      {
+        "title": "Buffet setup",
+        "text": "Quoted separately from the menu, so you only pay for what you need."
+      },
+      {
+        "title": "Leaf cleaning & table frills",
+        "text": "Available on request at an additional cost."
+      },
+      {
+        "title": "Allergies & diet",
+        "text": "Tell us about allergies or dietary needs when you book."
+      }
+    ],
+    "ctaTitle": "Still have a question?",
+    "ctaText": "Call or WhatsApp us. We are happy to help you plan."
+  },
+  "contactPage": {
+    "seoTitle": "Contact & Get a Quote",
+    "seoText": "Plan your event with ARK Caterers. Call +91 8825 742 506, WhatsApp us, or send an enquiry for a free catering quote in Chennai.",
+    "eyebrow": "Plan your celebration",
+    "title": "Get a Free Quote",
+    "intro": "Tell us about your event. We will reply with a suggested menu and a clear quote, usually within a few hours.",
+    "photo": {
+      "src": "https://images.unsplash.com/photo-1561881660-d1964f853130?auto=format&fit=crop&q=80",
+      "alt": "Steel catering containers ready for service"
+    },
+    "reachEyebrow": "Reach us",
+    "reachTitle": "We'd love to cook for you",
+    "eventTypes": [
+      "Wedding / Reception",
+      "Engagement",
+      "Birthday",
+      "Housewarming (Gruhapravesam)",
+      "Seemantham / Baby shower",
+      "Religious function",
+      "Corporate event",
+      "Daily office meals",
+      "Bulk biryani order",
+      "Other"
+    ]
+  }
+}

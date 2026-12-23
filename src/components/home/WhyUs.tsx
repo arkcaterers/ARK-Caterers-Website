@@ -2,18 +2,15 @@
 
 import { motion } from "motion/react";
 import { BadgeCheck, ChefHat, Clock3, Droplet, FileText, Hand, Leaf, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
-import { promises } from "@/data/content";
+import { useSite } from "@/components/SiteProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
-const icons: LucideIcon[] = [ChefHat, Sparkles, ShieldCheck, Clock3, BadgeCheck, FileText];
+const icons: LucideIcon[] = [ChefHat, Sparkles, Clock3, BadgeCheck, FileText];
+const badgeIcons: LucideIcon[] = [Leaf, ShieldCheck, Hand, Droplet];
 
-const hygiene = [
-  { Icon: Leaf, label: "Fresh banana leaf" },
-  { Icon: ShieldCheck, label: "Hair nets" },
-  { Icon: Hand, label: "Gloved hands" },
-  { Icon: Droplet, label: "Sealed water" },
-];
+/** The last card fills what is left of its row (4 columns after the first 4 cards, which sit beside the big one). */
+const lastSpan: Record<number, string> = { 1: "lg:col-span-4", 2: "lg:col-span-3", 3: "lg:col-span-2", 0: "" };
 
 function spot(e: React.PointerEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
@@ -21,15 +18,14 @@ function spot(e: React.PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--sy", `${e.clientY - r.top}px`);
 }
 
-export function WhyUs() {
-  // Promise #3 ("Hygiene you can see") becomes the big maroon feature card
-  const feature = promises[2];
-  const rest = promises.filter((_, i) => i !== 2);
+export function WhyUs({ index = "04" }: { index?: string }) {
+  const { promises } = useSite();
+  const rest = promises.items;
 
   return (
     <section className="relative bg-ivory py-24 lg:py-36">
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8">
-        <SectionHeading align="left" index="04" eyebrow="The ARK promise" title="Why families trust us with their day." />
+        <SectionHeading align="left" index={index} eyebrow={promises.eyebrow} title={promises.title} />
 
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Reveal variant="scale" className="md:col-span-2 lg:row-span-2">
@@ -41,11 +37,13 @@ export function WhyUs() {
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-maroon-950">
                   <ShieldCheck className="h-6 w-6" aria-hidden />
                 </span>
-                <h3 className="mt-8 text-4xl leading-tight tracking-tight lg:text-6xl">{feature.title}</h3>
-                <p className="mt-4 max-w-md text-lg leading-relaxed text-ivory/75">{feature.text}</p>
+                <h3 className="mt-8 text-4xl leading-tight tracking-tight lg:text-6xl">{promises.mainTitle}</h3>
+                <p className="mt-4 max-w-md text-lg leading-relaxed text-ivory/75">{promises.mainText}</p>
               </div>
               <ul className="mt-10 flex flex-wrap gap-2.5">
-                {hygiene.map(({ Icon, label }, i) => (
+                {promises.badges.map((label, i) => {
+                  const Icon = badgeIcons[i % badgeIcons.length];
+                  return (
                   <motion.li
                     key={label}
                     initial={{ opacity: 0, y: 20, rotate: i % 2 ? 4 : -4 }}
@@ -58,16 +56,18 @@ export function WhyUs() {
                     <Icon className="h-4 w-4 text-gold-deep" aria-hidden />
                     {label}
                   </motion.li>
-                ))}
+                  );
+                })}
               </ul>
             </article>
           </Reveal>
 
           {rest.map((p, i) => {
-            const Icon = icons[promises.indexOf(p)];
-            const wide = i === rest.length - 1;
+            const Icon = icons[i % icons.length];
+            const last = i === rest.length - 1;
+            const wide = last ? `${rest.length % 2 ? "md:col-span-2" : ""} ${i >= 4 ? lastSpan[(i - 3) % 4] : ""}` : "";
             return (
-              <Reveal key={p.title} delay={(i % 2) * 100} className={wide ? "md:col-span-2 lg:col-span-4" : ""}>
+              <Reveal key={i} delay={(i % 2) * 100} className={wide}>
                 <article
                   onPointerMove={spot}
                   className="spotlight group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-sand/60 p-7 ring-1 ring-maroon/[0.07] transition duration-500 hover:-translate-y-1 hover:ring-gold/50"

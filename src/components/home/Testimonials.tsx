@@ -1,17 +1,19 @@
 import { Quote, Star } from "lucide-react";
-import { visibleTestimonials } from "@/data/content";
+import { getSite } from "@/lib/liveSite";
 import { ButtonA } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/content";
 
-export function Testimonials({ limit = 3, showHeading = true }: { limit?: number; showHeading?: boolean }) {
-  const items = visibleTestimonials.slice(0, limit);
+export async function Testimonials({ limit = 3, showHeading = true, index = "07" }: { limit?: number; showHeading?: boolean; index?: string }) {
+  const site = await getSite();
+  const text = site.reviewsHome;
+  const items = site.reviews.slice(0, limit);
   return (
     <section className="bg-cream py-24 lg:py-36">
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8">
         {showHeading ? (
-          <SectionHeading index="07" eyebrow="Kind words" title="What our guests say." />
+          <SectionHeading index={index} eyebrow={text.eyebrow} title={text.title} />
         ) : null}
 
         {items.length ? (
@@ -19,7 +21,7 @@ export function Testimonials({ limit = 3, showHeading = true }: { limit?: number
             {items.map((t, i) => (
               <Reveal
                 as="figure"
-                key={t.name}
+                key={i}
                 delay={(i % 3) * 90}
                 className="group relative flex flex-col rounded-[2rem] bg-ivory p-8 ring-1 ring-maroon/[0.08] transition duration-500 hover:-translate-y-2 hover:bg-maroon hover:shadow-[0_30px_60px_-30px_rgba(74,18,29,.6)] lg:p-10"
               >
@@ -35,7 +37,7 @@ export function Testimonials({ limit = 3, showHeading = true }: { limit?: number
                 <figcaption className="mt-7 border-t border-maroon/10 pt-5 transition-colors duration-500 group-hover:border-ivory/15">
                   <p className="font-bold text-ember transition-colors duration-500 group-hover:text-gold">{t.name}</p>
                   <p className="text-sm text-ember-soft transition-colors duration-500 group-hover:text-ivory/60">
-                    {t.event} · {t.location}
+                    {[t.event, t.location].filter(Boolean).join(" · ")}
                   </p>
                 </figcaption>
               </Reveal>
@@ -43,16 +45,16 @@ export function Testimonials({ limit = 3, showHeading = true }: { limit?: number
           </div>
         ) : (
           <Reveal className="mx-auto mt-12 max-w-xl rounded-3xl bg-cream p-10 text-center ring-1 ring-gold/30">
-            <p className="font-display text-2xl text-maroon">Celebrated with us recently?</p>
-            <p className="mt-3 text-ember-soft">We would love to hear about it. Share your experience and it may appear here.</p>
+            <p className="font-display text-2xl text-maroon">{text.emptyTitle}</p>
+            <p className="mt-3 text-ember-soft">{text.emptyText}</p>
             <ButtonA
-              href={whatsappLink("Hello ARK Caterers! I'd like to share feedback about my event:")}
+              href={whatsappLink(site, "Hello ARK Caterers! I'd like to share feedback about my event:")}
               target="_blank"
               rel="noopener noreferrer"
               variant="maroon"
               className="mt-6"
             >
-              Share your feedback
+              {text.button}
             </ButtonA>
           </Reveal>
         )}

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import { defaultWhatsappMessage, nav, site, whatsappLink } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 import { navMenu, useNavMenu } from "@/lib/navStore";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { ease } from "@/components/motion/tokens";
@@ -30,6 +30,8 @@ const ORIGIN = "calc(100% - 2.6rem) 2.6rem";
  * of the menu button; links rise out of masks one after another.
  */
 export function MobileMenu() {
+  const { business: site, nav: allNav } = useSite();
+  const nav = allNav.filter((n) => n.show);
   const open = useNavMenu();
   const pathname = usePathname();
   const reduce = useReducedMotion();
@@ -86,11 +88,11 @@ export function MobileMenu() {
             <nav aria-label="Mobile" className="mt-5">
               <ul>
                 {nav.map((item, i) => {
-                  const active = pathname === item.href;
+                  const active = pathname === item.id;
                   return (
-                    <li key={item.href} className="border-b border-ivory/10">
+                    <li key={item.id} className="border-b border-ivory/10">
                       <Link
-                        href={item.href}
+                        href={item.id}
                         onClick={() => navMenu.set(false)}
                         aria-current={active ? "page" : undefined}
                         className="group flex items-center gap-4 py-3 active:opacity-70"
@@ -114,7 +116,7 @@ export function MobileMenu() {
                               {item.label}
                             </span>
                             <span className="mt-0.5 block text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-ivory/45">
-                              {hints[item.href]}
+                              {hints[item.id]}
                             </span>
                           </motion.span>
                         </span>
@@ -149,7 +151,7 @@ export function MobileMenu() {
                 </span>
               </a>
               <a
-                href={whatsappLink(defaultWhatsappMessage)}
+                href={site.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col gap-3 rounded-3xl bg-ivory/[0.07] p-5 ring-1 ring-ivory/15 active:scale-[.98]"
@@ -179,7 +181,7 @@ export function MobileMenu() {
               <p className="text-xs leading-relaxed text-ivory/55">
                 {site.tagline}
                 <br />
-                {site.addressLine}
+                {site.address}
               </p>
             </motion.div>
           </div>

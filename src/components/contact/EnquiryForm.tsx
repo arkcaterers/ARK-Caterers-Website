@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { CheckCircle2, ClipboardList, Loader2, Send, X } from "lucide-react";
-import { eventTypes } from "@/data/content";
 import { enquiryToText, validateEnquiry, type Enquiry } from "@/lib/enquiry";
 import { useSelection } from "@/lib/selection";
-import { site, whatsappLink } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
+import { whatsappLink } from "@/lib/content";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 const empty: Enquiry = {
@@ -24,15 +24,13 @@ const empty: Enquiry = {
   company: "",
 };
 
-const eventFromService: Record<string, string> = {
-  wedding: "Wedding / Reception",
-  birthday: "Birthday",
-  corporate: "Corporate event",
-  daily: "Daily office meals",
-  biryani: "Bulk biryani order",
-};
+/** Words in a service name that point to an event type. */
+const hints = ["wedding", "birthday", "corporate", "daily", "biryani", "biriyani"];
 
 export function EnquiryForm() {
+  const content = useSite();
+  const { business: site } = content;
+  const { eventTypes } = content.contactPage;
   const [form, setForm] = useState<Enquiry>(empty);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -44,10 +42,12 @@ export function EnquiryForm() {
   useEffect(() => {
     const ev = new URLSearchParams(window.location.search).get("event")?.toLowerCase();
     if (!ev) return;
-    const match = Object.entries(eventFromService).find(([k]) => ev.includes(k));
+    // "Corporate & Daily Meals" is the daily one, so the last word that fits wins.
+    const word = hints.filter((k) => ev.includes(k)).at(-1);
+    const match = word && eventTypes.find((t) => t.toLowerCase().includes(word));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL on mount
-    setForm((f) => ({ ...f, eventType: match ? match[1] : "Other", message: match ? f.message : `Interested in: ${ev}` }));
-  }, []);
+    setForm((f) => ({ ...f, eventType: match || (eventTypes.includes("Other") ? "Other" : ""), message: match ? f.message : `Interested in: ${ev}` }));
+  }, [eventTypes]);
 
   const set = (k: keyof Enquiry) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -70,7 +70,7 @@ export function EnquiryForm() {
       return;
     }
 
-    const url = whatsappLink(`Hello ARK Caterers! New catering enquiry:\n\n${enquiryToText(payload)}`);
+    const url = whatsappLink(content, `Hello ARK Caterers! New catering enquiry:\n\n${enquiryToText(payload)}`);
     setWaUrl(url);
     // Open WhatsApp right away (must happen in the click handler so it is not blocked as a pop-up)
     window.open(url, "_blank", "noopener,noreferrer");

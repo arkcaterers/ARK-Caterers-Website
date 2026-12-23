@@ -265,7 +265,7 @@ location*, message, and the "My Menu" shortlist. Fields marked * are required.
 **After sending**, the visitor sees a thank-you screen with "Open WhatsApp again" and "Call" buttons.
 
 Other ways visitors can reach the business: tap-to-call links, WhatsApp links with a pre-written
-message, and `mailto:` links. All of them read from `src/lib/site.ts`.
+message, and `mailto:` links. All of them use the contact details from the app.
 
 ---
 
@@ -402,11 +402,13 @@ ARK-Caterers-Website/
 │  │  ├─ motion/                 Motion tokens & reusable motion components
 │  │  └─ ui/                     Buttons, Reveal, headings, ornament, icons
 │  ├─ data/
-│  │  ├─ menu.ts                 All dishes & categories (no prices)
-│  │  ├─ content.ts              Services, process, promises, reviews, FAQs, event types
+│  │  ├─ menu.ts                 Built-in dishes & categories (no prices)
 │  │  └─ images.ts               Photo list & gallery
+│  ├─ content/
+│  │  └─ defaults.json           Built-in words, photos, contact details and colours
 │  └─ lib/
-│     ├─ site.ts                 Business details: phone, WhatsApp, email, areas, socials
+│     ├─ content.ts              The shape of that content, and its checks
+│     ├─ liveSite.ts liveMenu.ts Read what the app published
 │     ├─ enquiry.ts              Enquiry validation & message formatting
 │     ├─ selection.ts            "My Menu" shortlist store
 │     └─ menuEvents.ts           Add-to-menu event (for the flying dot)
@@ -418,43 +420,25 @@ ARK-Caterers-Website/
 
 ## 10. Editing content (no coding needed)
 
-All text lives in a few files. Open one on GitHub, click the ✏️ pencil, edit the text between the
-quotes, and commit. Vercel redeploys automatically in about a minute.
+**Everything is changed in the ARK CATERERS app**: words, photos, menu, services, gallery, reviews,
+questions, contact details, colours, announcements, the order of the home page and the text Google shows.
+Press *Publish* there; no code or redeploy is needed.
 
-| What you want to change | File | Notes |
-| --- | --- | --- |
-| Phone, WhatsApp, email, address, hours | `src/lib/site.ts` | WhatsApp number is digits only, e.g. `918825742506` |
-| Service areas | `src/lib/site.ts` → `serviceAreas` | Shown on the home page and in Google data |
-| Instagram / Facebook / YouTube | `src/lib/site.ts` → `social` | Leave `""` to hide an icon |
-| Menu dishes | `src/data/menu.ts` | Add `signature: true` for the badge; `note` for portions. **Do not add prices.** |
-| Services | `src/data/content.ts` → `services` | Title, short text, description, bullet points, photo |
-| FAQs | `src/data/content.ts` → `faqs` | Also feeds Google's FAQ data |
-| Reviews | `src/data/content.ts` → `testimonials` | Set `published: true` only on **real** reviews |
-| Event types in the form | `src/data/content.ts` → `eventTypes` | |
-| Photos | `src/data/images.ts` | See below |
+How it reaches the site:
 
-**Adding a dish:**
+1. The app saves a copy in Firestore (`public/site` and `public/menu`, project `ark-caterers`) and calls
+   `POST /api/menu-updated`.
+2. `src/lib/liveSite.ts` and `src/lib/liveMenu.ts` read and check it, and keep it for one minute.
+3. `<SiteProvider>` / `useSite()` hand it to the components.
 
-```ts
-{
-  name: "Pepper Chicken Curry",
-  description: "Chicken simmered in a roasted masala with black pepper and curry leaves.",
-  diet: "nonveg",            // "veg" | "nonveg" | "egg"
-  note: "Serves 8–10 per kg", // optional
-  signature: true,            // optional
-},
-```
+`src/content/defaults.json` holds the built-in words. They show before the first publish, if Firestore
+can't be reached, and for anything missing or wrong in the published copy. **Editing that file does not
+change anything the app has already published.**
 
-**Using your own photos:** put image files in `public/photos/` (e.g. `wedding-01.jpg`), then in
-`src/data/images.ts` change a `src` to `"/photos/wedding-01.jpg"` and update its `alt` text.
-Landscape photos about 2000px wide work best.
+**Adding something new that can be edited:** add it to `defaults.json` and `src/lib/content.ts`, use it in
+the component, then follow *Change what can be edited* in the app's README so it shows up in the app.
 
-**Adding a real review:**
-
-```ts
-{ name: "Priya K.", event: "Wedding", location: "Tambaram",
-  quote: "…their words…", rating: 5, published: true },
-```
+**Testing with other content:** set `SITE_SOURCE` or `MENU_SOURCE` to an address that returns the same JSON.
 
 ---
 
@@ -552,11 +536,11 @@ and link the website from the **Google Business Profile**.
 ## 16. Before-launch checklist
 
 - [ ] Replace the **sample reviews** with real ones and set `published: true`
-      (`src/data/content.ts`). Unpublished samples are hidden on the live site.
-- [ ] Confirm **opening hours** and **service areas** in `src/lib/site.ts`. They are placeholders.
-- [ ] Add a **street address** if you want one shown (`addressLine` in `src/lib/site.ts`).
+      (in the app). Samples that are switched off are hidden on the live site.
+- [ ] Confirm **opening hours** and **service areas** in the app. They are placeholders.
+- [ ] Add a **street address** if you want one shown (in the app: Phone and address).
 - [ ] Replace the **stock photos** with real event and food photos (`src/data/images.ts`).
-- [ ] Add **Facebook / YouTube** links (`src/lib/site.ts` → `social`).
+- [ ] Add **Facebook / YouTube** links (in the app).
 - [ ] Review all **copy** (story, services, promises, FAQs) for accuracy.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` and an **email key** in Vercel.
 - [ ] Send a **test enquiry** and confirm both WhatsApp and email arrive.

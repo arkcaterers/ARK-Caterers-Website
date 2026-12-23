@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Phone } from "lucide-react";
-import { nav, site } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 import { navMenu, useNavMenu } from "@/lib/navStore";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
+  const { business: site, nav, announcement: notice } = useSite();
   const pathname = usePathname();
   const open = useNavMenu();
   const [scrolled, setScrolled] = useState(false);
@@ -58,6 +59,16 @@ export function Header() {
           hidden && !open ? "-translate-y-[120%]" : "translate-y-0"
         }`}
       >
+        {notice.show && notice.text ? (
+          <p className="flex min-h-9 items-center justify-center gap-3 bg-maroon-950 px-4 py-1.5 text-center text-xs font-semibold leading-snug text-ivory sm:text-sm">
+            {notice.text}
+            {notice.button && notice.link ? (
+              <a href={notice.link} className="shrink-0 font-bold text-gold underline underline-offset-4">
+                {notice.button}
+              </a>
+            ) : null}
+          </p>
+        ) : null}
         <div className="relative mx-auto flex max-w-[1500px] items-center justify-between gap-2 px-3 pt-3 sm:gap-3 sm:px-5 lg:px-8 lg:pt-4">
           {/* Logo capsule */}
           <Link
@@ -70,7 +81,7 @@ export function Header() {
             </span>
             <span className="leading-none">
               <span className="block font-display text-[1.2rem] font-semibold tracking-tight text-maroon lg:text-[1.35rem]">
-                ARK Caterers
+                {site.name}
               </span>
               <span className="eyebrow mt-1 block text-[0.52rem] tracking-[0.34em] text-gold-deep">{site.seal}</span>
             </span>
@@ -82,16 +93,16 @@ export function Header() {
             className={`hidden items-center rounded-full p-1.5 xl:flex ${glass}`}
             onMouseLeave={() => setHovered(null)}
           >
-            {nav.slice(1).map((item) => {
-              const active = pathname === item.href;
-              const show = hovered ? hovered === item.href : active;
+            {nav.filter((n) => n.show && n.id !== "/").map((item) => {
+              const active = pathname === item.id;
+              const show = hovered ? hovered === item.id : active;
               return (
                 <Link
-                  key={item.href}
-                  href={item.href}
+                  key={item.id}
+                  href={item.id}
                   aria-current={active ? "page" : undefined}
-                  onMouseEnter={() => setHovered(item.href)}
-                  onFocus={() => setHovered(item.href)}
+                  onMouseEnter={() => setHovered(item.id)}
+                  onFocus={() => setHovered(item.id)}
                   className={`relative rounded-full px-4 py-2.5 text-[0.9rem] font-semibold transition-colors duration-300 ${
                     show ? "theme-keep text-ivory" : "text-maroon/80 hover:text-maroon"
                   }`}

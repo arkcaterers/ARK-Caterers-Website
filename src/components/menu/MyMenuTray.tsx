@@ -7,7 +7,8 @@ import { Check, ChevronUp, ClipboardList, Trash2, X } from "lucide-react";
 import { useSelection } from "@/lib/selection";
 import type { AddedDetail } from "@/lib/menuEvents";
 import { isPackage } from "@/data/packages";
-import { whatsappLink } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
+import { whatsappLink } from "@/lib/content";
 import { DietMark, WhatsAppIcon } from "@/components/ui/Icons";
 
 /**
@@ -15,6 +16,7 @@ import { DietMark, WhatsAppIcon } from "@/components/ui/Icons";
  * slides in to confirm, and the tray opens into a sheet.
  */
 export function MyMenuTray() {
+  const site = useSite();
   const selection = useSelection();
   const count = selection.items.length;
   const [open, setOpen] = useState(false);
@@ -218,7 +220,7 @@ export function MyMenuTray() {
                   Request a quote for this menu
                 </Link>
                 <a
-                  href={whatsappLink(waMessage)}
+                  href={whatsappLink(site, waMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1f9d55] py-3.5 font-semibold text-white transition hover:brightness-110"

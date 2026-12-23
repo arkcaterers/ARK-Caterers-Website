@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { House, LayoutGrid, Phone, UtensilsCrossed, X } from "lucide-react";
-import { defaultWhatsappMessage, site, whatsappLink } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 import { navMenu, useNavMenu } from "@/lib/navStore";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 /** Floating WhatsApp button (desktop) and an app-style floating dock (phones & tablets). */
 export function FloatingActions() {
-  const wa = whatsappLink(defaultWhatsappMessage);
+  const { business: site } = useSite();
+  const wa = site.whatsappHref;
   const pathname = usePathname();
   const open = useNavMenu();
   const { scrollY } = useScroll();

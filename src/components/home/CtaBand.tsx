@@ -4,34 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight, Clock, Phone, Sparkles } from "lucide-react";
-import { site, whatsappLink, defaultWhatsappMessage } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
+import { parts } from "@/lib/content";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { VelocityMarquee } from "@/components/motion/Marquee";
 import { ease } from "@/components/motion/tokens";
-
-const actions = [
-  {
-    key: "quote",
-    href: "/contact",
-    title: "Get a free quote",
-    sub: "Your menu and a clear price, usually within a few hours",
-    primary: true,
-  },
-  {
-    key: "whatsapp",
-    href: whatsappLink(defaultWhatsappMessage),
-    title: "WhatsApp us",
-    sub: "Chat with our team, share your date and guest count",
-    external: true,
-  },
-  {
-    key: "call",
-    href: site.phoneHref,
-    title: `Call ${site.phone.replace("+91 ", "")}`,
-    sub: site.hours,
-  },
-] as const;
 
 /**
  * Closing call-to-action shown at the bottom of every page, before the footer.
@@ -39,6 +17,12 @@ const actions = [
  * right, and the brand slogan drifting along the bottom edge.
  */
 export function CtaBand({ title, text }: { title?: string; text?: string }) {
+  const { business: site, cta } = useSite();
+  const actions = [
+    { key: "quote", href: "/contact", title: cta.quoteTitle, sub: cta.quoteText, primary: true },
+    { key: "whatsapp", href: site.whatsappHref, title: cta.whatsappTitle, sub: cta.whatsappText, external: true },
+    { key: "call", href: site.phoneHref, title: `Call ${site.phone.replace("+91 ", "")}`, sub: site.hours },
+  ];
   const mx = useMotionValue(70);
   const my = useMotionValue(30);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
@@ -75,22 +59,20 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
               {title ? (
                 <SplitWords text={title} trigger="view" stagger={0.05} />
               ) : (
-                <>
-                  <SplitWords text="Let's plan" trigger="view" className="block" />
-                  <SplitWords text="your feast." trigger="view" delay={0.15} className="block italic text-gold" />
-                </>
+                parts(cta.title).map((p, i) => (
+                  <SplitWords key={i} text={p.text} trigger="view" delay={i * 0.15} className={`block ${p.accent ? "italic text-gold" : ""}`} />
+                ))
               )}
             </h2>
 
             <p className="mt-6 max-w-lg text-base leading-relaxed text-ivory/75 sm:text-lg">
-              {text ??
-                "Tell us your date, guest count and favourite dishes. We plan the menu, cook fresh on the day and serve every guest on the leaf."}
+              {text || cta.text}
             </p>
 
             <ul className="mt-8 flex flex-wrap gap-2">
-              {["Fresh banana leaf", "Cooked on the day", "Gloved service"].map((t, i) => (
+              {cta.badges.map((t, i) => (
                 <motion.li
-                  key={t}
+                  key={i}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -107,7 +89,7 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
           {/* Actions */}
           <div className="flex flex-col justify-end gap-3 lg:col-span-5">
             {actions.map((a, i) => {
-              const primary = "primary" in a && a.primary;
+              const primary = Boolean(a.primary);
               const inner = (
                 <>
                   <span
@@ -161,7 +143,7 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
                     <a
                       href={a.href}
                       className={cls}
-                      {...("external" in a && a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {inner}
                     </a>
@@ -177,8 +159,11 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
           <VelocityMarquee baseVelocity={-1.2}>
             {[0, 1, 2].map((k) => (
               <span key={k} className="flex items-center gap-6 whitespace-nowrap pr-6 font-display text-3xl tracking-tight sm:text-5xl lg:text-6xl">
-                <span className="text-ivory/90">You celebrate,</span>
-                <span className="italic text-gold">we take care.</span>
+                {parts(cta.slogan).map((p, i) => (
+                  <span key={i} className={p.accent ? "italic text-gold" : "text-ivory/90"}>
+                    {p.text}
+                  </span>
+                ))}
                 <span className="h-2 w-2 rotate-45 bg-gold/70" />
               </span>
             ))}

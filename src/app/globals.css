@@ -146,7 +146,7 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #4a121d;
+  background: var(--brand-maroon, #4a121d);
   animation: intro-out 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.15s forwards;
 }
 .intro-inner {
@@ -308,7 +308,7 @@ body {
 
 /* Heritage-gold gradient type (copper → gold → antique, like the posters) */
 .text-gold-gradient {
-  background: linear-gradient(100deg, #86622a 0%, #ba914f 38%, #dcc08c 52%, #ba914f 66%, #86622a 100%);
+  background: linear-gradient(100deg, #86622a 0%, var(--color-gold) 38%, var(--color-gold-light) 52%, var(--color-gold) 66%, #86622a 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -484,8 +484,8 @@ html.dark [class*="bg-maroon-950/"] {
   --color-cream: #fffbf3;
   --color-sand: #f3e4c6;
   --color-ivory-deep: #f3e4c6;
-  --color-maroon: #4a121d;
-  --color-burgundy: #571a26;
+  --color-maroon: var(--brand-maroon, #4a121d);
+  --color-burgundy: var(--brand-burgundy, #571a26);
   --color-ember: #2a1a1c;
   --color-ember-soft: #6a5552;
   --color-gold-deep: #86622a;

@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { processSteps } from "@/data/content";
+import { useSite } from "@/components/SiteProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProcessArt } from "./ProcessArt";
 
 /** accent colour for each card's illustration (maroon on the gold card) */
-const accents = ["#ba914f", "#ba914f", "#4a121d", "#ba914f"];
+const accents = ["var(--color-gold)", "var(--color-gold)", "#4a121d", "var(--color-gold)"];
 
 const tones = [
   "bg-ivory text-maroon",
@@ -17,7 +17,7 @@ const tones = [
 ];
 
 function StepCard({ i, total, progress }: { i: number; total: number; progress: MotionValue<number> }) {
-  const step = processSteps[i];
+  const step = useSite().process.steps[i];
   // as later cards arrive, earlier ones shrink back and dim slightly
   const start = i / total;
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - i) * 0.045]);
@@ -38,7 +38,7 @@ function StepCard({ i, total, progress }: { i: number; total: number; progress: 
         </div>
         <div className="-mt-6 flex min-h-0 flex-1 items-center py-3 sm:-mt-10 lg:-mt-16">
           <div className="h-full max-h-[9.5rem] w-full sm:max-h-[12rem] lg:max-h-[15rem]">
-            <ProcessArt step={i} accent={accents[i]} />
+            <ProcessArt step={i % 4} accent={accents[i % 4]} />
           </div>
         </div>
         <div>
@@ -51,24 +51,25 @@ function StepCard({ i, total, progress }: { i: number; total: number; progress: 
 }
 
 /** "How it works": the step cards stack on top of each other as you scroll. */
-export function Process() {
+export function Process({ index = "05" }: { index?: string }) {
+  const { process } = useSite();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const total = processSteps.length;
+  const total = process.steps.length;
 
   return (
     <section className="relative bg-cream py-24 lg:py-36">
       <div className="mx-auto grid max-w-[1500px] gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SectionHeading align="left" index="05" eyebrow="How it works" title="From first call to the last leaf." />
+            <SectionHeading align="left" index={index} eyebrow={process.eyebrow} title={process.title} />
             <p className="mt-6 max-w-sm text-ember-soft">
-              Four simple steps. We usually send your menu and quote within a few hours.
+              {process.text}
             </p>
           </div>
         </div>
         <div ref={ref} className="lg:col-span-8">
-          {processSteps.map((_, i) => (
+          {process.steps.map((_, i) => (
             <StepCard key={i} i={i} total={total} progress={scrollYProgress} />
           ))}
         </div>

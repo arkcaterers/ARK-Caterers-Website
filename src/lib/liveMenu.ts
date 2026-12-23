@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { img, type ImageKey } from "@/data/images";
+import { goodPhoto } from "@/lib/content";
 import { menu as builtInMenu, menuGroups, type Diet, type MenuCategory, type MenuGroup } from "@/data/menu";
 import { packages as builtInPackages, packageTerms, type MenuPackage } from "@/data/packages";
 
@@ -13,7 +13,7 @@ export type SiteMenu = {
 
 export const MENU_TAG = "menu";
 
-/** The copy the ARK CATERERS app publishes. Anyone may read it; only approved phones can write it. */
+/** The copy the ARK CATERERS app publishes. Anyone may read it; only people logged in to the app can write it. */
 const SOURCE =
   process.env.MENU_SOURCE ?? "https://firestore.googleapis.com/v1/projects/ark-caterers/databases/(default)/documents/public/menu";
 
@@ -22,7 +22,8 @@ const builtIn: SiteMenu = { groups: menuGroups, categories: builtInMenu, package
 
 const text = (v: unknown) => (typeof v === "string" ? v : "");
 const list = (v: unknown) => (Array.isArray(v) ? (v as Record<string, unknown>[]) : []);
-const photo = (v: unknown): ImageKey => (typeof v === "string" && Object.hasOwn(img, v) ? (v as ImageKey) : "bananaLeaf");
+/** A stock photo name or an uploaded photo; anything else shows the banana leaf. */
+const photo = (v: unknown) => (typeof v === "string" && (/^\w+$/.test(v) || goodPhoto(v)) ? v : "bananaLeaf");
 const diet = (v: unknown): Diet => (v === "veg" || v === "egg" ? v : "nonveg");
 
 /** Checks the published menu, so a missing field can never break a page. */

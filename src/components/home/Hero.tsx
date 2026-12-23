@@ -4,13 +4,11 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDown, ArrowRight, Phone } from "lucide-react";
-import { site } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 import { KineticText } from "@/components/motion/KineticText";
 import { RotatingWord } from "@/components/motion/RotatingWord";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ease } from "@/components/motion/tokens";
-
-const occasions = ["celebration.", "wedding.", "reception.", "function.", "birthday.", "feast."];
 
 /** On the first visit the logo intro covers the page for ~2s; start the hero after it. */
 function introDelay() {
@@ -20,6 +18,7 @@ function introDelay() {
 }
 
 export function Hero() {
+  const { hero, business: site } = useSite();
   const ref = useRef<HTMLElement>(null);
   const [d] = useState(introDelay);
 
@@ -80,8 +79,8 @@ export function Hero() {
             </span>
             {site.city} · {site.region}
           </p>
-          <p className="hidden lg:block">Banana-leaf catering</p>
-          <p className="hidden lg:block">Weddings · Functions · Offices</p>
+          <p className="hidden lg:block">{hero.note1}</p>
+          <p className="hidden lg:block">{hero.note2}</p>
           <p className="text-right">{site.seal}</p>
         </motion.div>
 
@@ -90,9 +89,9 @@ export function Hero() {
           style={{ scale: headScale }}
           className="mt-10 origin-left font-display text-[clamp(3.1rem,15vw,6rem)] leading-[0.92] tracking-[-0.045em] sm:text-[clamp(5rem,11vw,9rem)] lg:text-[clamp(5rem,10.6vw,10.5rem)] lg:mt-auto"
         >
-          <span className="sr-only">Royal taste, every celebration.</span>
+          <span className="sr-only">{`${hero.line1} ${hero.line2} ${hero.words[0]}`}</span>
           <motion.span aria-hidden className="block" style={{ x: line1X }}>
-            <KineticText text="Royal taste," delay={d + 0.15} />
+            <KineticText text={hero.line1} delay={d + 0.15} />
           </motion.span>
           <motion.span aria-hidden className="flex flex-wrap items-baseline gap-x-[0.22em] sm:pl-[8%] lg:flex-nowrap" style={{ x: line2X }}>
             <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
@@ -102,7 +101,7 @@ export function Hero() {
                 animate={{ y: "0%" }}
                 transition={{ duration: 1.1, ease, delay: d + 0.55 }}
               >
-                every
+                {hero.line2}
               </motion.span>
             </span>
             <motion.span
@@ -112,7 +111,7 @@ export function Hero() {
               transition={{ duration: 1.1, ease, delay: d + 0.75 }}
             >
               <RotatingWord
-                words={occasions}
+                words={hero.words}
                 startDelay={d + 2.2}
                 className="font-medium italic text-gold"
               />
@@ -126,8 +125,7 @@ export function Hero() {
           className="mt-10 grid gap-8 border-t border-maroon/15 pt-8 lg:mt-12 lg:grid-cols-4 lg:gap-0"
         >
           <motion.p {...fade(0.9)} className="max-w-md text-base leading-relaxed text-ember-soft sm:text-lg lg:col-span-2 lg:pr-12">
-            Firewood biriyani cooked our own style, non-veg feasts on the banana leaf and gloved, hair-netted service
-            for weddings, parties and events across Chennai.{" "}
+            {hero.text}{" "}
             <span className="font-display text-lg italic text-maroon sm:text-xl">{site.tagline}.</span>
           </motion.p>
 
@@ -137,7 +135,7 @@ export function Hero() {
                 href="/contact"
                 className="sheen group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-maroon py-2 pl-6 pr-2 font-bold text-ivory shadow-[0_22px_40px_-18px_rgba(74,18,29,.95)] transition hover:bg-burgundy"
               >
-                Plan your feast
+                {hero.button}
                 <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-gold text-maroon-950">
                   <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-[150%]" aria-hidden />
                   <ArrowRight className="absolute h-5 w-5 -translate-x-[150%] transition-transform duration-500 group-hover:translate-x-0" aria-hidden />

@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 
-type Part = string | { text: string; accent: true };
+type Part = { text: string; accent: boolean };
 
 function Word({ children, progress, range, accent }: { children: string; progress: MotionValue<number>; range: [number, number]; accent?: boolean }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
@@ -21,9 +21,7 @@ export function ScrollText({ parts, className = "" }: { parts: Part[]; className
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 88%", "end 50%"] });
 
   const words: { w: string; accent?: boolean }[] = [];
-  for (const p of parts) {
-    const text = typeof p === "string" ? p : p.text;
-    const accent = typeof p !== "string";
+  for (const { text, accent } of parts) {
     for (const w of text.split(/\s+/).filter(Boolean)) words.push({ w, accent });
   }
   const plain = words.map((x) => x.w).join(" ");

@@ -4,7 +4,8 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
-import { img } from "@/data/images";
+import { menuPhoto } from "@/data/images";
+import { sized } from "@/lib/content";
 import { dishId } from "@/data/menu";
 import { useMenu } from "./MenuData";
 import { DietMark } from "@/components/ui/Icons";
@@ -54,8 +55,8 @@ export function SignatureStrip() {
           >
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image
-                src={img[cat.image].src + "&w=600"}
-                alt={img[cat.image].alt}
+                src={sized(menuPhoto(cat.image).src, 600)}
+                alt={menuPhoto(cat.image).alt}
                 fill
                 sizes="300px"
                 className="object-cover transition duration-[1.2s] group-hover:scale-110"
@@ -68,7 +69,7 @@ export function SignatureStrip() {
             <div className="flex flex-1 flex-col p-4 pt-1">
               <p className="eyebrow text-[0.55rem] text-gold">{cat.title}</p>
               <h3 className="mt-1.5 flex items-start gap-2 text-[1.35rem] leading-[1.1]">
-                <span className="mt-1 rounded-[4px] bg-ivory p-[2px]"><DietMark diet={dish.diet} /></span>
+                <span className="mt-1 inline-flex rounded-[4px] bg-ivory p-[2px]"><DietMark diet={dish.diet} /></span>
                 {dish.name}
               </h3>
               <p className="mt-2 line-clamp-2 text-[0.82rem] leading-relaxed text-ivory/70">{dish.description}</p>

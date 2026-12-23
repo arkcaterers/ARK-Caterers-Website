@@ -35,4 +35,9 @@ export const img = {
   paneerButter: { src: u("photo-1631452180519-c014fe946bc7"), alt: "Paneer butter masala with rice" },
 } as const;
 
-export type ImageKey = keyof typeof img;
+/** A name from the list above, or the address of a photo uploaded from the app. */
+export function menuPhoto(v: string): { src: string; alt: string } {
+  if (v.startsWith("http") || v.startsWith("/")) return { src: v, alt: "" };
+  const p = Object.hasOwn(img, v) ? img[v as keyof typeof img] : img.bananaLeaf;
+  return { src: p.src, alt: p.alt };
+}

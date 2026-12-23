@@ -8,7 +8,6 @@
  * menu can't be reached.
  */
 
-import type { ImageKey } from "./images";
 
 export type Diet = "veg" | "nonveg" | "egg";
 
@@ -24,14 +23,14 @@ export type Dish = {
 export type MenuCategory = {
   id: string;
   /** photo shown beside the category (key of `img` in data/images.ts) */
-  image: ImageKey;
+  image: string;
   title: string;
   group: string;
   intro: string;
   dishes: Dish[];
 };
 
-export type MenuGroup = { id: string; title: string; tagline: string; image: ImageKey };
+export type MenuGroup = { id: string; title: string; tagline: string; image: string };
 
 export const menuGroups: MenuGroup[] = [
   { id: "nonveg", title: "Meat, Seafood & Egg", tagline: "Firewood biryani, mutton and chicken masalas, and coastal seafood", image: "biryaniSpoon" },

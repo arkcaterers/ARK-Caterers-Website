@@ -2,33 +2,36 @@
 
 import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import { gallery, galleryCategories, type GalleryCategory } from "@/data/gallery";
+import { useSite } from "@/components/SiteProvider";
 import { ease } from "@/components/motion/tokens";
 
-const categories: ("All" | GalleryCategory)[] = ["All", ...galleryCategories];
-
 export function GalleryGrid() {
-  const [cat, setCat] = useState<(typeof categories)[number]>("All");
+  const { gallery: photos, galleryGroups, galleryHome } = useSite();
+  const gallery = photos.map((g, i) => ({ id: g.id || String(i), src: g.photo.src, alt: g.photo.alt, category: g.group, tall: g.tall }));
+  // Only groups that have a photo
+  const categories = ["All", ...galleryGroups.filter((c) => gallery.some((g) => g.category === c))];
+  const [cat, setCat] = useState("All");
   const [open, setOpen] = useState<number | null>(null);
   const [dir, setDir] = useState(1);
   const items = gallery.filter((g) => cat === "All" || g.category === cat);
 
-  const step = useCallback(
-    (d: 1 | -1) => {
-      setDir(d);
-      setOpen((i) => (i === null ? i : (i + d + items.length) % items.length));
-    },
-    [items.length],
-  );
+  const count = items.length;
+
+  const step = (d: 1 | -1) => {
+    setDir(d);
+    setOpen((i) => (i === null ? i : (i + d + count) % count));
+  };
+
+  const onArrow = useEffectEvent(step);
 
   useEffect(() => {
     if (open === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") onArrow(1);
+      if (e.key === "ArrowLeft") onArrow(-1);
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -36,12 +39,12 @@ export function GalleryGrid() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, step]);
+  }, [open]);
 
   const current = open !== null ? items[open] : null;
 
   if (gallery.length === 0) {
-    return <p className="px-5 text-center font-display text-2xl text-maroon">New photos coming soon.</p>;
+    return <p className="px-5 text-center font-display text-2xl text-maroon">{galleryHome.empty}</p>;
   }
 
   return (

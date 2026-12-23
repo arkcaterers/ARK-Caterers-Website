@@ -5,8 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ChevronRight, Search } from "lucide-react";
-import { img } from "@/data/images";
+import { menuPhoto } from "@/data/images";
 import { useMenu } from "./MenuData";
+import { useSite } from "@/components/SiteProvider";
+import { parts, sized } from "@/lib/content";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { ease } from "@/components/motion/tokens";
 import { useMenuView } from "@/lib/menuView";
@@ -25,6 +27,7 @@ function focusSearch() {
  * search "field" that jumps into the explorer and four collection circles.
  */
 export function MenuHero() {
+  const { menuPage } = useSite();
   const { categories: menu, groups: menuGroups, dishCount } = useMenu();
   const customizing = useMenuView() === "customize";
   return (
@@ -54,8 +57,9 @@ export function MenuHero() {
         </motion.div>
 
         <h1 className="mt-4 text-[2.9rem] leading-[0.95] md:text-7xl">
-          <SplitWords text="Our" delay={0.25} className="mr-3" />
-          <SplitWords text="Menu" delay={0.35} className="italic text-gold" />
+          {parts(menuPage.title).map((p, i) => (
+            <SplitWords key={i} text={p.text} delay={0.25 + i * 0.1} className={`mr-3 last:mr-0 ${p.accent ? "italic text-gold" : ""}`} />
+          ))}
         </h1>
 
         <motion.p
@@ -70,7 +74,7 @@ export function MenuHero() {
               love to build your own menu.
             </>
           ) : (
-            "Firewood biriyani, served on the banana leaf. Pick a package, or customize your own menu."
+            menuPage.intro
           )}
         </motion.p>
 
@@ -111,7 +115,7 @@ export function MenuHero() {
                     <span className="block rounded-full bg-maroon p-[3px]">
                       <span className="relative block h-[4.1rem] w-[4.1rem] overflow-hidden rounded-full md:h-24 md:w-24">
                         <Image
-                          src={img[g.image].src + "&w=300"}
+                          src={sized(menuPhoto(g.image).src, 300)}
                           alt=""
                           fill
                           sizes="96px"

@@ -4,7 +4,8 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ListFilter, Sparkles } from "lucide-react";
-import { img } from "@/data/images";
+import { menuPhoto } from "@/data/images";
+import { sized } from "@/lib/content";
 import { dishId, type Diet, type Dish, type MenuCategory } from "@/data/menu";
 import { useMenu } from "./MenuData";
 import { StickyBar } from "@/components/ui/StickyBar";
@@ -204,7 +205,7 @@ function GroupHeader({ index, id, title, tagline, count }: { index: number; id: 
 }
 
 function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; q: string }) {
-  const photo = img[cat.image];
+  const photo = menuPhoto(cat.image);
   return (
     <div
       id={`cat-${cat.id}`}
@@ -220,7 +221,7 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
         transition={{ duration: 0.9, ease }}
       >
         <div className="relative aspect-[16/8] md:aspect-[16/5] lg:aspect-[16/4]">
-          <Image src={photo.src + "&w=1400"} alt={photo.alt} fill sizes="(min-width:1024px) 920px, 100vw" className="object-cover lg:object-[50%_68%]" />
+          <Image src={sized(photo.src, 1400)} alt={photo.alt} fill sizes="(min-width:1024px) 920px, 100vw" className="object-cover lg:object-[50%_68%]" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/95 via-maroon-950/40 to-transparent" />
         <span className="absolute right-3 top-3 rounded-full bg-ivory/90 px-2.5 py-1 text-[0.65rem] font-semibold text-maroon backdrop-blur">

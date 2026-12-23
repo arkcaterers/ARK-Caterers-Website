@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { getSite } from "@/lib/liveSite";
 import { enquiryToText, validateEnquiry, type Enquiry } from "@/lib/enquiry";
 
 /**
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
 
   const subject = `New enquiry: ${enquiry.eventType} · ${enquiry.guests} guests · ${enquiry.name}`;
   const text = enquiryToText(enquiry);
-  const to = process.env.ENQUIRY_TO_EMAIL ?? site.email;
+  const to = process.env.ENQUIRY_TO_EMAIL ?? (await getSite()).business.email;
 
   try {
     if (process.env.RESEND_API_KEY) {

@@ -1,27 +1,23 @@
-import type { Metadata } from "next";
-import { img } from "@/data/images";
+import { getSite, pageMetadata } from "@/lib/liveSite";
 import { PageHero } from "@/components/layout/PageHero";
 import { Testimonials } from "@/components/home/Testimonials";
 import { CtaBand } from "@/components/home/CtaBand";
 
-export const metadata: Metadata = {
-  title: "Reviews",
-  description: "Feedback from families and companies who celebrated with ARK Caterers.",
-  alternates: { canonical: "/reviews" },
-};
+export const generateMetadata = () => pageMetadata("reviewsPage", "/reviews");
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const { reviewsPage: page, nav } = await getSite();
   return (
     <>
       <PageHero
-        crumb="Reviews"
-        eyebrow="Kind words"
-        title="Guest Feedback"
-        intro="Every celebration we cater is a promise kept. Here is what our guests have to say."
-        image={img.sadhya}
+        crumb={nav.find((n) => n.id === "/reviews")?.label ?? "Reviews"}
+        eyebrow={page.eyebrow}
+        title={page.title}
+        intro={page.intro}
+        image={page.photo}
       />
       <Testimonials limit={50} showHeading={false} />
-      <CtaBand title="Let's make your event the next story." />
+      <CtaBand title={page.ctaTitle} />
     </>
   );
 }
