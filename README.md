@@ -177,7 +177,14 @@ a back-to-top button with a scroll-progress ring, and a gold reading-progress ba
 
 ## 6. The menu system
 
-The menu comes from the ARK Caterers catering menu PDF. **Prices are never shown.** Portion notes
+**The menu is changed in the ARK CATERERS app, not here.** When the owner taps *Publish*, the app saves
+a price-free copy in Firestore (`public/menu`, project `ark-caterers`) and calls `POST /api/menu-updated`,
+so the next visitor sees it. `src/lib/liveMenu.ts` reads and checks that copy (kept for one minute), and
+`<MenuData>` / `useMenu()` hand it to the menu components. `src/data/menu.ts` and `src/data/packages.ts`
+are only the fallback: shown before the first publish, or if Firestore can't be reached.
+To test with other data, set `MENU_SOURCE` to an address that returns the same JSON.
+
+**Prices are never shown.** Portion notes
 such as "Serves 8–10 per kg" are kept because they help guests plan.
 
 ### Structure

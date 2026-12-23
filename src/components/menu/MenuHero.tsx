@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ChevronRight, Search } from "lucide-react";
 import { img } from "@/data/images";
-import { dishCount, menu, menuGroups } from "@/data/menu";
+import { useMenu } from "./MenuData";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { ease } from "@/components/motion/tokens";
 import { useMenuView } from "@/lib/menuView";
@@ -25,6 +25,7 @@ function focusSearch() {
  * search "field" that jumps into the explorer and four collection circles.
  */
 export function MenuHero() {
+  const { categories: menu, groups: menuGroups, dishCount } = useMenu();
   const customizing = useMenuView() === "customize";
   return (
     <section className="relative isolate overflow-hidden bg-maroon pb-10 pt-24 text-ivory md:pb-16 md:pt-36">

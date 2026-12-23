@@ -5,20 +5,21 @@ import { motion } from "motion/react";
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { img } from "@/data/images";
-import { dishId, menu } from "@/data/menu";
+import { dishId } from "@/data/menu";
+import { useMenu } from "./MenuData";
 import { DietMark } from "@/components/ui/Icons";
 import { ease } from "@/components/motion/tokens";
 import { useDragScroll } from "@/lib/useDragScroll";
 import { AddButton } from "./AddButton";
 
-const signatures = menu.flatMap((c) => c.dishes.filter((d) => d.signature).map((d) => ({ dish: d, cat: c })));
-
 /** Swipeable, mouse-draggable (scroll-snap) row of the chef's signature dishes. */
 export function SignatureStrip() {
+  const signatures = useMenu().categories.flatMap((c) => c.dishes.filter((d) => d.signature).map((d) => ({ dish: d, cat: c })));
   const rail = useRef<HTMLUListElement>(null);
   useDragScroll(rail);
   const nudge = (dir: 1 | -1) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
 
+  if (!signatures.length) return null;
   return (
     <section aria-labelledby="sig-title" className="py-12 md:py-20">
       <div className="mx-auto flex max-w-7xl items-end justify-between gap-4 px-5 lg:px-8">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { packages } from "@/data/packages";
+import type { MenuPackage } from "@/data/packages";
 
 /**
  * "My menu" shortlist. Visitors add dishes on the Menu page and the list is
@@ -19,9 +19,7 @@ function read(): SelectedDish[] {
   if (cache) return cache;
   try {
     const raw = window.localStorage.getItem(KEY);
-    const saved = raw ? (JSON.parse(raw) as SelectedDish[]) : EMPTY;
-    // Packages always show their current name, even if saved under an older one
-    cache = saved.map((d) => ({ ...d, name: packages.find((p) => p.id === d.id)?.name ?? d.name }));
+    cache = raw ? (JSON.parse(raw) as SelectedDish[]) : EMPTY;
   } catch {
     cache = EMPTY;
   }
@@ -36,6 +34,16 @@ function write(next: SelectedDish[]) {
     /* storage may be unavailable (private mode) — keep in memory */
   }
   listeners.forEach((l) => l());
+}
+
+/** Packages always show their current name, even if saved under an older one. */
+export function syncSelection(packages: MenuPackage[]) {
+  const items = read();
+  const next = items.map((d) => {
+    const name = packages.find((p) => p.id === d.id)?.name;
+    return name && name !== d.name ? { ...d, name } : d;
+  });
+  if (next.some((d, i) => d !== items[i])) write(next);
 }
 
 function subscribe(cb: () => void) {
@@ -60,10 +68,9 @@ export function useSelection() {
     has: (id: string) => items.some((d) => d.id === id),
     toggle: (dish: SelectedDish) =>
       write(items.some((d) => d.id === dish.id) ? items.filter((d) => d.id !== dish.id) : [...items, dish]),
-    /** One package per meat: choosing Package 2 replaces Package 1. Dishes already added stay. */
-    togglePackage: (pkg: SelectedDish) => {
-      const family = pkg.id.slice(0, pkg.id.lastIndexOf("-") + 1);
-      const others = items.filter((d) => !d.id.startsWith(family));
+    /** One package per meat: choosing Package 2 replaces Package 1. `family` is every package of that meat. Dishes stay. */
+    togglePackage: (pkg: SelectedDish, family: string[]) => {
+      const others = items.filter((d) => !family.includes(d.id));
       write(items.some((d) => d.id === pkg.id) ? others : [pkg, ...others]);
     },
     remove: (id: string) => write(items.filter((d) => d.id !== id)),

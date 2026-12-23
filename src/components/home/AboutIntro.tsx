@@ -1,12 +1,13 @@
 import Image from "next/image";
-import { dishCount } from "@/data/menu";
+import { getSiteMenu } from "@/lib/liveMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { CountUp } from "@/components/motion/CountUp";
 import { ScrollText } from "@/components/motion/ScrollText";
 
-export function AboutIntro() {
+export async function AboutIntro() {
+  const dishCount = (await getSiteMenu()).categories.reduce((n, c) => n + c.dishes.length, 0);
   const stats = [
     { value: `${Math.floor(dishCount / 10) * 10}+`, label: "Dishes to choose from" },
     { value: "100%", label: "Served on fresh banana leaf" },

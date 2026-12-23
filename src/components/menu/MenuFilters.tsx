@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { Search, X } from "lucide-react";
-import { dishCount, menuGroups, type MenuCategory } from "@/data/menu";
+import type { MenuCategory } from "@/data/menu";
+import { useMenu } from "./MenuData";
 import { DietMark } from "@/components/ui/Icons";
 
 export type DietFilter = "all" | "veg" | "nonveg";
@@ -16,6 +17,7 @@ const dietOptions: { v: DietFilter; label: string }[] = [
 ];
 
 export function MenuSearch({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
+  const { dishCount } = useMenu();
   return (
     <label className="relative block min-w-0 flex-1">
       <span className="sr-only">Search dishes</span>
@@ -85,6 +87,7 @@ export function CategoryList({
   onPick?: (e: MouseEvent<HTMLAnchorElement>, id: string) => void;
   roomy?: boolean;
 }) {
+  const { groups: menuGroups } = useMenu();
   return (
     <nav aria-label="Menu categories" className="space-y-4">
       {menuGroups.map((g) => {

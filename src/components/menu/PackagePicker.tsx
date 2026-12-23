@@ -4,21 +4,27 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Crown, Plus, SlidersHorizontal } from "lucide-react";
-import { meats, packages, packageTerms, type Meat, type MenuPackage } from "@/data/packages";
+import { meats, type MenuPackage } from "@/data/packages";
+import { useMenu } from "./MenuData";
 import { useSelection } from "@/lib/selection";
 import { announceAdd } from "@/lib/menuEvents";
 import { ease, springPop } from "@/components/motion/tokens";
 
-/** Chicken / Mutton switch and three packages, with Package 2 in the middle as the recommended one. */
+/** Chicken / Mutton switch and that meat's packages, with the recommended one standing out. */
 export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
-  const [meat, setMeat] = useState<Meat>("chicken");
+  const { packages, terms } = useMenu();
+  const offered = meats.filter((m) => packages.some((p) => p.meat === m.id));
+  const [picked, setMeat] = useState("chicken");
+  const meat = offered.some((m) => m.id === picked) ? picked : offered[0]?.id;
   const rail = useRef<HTMLUListElement>(null);
   const shown = packages.filter((p) => p.meat === meat);
+  // three packages fill the row; any other number sits in the centre
+  const trio = shown.length === 3;
 
-  // On phones the cards swipe sideways: start on Package 2, with the other two peeking in
+  // On phones the cards swipe sideways: start on the recommended one, with its neighbours peeking in
   useLayoutEffect(() => {
     const el = rail.current;
-    const gold = el?.querySelector<HTMLElement>('[data-tier="gold"]');
+    const gold = el?.querySelector<HTMLElement>('[data-recommended]');
     if (el && gold) el.scrollLeft = gold.offsetLeft - (el.clientWidth - gold.clientWidth) / 2;
   }, [meat]);
 
@@ -51,7 +57,7 @@ export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
         </h2>
 
         <div role="radiogroup" aria-label="Chicken or mutton" className="mx-auto mt-6 flex w-full max-w-xs rounded-full bg-cream p-1.5 ring-1 ring-gold/40">
-          {meats.map((m) => (
+          {offered.map((m) => (
             <button
               key={m.id}
               type="button"
@@ -73,26 +79,28 @@ export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
 
       <ul
         ref={rail}
-        aria-label={`${meat === "chicken" ? "Chicken" : "Mutton"} packages`}
-        className="no-scrollbar relative mx-auto mt-4 flex max-w-6xl snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-[10vw] pb-10 pt-8 md:mt-8 lg:grid lg:grid-cols-[1fr_1.12fr_1fr] lg:gap-6 lg:overflow-visible lg:px-8 lg:pb-6"
+        aria-label={`${offered.find((m) => m.id === meat)?.label} packages`}
+        className={`no-scrollbar relative mx-auto mt-4 flex max-w-6xl snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-[10vw] pb-10 pt-8 md:mt-8 lg:gap-6 lg:overflow-visible lg:px-8 lg:pb-6 ${
+          trio ? "lg:grid lg:grid-cols-[1fr_1.12fr_1fr]" : "lg:flex-wrap lg:justify-center"
+        }`}
       >
         {shown.map((p, i) => (
           <motion.li
             key={p.id}
-            data-tier={p.tier}
-            className={`w-[78vw] max-w-[360px] shrink-0 snap-center lg:w-auto lg:max-w-none ${p.tier === "gold" ? "" : "lg:my-7"}`}
+            data-recommended={p.recommended || undefined}
+            className={`w-[78vw] max-w-[360px] shrink-0 snap-center ${trio ? "lg:w-auto lg:max-w-none" : ""} ${p.recommended ? "" : "lg:my-7"}`}
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease, delay: p.tier === "gold" ? 0 : 0.08 + i * 0.05 }}
+            transition={{ duration: 0.7, ease, delay: p.recommended ? 0 : 0.08 + i * 0.05 }}
           >
-            <PackageCard pkg={p} />
+            <PackageCard pkg={p} family={shown.map((x) => x.id)} close={i === 0 && p.meat === "chicken"} />
           </motion.li>
         ))}
       </ul>
 
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <ul className="mx-auto flex max-w-3xl flex-col gap-1 text-center text-[0.82rem] text-ember-soft md:text-sm">
-          {packageTerms.map((t) => (
+          {terms.map((t) => (
             <li key={t}>{t}</li>
           ))}
         </ul>
@@ -101,14 +109,14 @@ export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
   );
 }
 
-function PackageCard({ pkg }: { pkg: MenuPackage }) {
+function PackageCard({ pkg, family, close }: { pkg: MenuPackage; family: string[]; close: boolean }) {
   const selection = useSelection();
   const picked = selection.has(pkg.id);
-  const gold = pkg.tier === "gold";
-  const photo = meats.find((m) => m.id === pkg.meat)!.photo;
+  const gold = pkg.recommended;
+  const photo = (meats.find((m) => m.id === pkg.meat) ?? meats[0]).photo;
 
   const pick = (el: HTMLElement) => {
-    selection.togglePackage({ id: pkg.id, name: pkg.name, category: "Biriyani package", diet: "nonveg" });
+    selection.togglePackage({ id: pkg.id, name: pkg.name, category: pkg.meat === "veg" ? "Vegetarian package" : "Biriyani package", diet: pkg.meat === "veg" ? "veg" : "nonveg" }, family);
     announceAdd(el, pkg.name, !picked);
   };
 
@@ -134,7 +142,7 @@ function PackageCard({ pkg }: { pkg: MenuPackage }) {
             alt={photo.alt}
             fill
             sizes="(min-width:1024px) 420px, 78vw"
-            className={`object-cover ${pkg.tier === "silver" && pkg.meat === "chicken" ? "origin-[36%_28%] scale-[1.9]" : ""}`}
+            className={`object-cover ${close ? "origin-[36%_28%] scale-[1.9]" : ""}`}
           />
         </div>
         <div className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-gradient-to-t from-black/80 to-transparent p-4 pt-10 transition-transform duration-300 group-hover:translate-y-0 [@media(hover:hover)]:block" aria-hidden>

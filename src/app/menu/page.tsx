@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { CalendarCheck, Info, Leaf, Utensils } from "lucide-react";
+import { MenuData } from "@/components/menu/MenuData";
 import { MenuHero } from "@/components/menu/MenuHero";
 import { MenuExperience } from "@/components/menu/MenuExperience";
 import { MyMenuTray } from "@/components/menu/MyMenuTray";
 import { CtaBand } from "@/components/home/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
+import { getSiteMenu } from "@/lib/liveMenu";
 
 export const metadata: Metadata = {
   title: "Catering Menu",
@@ -20,9 +22,10 @@ const notes = [
   { Icon: CalendarCheck, t: "Allergies & diets", d: "Tell us when you book and we will plan around them." },
 ];
 
-export default function MenuPage() {
+export default async function MenuPage() {
+  const menu = await getSiteMenu();
   return (
-    <>
+    <MenuData menu={menu}>
       <MenuHero />
       <MenuExperience />
 
@@ -50,6 +53,6 @@ export default function MenuPage() {
         text="We cook many dishes on request. Tell us what you'd love to serve and we'll make it happen."
       />
       <MyMenuTray />
-    </>
+    </MenuData>
   );
 }

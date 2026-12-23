@@ -5,16 +5,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ListFilter, Sparkles } from "lucide-react";
 import { img } from "@/data/images";
-import { dishId, menu, menuGroups, type Diet, type Dish, type MenuCategory } from "@/data/menu";
+import { dishId, type Diet, type Dish, type MenuCategory } from "@/data/menu";
+import { useMenu } from "./MenuData";
 import { StickyBar } from "@/components/ui/StickyBar";
 import { DietMark } from "@/components/ui/Icons";
 import { ease } from "@/components/motion/tokens";
 import { smoothScrollTo } from "@/components/motion/SmoothScroll";
 import { AddButton } from "./AddButton";
 import { CategoryList, DietSwitch, FilterDrawer, MenuSearch, type DietFilter } from "./MenuFilters";
-
-/** Fixed numbering for categories (01–16), independent of filters. */
-const catNumber = Object.fromEntries(menu.map((c, i) => [c.id, String(i + 1).padStart(2, "0")]));
 
 /** Highlights the search term inside a dish name. */
 function Highlight({ text, q }: { text: string; q: string }) {
@@ -31,6 +29,9 @@ function Highlight({ text, q }: { text: string; q: string }) {
 }
 
 export function MenuExplorer() {
+  const { categories: menu, groups: menuGroups } = useMenu();
+  /** Fixed numbering for categories (01–16), independent of filters. */
+  const catNumber = useMemo(() => Object.fromEntries(menu.map((c, i) => [c.id, String(i + 1).padStart(2, "0")])), [menu]);
   const [query, setQuery] = useState("");
   const [diet, setDiet] = useState<DietFilter>("all");
   const [active, setActive] = useState(menu[0].id);
@@ -51,7 +52,7 @@ export function MenuExplorer() {
         ),
       }))
       .filter((c) => c.dishes.length);
-  }, [q, diet]);
+  }, [menu, q, diet]);
 
   const total = filtered.reduce((n, c) => n + c.dishes.length, 0);
 

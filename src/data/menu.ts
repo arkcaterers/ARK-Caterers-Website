@@ -1,7 +1,11 @@
 /**
  * ARK Caterers menu, taken from the 2026 catering menu.
  * Prices are intentionally NOT shown on the website: every quote is
- * prepared per event. Edit dishes here and the menu page updates.
+ * prepared per event.
+ *
+ * The live menu comes from the ARK CATERERS app (see lib/liveMenu.ts). This
+ * copy is only the fallback, shown before the first publish or if the live
+ * menu can't be reached.
  */
 
 import type { ImageKey } from "./images";
@@ -22,14 +26,14 @@ export type MenuCategory = {
   /** photo shown beside the category (key of `img` in data/images.ts) */
   image: ImageKey;
   title: string;
-  group: MenuGroupId;
+  group: string;
   intro: string;
   dishes: Dish[];
 };
 
-export type MenuGroupId = "nonveg" | "veg" | "sweets" | "counters";
+export type MenuGroup = { id: string; title: string; tagline: string; image: ImageKey };
 
-export const menuGroups: { id: MenuGroupId; title: string; tagline: string; image: ImageKey }[] = [
+export const menuGroups: MenuGroup[] = [
   { id: "nonveg", title: "Meat, Seafood & Egg", tagline: "Firewood biryani, mutton and chicken masalas, and coastal seafood", image: "biryaniSpoon" },
   { id: "veg", title: "Vegetarian", tagline: "Banana-leaf virundhu, tiffin favourites and comforting gravies", image: "tamilThali" },
   { id: "sweets", title: "Sweets & Refreshments", tagline: "Payasam, ice creams, juices and filter coffee", image: "sweets" },
@@ -541,8 +545,6 @@ export const menu: MenuCategory[] = [
     ],
   },
 ];
-
-export const dishCount = menu.reduce((n, c) => n + c.dishes.length, 0);
 
 export function dishId(categoryId: string, dish: Dish) {
   return `${categoryId}:${dish.name}`;

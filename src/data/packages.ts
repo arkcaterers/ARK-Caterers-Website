@@ -1,10 +1,9 @@
 /**
  * Biriyani packages, taken from the 2026 Chicken and Mutton menu cards.
+ * Fallback only: the live packages come from the ARK CATERERS app (lib/liveMenu.ts).
  * Like the rest of the site, prices are intentionally NOT listed here.
  */
-export type Meat = "chicken" | "mutton";
-/** Internal keys only: visitors see Package 1, 2 and 3. */
-export type Tier = "silver" | "gold" | "platinum";
+type Tier = "silver" | "gold" | "platinum";
 
 export type PackageItem = {
   name: string;
@@ -16,14 +15,15 @@ export type PackageItem = {
 
 export type MenuPackage = {
   id: string;
-  meat: Meat;
-  tier: Tier;
+  /** "chicken", "mutton" or "veg" */
+  meat: string;
   name: string;
   summary: string;
+  recommended: boolean;
   items: PackageItem[];
 };
 
-export const meats: { id: Meat; label: string; photo: { src: string; alt: string } }[] = [
+export const meats: { id: string; label: string; photo: { src: string; alt: string } }[] = [
   {
     id: "chicken",
     label: "Chicken",
@@ -33,6 +33,11 @@ export const meats: { id: Meat; label: string; photo: { src: string; alt: string
     id: "mutton",
     label: "Mutton",
     photo: { src: "/gallery/mutton-biriyani-leaf.webp", alt: "Mutton biriyani on a banana leaf" },
+  },
+  {
+    id: "veg",
+    label: "Vegetarian",
+    photo: { src: "/gallery/banquet-feast.webp", alt: "A banana leaf feast laid out for guests" },
   },
 ];
 
@@ -71,11 +76,11 @@ const tiers: { tier: Tier; label: string; summary: string; items: (biriyani: Pac
   },
 ];
 
-export const packages: MenuPackage[] = meats.flatMap((m) =>
+export const packages: MenuPackage[] = meats.slice(0, 2).flatMap((m) =>
   tiers.map((t) => ({
     id: `package:${m.id}-${t.tier}`,
     meat: m.id,
-    tier: t.tier,
+    recommended: t.tier === "gold",
     name: `${m.label} ${t.label}`,
     summary: t.summary,
     items: t.items({ name: `${m.label} Biriyani`, detail: "Cooked over firewood" }),
