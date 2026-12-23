@@ -9,7 +9,7 @@ import { MenuExplorer } from "./MenuExplorer";
 import { PackagePicker } from "./PackagePicker";
 import { SignatureStrip } from "./SignatureStrip";
 
-/** Packages first; the full dish list only appears after "Customize menu". */
+/** Opens on the packages, with "Customize menu" above them; that opens the full dish list. */
 export function MenuExperience() {
   const view = useMenuView();
 
@@ -29,7 +29,7 @@ export function MenuExperience() {
         {view === "packages" ? (
           <PackagePicker onCustomize={() => go("customize")} />
         ) : (
-          <div className="pb-16 md:pb-24">
+          <div className="pb-4">
             <div className="mx-auto max-w-7xl px-5 pt-8 md:pt-12 lg:px-8">
               <button
                 type="button"
@@ -40,8 +40,8 @@ export function MenuExperience() {
                 Back to packages
               </button>
             </div>
-            <SignatureStrip />
             <MenuExplorer />
+            <SignatureStrip />
           </div>
         )}
       </motion.div>

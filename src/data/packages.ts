@@ -64,7 +64,7 @@ const tiers: { tier: Tier; label: string; summary: string; items: (biriyani: Pac
       sweet,
       sides,
       { name: "Curd Rice with Pickle", extra: true },
-      { name: "Fruit Salad with Ice Cream", extra: true },
+      { name: "Fruit Salad", extra: true },
       { name: "Abukatta Ice Cream", extra: true },
       service,
     ],

@@ -201,23 +201,25 @@ The page opens on the **biriyani packages** (`PackagePicker.tsx`, data in `src/d
 Chicken / Mutton switch and three cards, Package 1, 2 and 3. Package 2 sits in the middle, larger and
 marked as recommended; on phones the cards swipe and start on Package 2. Prices are never shown.
 
-**Customize menu** opens everything below. The view is kept in the URL hash (`src/lib/menuView.ts`), so
+**Customize menu** is a card above the packages, and opens everything below. The view is kept in the URL hash (`src/lib/menuView.ts`), so
 Back returns to the packages.
 
 1. **Menu hero**: crest and "Our Menu"; in the Customize view also a **search card** that jumps into
    the explorer and focuses its search box, and four **story-style collection circles** (gold ring)
    that jump to each part of the menu.
-2. **Chef's signatures**: a swipeable row of signature dishes (native scroll-snap on phones; mouse drag and arrow
-   buttons on desktop), each with an Add button.
-3. **Menu explorer**:
-   - A sticky toolbar with **search** (matches are highlighted), a **Veg / Non-veg filter** (symbols
-     only on phones) and **category chips** that follow your scroll.
+2. **Menu explorer** (filters in `MenuFilters.tsx`):
+   - On desktop a **left column** stays in view with **search** (matches are highlighted), a **Veg /
+     Non-veg filter** and every **category listed vertically** under its collection; it follows your
+     scroll. On phones and tablets a sticky bar has the search and a **Filter** button that slides the
+     same list in from the left.
    - A numbered **collection header** (01–04) with a maroon rule.
-   - For each category, a **photo banner** with the title, intro and dish count. On desktop it
-     becomes a tall card that stays beside its dishes.
+   - For each category, a **photo banner** with the title, intro and dish count
+     above its dishes.
    - Each dish is a **card** with its diet mark, name, description (two lines on phones, with a
      **More** toggle), tags and a round **+** button. Cards sit in one column on phones and two on
      wider screens.
+3. **Chef's signatures**: a swipeable row of signature dishes (native scroll-snap on phones; mouse drag and arrow
+   buttons on desktop), each with an Add button.
 4. **Good to know**: prices made for you, mix & match, welcome drink, allergies (a swipeable row on
    phones, a grid on desktop).
 

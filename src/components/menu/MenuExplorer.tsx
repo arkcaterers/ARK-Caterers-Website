@@ -1,23 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, Search, Sparkles, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, ListFilter, Sparkles } from "lucide-react";
 import { img } from "@/data/images";
-import { dishCount, dishId, menu, menuGroups, type Diet, type Dish, type MenuCategory } from "@/data/menu";
+import { dishId, menu, menuGroups, type Diet, type Dish, type MenuCategory } from "@/data/menu";
 import { StickyBar } from "@/components/ui/StickyBar";
 import { DietMark } from "@/components/ui/Icons";
 import { ease } from "@/components/motion/tokens";
+import { smoothScrollTo } from "@/components/motion/SmoothScroll";
 import { AddButton } from "./AddButton";
-
-type DietFilter = "all" | "veg" | "nonveg";
-
-const dietOptions: { v: DietFilter; label: string }[] = [
-  { v: "all", label: "All" },
-  { v: "veg", label: "Veg" },
-  { v: "nonveg", label: "Non-veg" },
-];
+import { CategoryList, DietSwitch, FilterDrawer, MenuSearch, type DietFilter } from "./MenuFilters";
 
 /** Fixed numbering for categories (01–16), independent of filters. */
 const catNumber = Object.fromEntries(menu.map((c, i) => [c.id, String(i + 1).padStart(2, "0")]));
@@ -41,7 +35,9 @@ export function MenuExplorer() {
   const [diet, setDiet] = useState<DietFilter>("all");
   const [active, setActive] = useState(menu[0].id);
   const q = useDeferredValue(query.trim().toLowerCase());
-  const chipsRef = useRef<HTMLElement>(null);
+  const [drawer, setDrawer] = useState(false);
+  const sidebar = useRef<HTMLDivElement>(null);
+  const closeDrawer = useCallback(() => setDrawer(false), []);
 
   const filtered = useMemo(() => {
     const matchDiet = (d: Diet) => diet === "all" || (diet === "veg" ? d === "veg" : d !== "veg");
@@ -71,103 +67,67 @@ export function MenuExplorer() {
     return () => io.disconnect();
   }, [filtered]);
 
-  // Keep the active chip visible in the horizontal chip bar
+  // Keep the active category visible when the sidebar itself scrolls
   useEffect(() => {
-    const bar = chipsRef.current;
-    const chip = bar?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
-    if (chip && bar) bar.scrollTo({ left: chip.offsetLeft - bar.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
+    const box = sidebar.current;
+    const link = box?.querySelector<HTMLElement>(`[data-cat-link="${active}"]`);
+    if (!box || !link) return;
+    const row = link.getBoundingClientRect();
+    const view = box.getBoundingClientRect();
+    if (row.top >= view.top + 40 && row.bottom <= view.bottom - 40) return; // already in view
+    box.scrollTo({ top: row.top - view.top + box.scrollTop - box.clientHeight / 2, behavior: "smooth" });
   }, [active]);
 
+  const jump = (id: string) => {
+    setDrawer(false);
+    // wait for the drawer to unlock page scrolling
+    window.setTimeout(() => {
+      const el = document.getElementById(`cat-${id}`);
+      if (el) smoothScrollTo(el);
+    }, 80);
+  };
+
+  const current = menu.find((c) => c.id === active)?.title;
+
   return (
-    <div id="explore" className="scroll-mt-[var(--header-offset)]">
-      {/* ---------- Sticky toolbar ---------- */}
-      <StickyBar>
-        <div className="mx-auto max-w-7xl px-4 pt-3 md:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
-            <label className="relative min-w-0 flex-1">
-              <span className="sr-only">Search dishes</span>
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-deep" aria-hidden />
-              <input
-                id="menu-search"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={`Search ${dishCount} dishes…`}
-                className="h-11 w-full rounded-xl bg-cream pl-10 pr-9 text-base text-ember outline-none ring-1 ring-gold/40 transition placeholder:text-ember-soft/70 focus:ring-2 focus:ring-maroon md:text-sm [&::-webkit-search-cancel-button]:hidden"
-              />
-              <AnimatePresence>
-                {query ? (
-                  <motion.button
-                    type="button"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0, opacity: 0 }}
-                    onClick={() => setQuery("")}
-                    aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-ember-soft hover:bg-maroon/10"
-                  >
-                    <X className="h-4 w-4" />
-                  </motion.button>
-                ) : null}
-              </AnimatePresence>
-            </label>
-
-            <div role="radiogroup" aria-label="Filter by diet" className="flex h-11 shrink-0 items-center rounded-xl bg-cream p-1 ring-1 ring-gold/40">
-              {dietOptions.map(({ v, label }) => (
-                <button
-                  key={v}
-                  type="button"
-                  role="radio"
-                  aria-checked={diet === v}
-                  aria-label={label}
-                  onClick={() => setDiet(v)}
-                  className={`relative flex h-full min-w-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors md:px-3.5 md:text-sm ${
-                    diet === v ? "theme-keep text-ivory" : "text-maroon hover:text-burgundy"
-                  }`}
-                >
-                  {diet === v ? (
-                    <motion.span layoutId="diet-pill" className="absolute inset-0 rounded-lg bg-maroon" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
-                  ) : null}
-                  {v !== "all" ? <DietMark diet={v} className="relative bg-ivory" /> : null}
-                  <span className={`relative ${v === "all" ? "" : "hidden md:inline"}`}>{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <LayoutGroup id="chips">
-            <nav ref={chipsRef} aria-label="Menu categories" className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 py-2.5 md:mx-0 md:px-0">
-              {filtered.map((c) => {
-                const on = active === c.id;
-                return (
-                  <a
-                    key={c.id}
-                    href={`#cat-${c.id}`}
-                    data-chip={c.id}
-                    aria-current={on ? "true" : undefined}
-                    className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                      on ? "theme-keep text-ivory" : "text-maroon/80 hover:text-maroon"
-                    }`}
-                  >
-                    {on ? (
-                      <motion.span layoutId="chip-pill" className="absolute inset-0 rounded-full bg-maroon" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
-                    ) : (
-                      <span className="absolute inset-0 rounded-full ring-1 ring-gold/40" />
-                    )}
-                    <span className="relative">
-                      {c.title}
-                      <span className={`ml-1.5 ${on ? "text-gold" : "opacity-60"}`}>{c.dishes.length}</span>
-                    </span>
-                  </a>
-                );
-              })}
-            </nav>
-          </LayoutGroup>
+    <div id="explore" className="scroll-mt-[var(--header-offset)] pt-5 lg:pt-8">
+      {/* ---------- Phones & tablets: search + a button for the left drawer ---------- */}
+      <StickyBar className="lg:hidden">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 md:px-6">
+          <button
+            type="button"
+            onClick={() => setDrawer(true)}
+            aria-haspopup="dialog"
+            aria-expanded={drawer}
+            aria-label={`Filter menu. Now showing ${current}`}
+            className="theme-keep relative inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-maroon px-4 text-sm font-bold text-ivory transition active:scale-95"
+          >
+            <ListFilter className="h-4 w-4 text-gold" aria-hidden />
+            Filter
+            {diet !== "all" ? <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-gold ring-2 ring-ivory" aria-hidden /> : null}
+          </button>
+          <MenuSearch query={query} onQuery={setQuery} />
         </div>
       </StickyBar>
+      <FilterDrawer open={drawer} onClose={closeDrawer} cats={filtered} active={active} diet={diet} onDiet={setDiet} onJump={jump} />
 
-      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-        <motion.p key={`${total}-${diet}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-5 text-sm text-ember-soft" aria-live="polite">
+      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:grid lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-10 lg:px-8">
+        {/* ---------- Desktop: everything in the left column ---------- */}
+        <aside
+          aria-label="Search and filter the menu"
+          className="sticky top-[calc(var(--header-offset)+1rem)] hidden max-h-[calc(100dvh-var(--header-offset)-2rem)] flex-col self-start transition-[top,max-height] duration-500 lg:flex"
+        >
+          <div className="space-y-3 px-0.5 pb-4 pt-0.5">
+            <MenuSearch query={query} onQuery={setQuery} />
+            <DietSwitch id="sidebar" diet={diet} onDiet={setDiet} />
+          </div>
+          <div ref={sidebar} data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-gold/30 pr-1 pt-4 [scrollbar-color:color-mix(in_oklab,var(--color-gold)_55%,transparent)_transparent] [scrollbar-width:thin]">
+            <CategoryList cats={filtered} active={active} />
+          </div>
+        </aside>
+
+        <div className="min-w-0">
+        <motion.p key={`${total}-${diet}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-5 text-sm text-ember-soft lg:mt-3" aria-live="polite">
           {q ? (
             <>
               <strong className="text-maroon">{total}</strong> dish{total === 1 ? "" : "es"} match “{query}”
@@ -185,7 +145,7 @@ export function MenuExplorer() {
           if (!cats.length) return null;
           const count = cats.reduce((n, c) => n + c.dishes.length, 0);
           return (
-            <section key={g.id} id={`group-${g.id}`} aria-labelledby={`group-title-${g.id}`} className="scroll-mt-40 pt-10 md:pt-16">
+            <section key={g.id} id={`group-${g.id}`} aria-labelledby={`group-title-${g.id}`} className="scroll-mt-28 pt-10 md:pt-14 lg:pt-8 lg:[&~section]:pt-16">
               <GroupHeader index={gi} id={g.id} title={g.title} tagline={g.tagline} count={count} />
               {cats.map((c) => (
                 <CategoryBlock key={c.id} cat={c} number={catNumber[c.id]} q={q} />
@@ -213,6 +173,7 @@ export function MenuExplorer() {
             </motion.div>
           ) : null}
         </AnimatePresence>
+        </div>
       </div>
     </div>
   );
@@ -247,18 +208,18 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
     <div
       id={`cat-${cat.id}`}
       data-menu-category
-      className="grid scroll-mt-40 gap-3 pt-7 md:pt-10 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-8"
+      className="grid scroll-mt-28 gap-3 pt-7 md:pt-10 lg:gap-4"
     >
-      {/* Photo banner (sticky on desktop) */}
+      {/* Photo banner */}
       <motion.div
-        className="theme-keep relative overflow-hidden rounded-[1.5rem] lg:sticky lg:top-44 lg:self-start"
+        className="theme-keep relative overflow-hidden rounded-[1.5rem]"
         initial={{ opacity: 0, y: 24, scale: 0.98 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         transition={{ duration: 0.9, ease }}
       >
-        <div className="relative aspect-[16/8] md:aspect-[16/7] lg:aspect-[4/5]">
-          <Image src={photo.src + "&w=900"} alt={photo.alt} fill sizes="(min-width:1024px) 340px, 100vw" className="object-cover" />
+        <div className="relative aspect-[16/8] md:aspect-[16/5] lg:aspect-[16/4]">
+          <Image src={photo.src + "&w=1400"} alt={photo.alt} fill sizes="(min-width:1024px) 920px, 100vw" className="object-cover lg:object-[50%_68%]" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/95 via-maroon-950/40 to-transparent" />
         <span className="absolute right-3 top-3 rounded-full bg-ivory/90 px-2.5 py-1 text-[0.65rem] font-semibold text-maroon backdrop-blur">
@@ -272,7 +233,7 @@ function CategoryBlock({ cat, number, q }: { cat: MenuCategory; number: string; 
       </motion.div>
 
       {/* Dish cards */}
-      <ul className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 lg:self-start">
+      <ul className="grid gap-2.5 md:grid-cols-2">
         <AnimatePresence initial={false} mode="popLayout">
           {cat.dishes.map((d, i) => (
             <DishCard key={dishId(cat.id, d)} dish={d} cat={cat} q={q} index={i} />

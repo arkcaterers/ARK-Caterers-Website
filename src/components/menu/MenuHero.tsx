@@ -13,7 +13,8 @@ import { useMenuView } from "@/lib/menuView";
 
 /** Jump to the explorer and put the cursor in its search box. */
 function focusSearch() {
-  const box = document.getElementById("menu-search") as HTMLInputElement | null;
+  // there is one search box per layout (left column / top bar): use the visible one
+  const box = [...document.querySelectorAll<HTMLInputElement>("[data-menu-search]")].find((b) => b.getClientRects().length);
   const el = document.getElementById("explore");
   if (el) smoothScrollTo(el);
   window.setTimeout(() => box?.focus({ preventScroll: true }), 650);

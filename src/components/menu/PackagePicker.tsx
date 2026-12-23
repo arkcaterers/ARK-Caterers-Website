@@ -23,8 +23,29 @@ export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
   }, [meat]);
 
   return (
-    <section aria-labelledby="packages-title" className="py-10 md:py-16">
-      <div className="mx-auto max-w-7xl px-5 text-center lg:px-8">
+    <section aria-labelledby="packages-title" className="pb-10 pt-6 md:pb-16 md:pt-10">
+      {/* Customize menu: first thing on the page, above the packages */}
+      <div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <div className="flex flex-col gap-4 rounded-[1.5rem] bg-cream p-5 ring-1 ring-gold/40 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 md:py-6">
+          <div>
+            <h2 className="text-[1.5rem] leading-tight text-maroon md:text-3xl">Build your own menu</h2>
+            <p className="mt-1 max-w-xl text-[0.9rem] leading-relaxed text-ember-soft md:text-base">
+              See every dish we serve and pick what you like, or add extras to a package.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onCustomize}
+            className="theme-keep group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-maroon px-6 text-sm font-bold text-ivory transition duration-300 hover:bg-burgundy active:scale-95 md:w-auto"
+          >
+            <SlidersHorizontal className="h-4 w-4 text-gold" aria-hidden />
+            Customize menu
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-10 max-w-7xl px-5 text-center md:mt-14 lg:px-8">
         <h2 id="packages-title" className="text-[2rem] leading-[1.05] text-maroon md:text-5xl">
           Choose your <span className="italic text-burgundy">biriyani package</span>
         </h2>
@@ -75,24 +96,6 @@ export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
             <li key={t}>{t}</li>
           ))}
         </ul>
-
-        <div className="mt-10 flex flex-col items-start gap-5 rounded-[1.75rem] bg-cream p-6 ring-1 ring-gold/40 md:flex-row md:items-center md:justify-between md:p-8">
-          <div>
-            <h2 className="text-[1.7rem] leading-tight text-maroon md:text-4xl">Want something different?</h2>
-            <p className="mt-2 max-w-xl text-[0.92rem] leading-relaxed text-ember-soft md:text-base">
-              See every dish we serve and build your own menu, or add extras to the package you picked.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onCustomize}
-            className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full px-6 text-sm font-bold text-maroon ring-1 ring-maroon/50 transition duration-300 hover:bg-maroon hover:text-ivory active:scale-95 md:w-auto"
-          >
-            <SlidersHorizontal className="h-4 w-4" aria-hidden />
-            Customize menu
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-          </button>
-        </div>
       </div>
     </section>
   );
