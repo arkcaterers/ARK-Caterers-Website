@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/lib/usePath";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Phone } from "lucide-react";
@@ -13,7 +13,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const { business: site, nav, announcement: notice } = useSite();
-  const pathname = usePathname();
+  const pathname = usePath();
   const open = useNavMenu();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);

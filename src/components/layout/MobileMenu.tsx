@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/lib/usePath";
 import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
@@ -33,7 +33,7 @@ export function MobileMenu() {
   const { business: site, nav: allNav } = useSite();
   const nav = allNav.filter((n) => n.show);
   const open = useNavMenu();
-  const pathname = usePathname();
+  const pathname = usePath();
   const reduce = useReducedMotion();
 
   useEffect(() => {

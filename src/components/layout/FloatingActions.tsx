@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/lib/usePath";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { House, LayoutGrid, Phone, UtensilsCrossed, X } from "lucide-react";
@@ -13,7 +13,7 @@ import { WhatsAppIcon } from "@/components/ui/Icons";
 export function FloatingActions() {
   const { business: site } = useSite();
   const wa = site.whatsappHref;
-  const pathname = usePathname();
+  const pathname = usePath();
   const open = useNavMenu();
   const { scrollY } = useScroll();
   const [showWa, setShowWa] = useState(false);
