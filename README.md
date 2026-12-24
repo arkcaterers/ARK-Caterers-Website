@@ -112,7 +112,8 @@ Built from the **ARK Caterers Black and Gold brand guide v2.0** (December 2026).
 | --- | --- | --- | --- |
 | ARK Black | `#0C0B0A` | Main colour: page, buttons, text on ivory | `maroon` |
 | Royal Gold | `#D4A84B` | Logo, headings and accents on black | `gold` |
-| Ivory | `#F7F1E5` | Text on black, page of the light theme | `ivory` |
+| Ivory | `#F7F1E5` | Text on black | `ivory` (black theme) |
+| White | `#FFFFFF` | Page of the light theme | `ivory`, `cream` |
 | Charcoal | `#23201C` | Panels on black | `sand` (black theme) |
 | Antique Gold | `#80601F` | Gold words on ivory, button hovers | `gold-deep`, `burgundy` |
 
@@ -120,7 +121,7 @@ The class names `maroon` and `burgundy` come from the first palette. They stay b
 colours under those names. The old maroon colours still saved in the app count as "not chosen", so the black
 and gold ones show (`oldBrand` in `src/lib/content.ts`). Any other colour picked in the app is used as is.
 
-**Black is the default theme.** Visitors can switch to an ivory light theme with the button in the header.
+**Black is the default theme.** Visitors can switch to a white light theme with the button in the header.
 
 ### Typography
 

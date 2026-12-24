@@ -12,15 +12,15 @@
   --color-burgundy: #80601f; /* Antique Gold — hovers and accent words */
   --color-gold: #d4a84b; /* Royal Gold — logo, accents, key words */
   --color-gold-deep: #80601f; /* Antique Gold — AA gold for small text on ivory */
-  --color-ivory: #f7f1e5; /* Ivory — space */
-  --color-sand: #ece2cd; /* Sand — soft panels */
+  --color-ivory: #ffffff; /* White — page of the light theme */
+  --color-sand: #f6f3ec; /* Sand — soft panels */
 
   /* Supporting tints (derived, for UI states) */
   --color-maroon-950: #060505;
   --color-maroon-900: #0a0908;
   --color-gold-light: #e9cb86;
-  --color-ivory-deep: #ece2cd;
-  --color-cream: #fdfaf4;
+  --color-ivory-deep: #f6f3ec;
+  --color-cream: #ffffff;
   --color-leaf: #3b4d36;
   --color-ember: #23201c; /* body ink */
   --color-ember-soft: #5f574b;
@@ -504,6 +504,10 @@ html.dark :is(a, button).bg-maroon {
   box-shadow:
     inset 0 0 0 1px rgba(212,168,75, 0.45),
     0 18px 36px -18px rgba(0, 0, 0, 0.9);
+}
+/* the light page stays pure white */
+html:not(.dark) .grain {
+  display: none;
 }
 html.dark .grain {
   opacity: 0.25;

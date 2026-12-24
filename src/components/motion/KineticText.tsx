@@ -110,10 +110,10 @@ export function KineticText({ text, className = "", delay = 0, rest = 500, peak 
           {Array.from(word).map((ch, ci) => {
             const idx = n++;
             return (
-              <span key={ci} className="inline-block overflow-hidden pb-[0.06em] align-bottom">
+              <span key={ci} className="-mb-[0.24em] inline-block overflow-hidden pb-[0.3em] align-bottom">
                 <motion.span
                   className="inline-block will-change-transform"
-                  initial={{ y: "105%", rotate: 6 }}
+                  initial={{ y: "145%", rotate: 6 }}
                   animate={{ y: "0%", rotate: 0 }}
                   transition={{ duration: 1.1, ease, delay: delay + idx * 0.035 }}
                 >

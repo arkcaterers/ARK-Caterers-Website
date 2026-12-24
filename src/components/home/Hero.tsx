@@ -31,7 +31,7 @@ export function Hero() {
   const detailsY = useTransform(p, [0, 1], [0, -90]);
   const detailsO = useTransform(p, [0, 0.55], [1, 0]);
 
-  // Pointer: a soft gold light follows the cursor / finger across the ivory
+  // Pointer: a soft gold light follows the cursor / finger across the black page (hidden in the white theme)
   const mx = useMotionValue(70);
   const my = useMotionValue(30);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
@@ -54,8 +54,8 @@ export function Hero() {
       }}
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ivory text-maroon"
     >
-      {/* ---------- Background: ivory paper, cursor light, editorial column rules ---------- */}
-      <motion.div className="absolute inset-0 -z-20 dark:opacity-45" style={{ background: light }} aria-hidden />
+      {/* ---------- Background: cursor light, editorial column rules ---------- */}
+      <motion.div className="absolute inset-0 -z-20 opacity-0 dark:opacity-45" style={{ background: light }} aria-hidden />
       <div className="grain absolute inset-0 -z-10 opacity-60" aria-hidden />
       <div className="pointer-events-none absolute inset-0 -z-10 mx-auto grid max-w-[1500px] grid-cols-2 px-5 sm:px-8 lg:grid-cols-4" aria-hidden>
         {[0, 1, 2, 3].map((i) => (
@@ -94,10 +94,10 @@ export function Hero() {
             <KineticText text={hero.line1} delay={d + 0.15} />
           </motion.span>
           <motion.span aria-hidden className="flex flex-wrap items-baseline gap-x-[0.22em] sm:pl-[8%] lg:flex-nowrap" style={{ x: line2X }}>
-            <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
+            <span className="-mb-[0.24em] inline-block overflow-hidden pb-[0.3em] align-bottom">
               <motion.span
                 className="inline-block"
-                initial={{ y: "105%" }}
+                initial={{ y: "145%" }}
                 animate={{ y: "0%" }}
                 transition={{ duration: 1.1, ease, delay: d + 0.55 }}
               >
@@ -136,7 +136,7 @@ export function Hero() {
                 className="sheen group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-maroon py-2 pl-6 pr-2 font-bold text-ivory shadow-[0_22px_40px_-18px_rgba(12,11,10,.95)] transition hover:bg-burgundy dark:bg-gold dark:text-maroon-950 dark:hover:bg-gold-light"
               >
                 {hero.button}
-                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-gold text-maroon-950 dark:bg-maroon-950 dark:text-gold">
+                <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-gold text-maroon-950 dark:bg-maroon-950 dark:text-gold">
                   <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-[150%]" aria-hidden />
                   <ArrowRight className="absolute h-5 w-5 -translate-x-[150%] transition-transform duration-500 group-hover:translate-x-0" aria-hidden />
                 </span>

@@ -39,7 +39,7 @@ export function RotatingWord({
 
   const word = words[i];
   return (
-    <span className={`relative inline-grid overflow-hidden -my-[0.1em] py-[0.1em] -ml-[0.04em] pl-[0.04em] pr-[0.14em] ${className}`}>
+    <span className={`relative inline-grid overflow-hidden -mb-[0.3em] -mt-[0.1em] pb-[0.3em] pt-[0.1em] -ml-[0.04em] pl-[0.04em] pr-[0.14em] ${className}`}>
       <span className="sr-only">{words[0]}</span>
       <AnimatePresence initial={false}>
         <motion.span
