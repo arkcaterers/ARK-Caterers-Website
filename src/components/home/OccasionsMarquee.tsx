@@ -6,11 +6,11 @@ export async function OccasionsMarquee() {
   const { occasions: items, promises } = (await getSite()).ribbons;
   return (
     <section
-      className="relative z-10 overflow-hidden bg-ivory py-10 sm:py-14"
+      className="relative z-10 overflow-x-clip bg-ivory pb-20 pt-10 sm:py-14"
       aria-label={`Occasions we cater: ${items.join(", ")}`}
     >
-      {/* back ribbon: gold, small caps */}
-      <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[2.5deg] bg-gold py-3 text-maroon-950 shadow-[0_10px_30px_-18px_rgba(12,11,10,.6)]">
+      {/* back ribbon: gold, small caps. On phones it sits lower and steeper, or the front one would cover it */}
+      <div className="absolute inset-x-[-5%] top-[calc(50%+2.1rem)] -translate-y-1/2 rotate-[4deg] sm:top-1/2 sm:rotate-[2.5deg] bg-gold py-3 text-maroon-950 shadow-[0_10px_30px_-18px_rgba(12,11,10,.6)]">
         <VelocityMarquee baseVelocity={1.6}>
           {promises.map((t, i) => (
             <span key={i} className="flex items-center gap-6 pr-6" aria-hidden>
@@ -20,13 +20,13 @@ export async function OccasionsMarquee() {
           ))}
         </VelocityMarquee>
       </div>
-      {/* front ribbon: maroon, big italic serif */}
-      <div className="relative -mx-[5%] -rotate-[2deg] bg-maroon py-4 text-ivory shadow-[0_24px_50px_-24px_rgba(0,0,0,.9)] sm:py-5">
+      {/* front ribbon: main colour, big italic serif */}
+      <div className="relative -mx-[5%] -rotate-[4deg] bg-maroon py-3 text-ivory shadow-[0_24px_40px_-26px_rgba(0,0,0,.8)] sm:-rotate-[2deg] sm:py-2.5">
         <VelocityMarquee>
           {items.map((t, i) => (
             <span key={i} className="flex items-center gap-8 pr-8" aria-hidden>
               <span
-                className={`whitespace-nowrap font-display text-3xl sm:text-5xl ${i % 2 ? "text-outline text-gold-light" : "italic"}`}
+                className={`whitespace-nowrap font-display text-3xl leading-[1.4] sm:text-5xl sm:leading-[1.4] ${i % 2 ? "text-outline text-gold-light" : "italic"}`}
               >
                 {t}
               </span>

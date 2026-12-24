@@ -392,7 +392,8 @@ body {
 
 /* Outlined display type */
 .text-outline {
-  color: transparent;
+  /* fill only: "color" must stay, because the stroke is drawn in it */
+  -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1px currentColor;
 }
 
