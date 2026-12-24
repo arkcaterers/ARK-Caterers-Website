@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { SiteProvider } from "@/components/SiteProvider";
+import { Visits } from "@/components/Visits";
 import { SITE_URL, colorCss, safeJson, type SiteContent } from "@/lib/content";
 import { getSite } from "@/lib/liveSite";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -118,6 +119,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <BackToTop />
           <Cursor />
           <SmoothScroll />
+          <Visits />
         </MotionProvider>
         </SiteProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(businessJson(content)) }} />

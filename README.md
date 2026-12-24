@@ -401,6 +401,7 @@ ARK-Caterers-Website/
 │  │  ├─ page.tsx                Home
 │  │  ├─ about/ services/ menu/ gallery/ reviews/ faq/ contact/
 │  │  ├─ api/enquiry/route.ts    Enquiry email endpoint
+│  │  ├─ api/visit/route.ts      Counts visitors for the app's Analytics screen
 │  │  ├─ sitemap.ts robots.ts manifest.ts not-found.tsx
 │  │  └─ icon.png apple-icon.png opengraph-image.png
 │  ├─ components/
@@ -419,6 +420,7 @@ ARK-Caterers-Website/
 │  └─ lib/
 │     ├─ content.ts              The shape of that content, and its checks
 │     ├─ liveSite.ts liveMenu.ts Read what the app published
+│     ├─ visitor.ts              A visitor's area, device and browser
 │     ├─ enquiry.ts              Enquiry validation & message formatting
 │     ├─ selection.ts            "My Menu" shortlist store
 │     └─ menuEvents.ts           Add-to-menu event (for the flying dot)
@@ -447,6 +449,13 @@ change anything the app has already published.**
 
 **Adding something new that can be edited:** add it to `defaults.json` and `src/lib/content.ts`, use it in
 the component, then follow *Change what can be edited* in the app's README so it shows up in the app.
+
+**Visitors:** `src/components/Visits.tsx` tells `POST /api/visit` when a page opens, every 30 seconds while it
+is on screen, and when it is left. The route keeps one Firestore document per visit (`visits/{id}`): the area
+(from Vercel's location headers), device, browser, page and times. No name or IP address is kept, only a random
+number in the visitor's browser. The app's *Analytics* screen shows them live. Only the live website is counted;
+to test, set `VISITS_SOURCE` to a Firestore emulator:
+`http://127.0.0.1:8080/v1/projects/ark-caterers/databases/(default)/documents`.
 
 **Testing with other content:** set `SITE_SOURCE` or `MENU_SOURCE` to an address that returns the same JSON.
 
@@ -536,7 +545,7 @@ and link the website from the **Google Business Profile**.
 - Motion respects *Reduce motion* (see [8.7](#87-accessibility-of-motion)).
 
 **Performance**
-- All pages are **pre-rendered as static HTML**; only `/api/enquiry` runs on the server.
+- All pages are **pre-rendered as static HTML**; only the small `/api/` routes run on the server.
 - `next/image` serves responsive **AVIF / WebP** images with lazy loading.
 - Fonts are self-hosted with `next/font` (no flash, no layout shift).
 - Animations are GPU-friendly (`transform` / `opacity`) and scroll listeners are passive.
