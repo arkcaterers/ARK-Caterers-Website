@@ -138,10 +138,10 @@ export function Header() {
             </a>
             <Link
               href="/contact"
-              className="group hidden items-center gap-2 rounded-full bg-maroon py-1.5 pl-5 pr-1.5 text-sm font-bold text-ivory shadow-[0_14px_30px_-14px_rgba(12,11,10,.9)] transition hover:bg-burgundy dark:bg-gold dark:text-maroon-950 dark:hover:bg-gold-light sm:inline-flex"
+              className="group hidden items-center gap-2 rounded-full bg-maroon py-1.5 pl-5 pr-1.5 text-sm font-bold text-ivory shadow-[0_14px_30px_-14px_rgba(12,11,10,.9)] transition hover:bg-burgundy noir:bg-gold noir:text-maroon-950 noir:hover:bg-gold-light sm:inline-flex"
             >
               Get a quote
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-maroon-950 dark:bg-maroon-950 dark:text-gold transition-transform duration-500 group-hover:rotate-45">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-maroon-950 noir:bg-maroon-950 noir:text-gold transition-transform duration-500 group-hover:rotate-45">
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </span>
             </Link>

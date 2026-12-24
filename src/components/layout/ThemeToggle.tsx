@@ -1,44 +1,93 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useSyncExternalStore } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Check, Moon, Sun } from "lucide-react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
+import { useSite } from "@/components/SiteProvider";
+import { ease } from "@/components/motion/tokens";
 
 const EVENT = "ark-theme";
-type Theme = "light" | "dark";
+type Mode = "light" | "dark";
+type Palette = "black" | "maroon";
+type Look = `${Palette}-${Mode}`;
 
-function current(): Theme {
-  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+/** Each palette opens in the mode it was designed for. */
+const palettes: { id: Palette; name: string; mode: Mode; base: string; gold: string }[] = [
+  { id: "black", name: "Black & Gold", mode: "dark", base: "#0c0b0a", gold: "#d4a84b" },
+  { id: "maroon", name: "Maroon & Gold", mode: "light", base: "#4a121d", gold: "#ba914f" },
+];
+const modes = [
+  { id: "light", name: "Light", Icon: Sun },
+  { id: "dark", name: "Dark", Icon: Moon },
+] as const;
+
+function current(): Look {
+  const root = document.documentElement;
+  return `${root.dataset.palette === "maroon" ? "maroon" : "black"}-${root.classList.contains("dark") ? "dark" : "light"}`;
 }
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
   return () => window.removeEventListener(EVENT, cb);
 }
 
-function apply(theme: Theme) {
+function apply(palette: Palette, mode: Mode) {
   const root = document.documentElement;
-  root.classList.toggle("dark", theme === "dark");
-  root.style.colorScheme = theme;
+  root.classList.toggle("dark", mode === "dark");
+  root.style.colorScheme = mode;
+  if (palette === "maroon") root.dataset.palette = "maroon";
+  else delete root.dataset.palette;
   try {
-    localStorage.setItem("ark-theme-v2", theme);
+    localStorage.setItem("ark-theme-v2", mode);
+    localStorage.setItem("ark-palette", palette);
   } catch {}
   window.dispatchEvent(new Event(EVENT));
 }
 
 /**
- * Light / dark switch. The new theme spreads out from the button as a growing
- * circle (View Transitions API); the icon morphs between sun and crescent moon.
+ * Theme button and panel: Black & Gold or Maroon & Gold, each in light or dark.
+ * The new look spreads out from the pressed option as a growing circle (View
+ * Transitions API); the icon morphs between sun and crescent moon.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, current, () => "dark" as Theme);
+  const { colors } = useSite();
+  const look = useSyncExternalStore(subscribe, current, () => "black-dark" as Look);
+  const [palette, mode] = look.split("-") as [Palette, Mode];
   const reduce = useReducedMotion();
-  const dark = theme === "dark";
+  const dark = mode === "dark";
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const id = useId();
 
-  function toggle(e: React.MouseEvent<HTMLButtonElement>) {
-    const next: Theme = dark ? "light" : "dark";
+  // The browser bar on phones follows the palette.
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", palette === "maroon" ? "#4a121d" : colors.maroon);
+  }, [palette, colors.maroon]);
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      trigger.current?.focus();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+
+  function choose(e: React.MouseEvent<HTMLButtonElement>, nextPalette: Palette, nextMode: Mode) {
+    if (nextPalette === palette && nextMode === mode) return;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (!doc.startViewTransition || reduce) {
-      apply(next);
+      apply(nextPalette, nextMode);
       return;
     }
     // reveal origin: the pointer, or the button centre for keyboard presses
@@ -47,24 +96,31 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     const y = e.clientY || r.top + r.height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const t = doc.startViewTransition(() => {
-      flushSync(() => apply(next));
+      flushSync(() => apply(nextPalette, nextMode));
     });
-    t.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 750, easing: "cubic-bezier(.76,0,.24,1)", pseudoElement: "::view-transition-new(root)" },
-      );
-    });
+    t.ready.then(
+      () => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 750, easing: "cubic-bezier(.76,0,.24,1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      },
+      () => {}, // a quick second press skips the first reveal
+    );
   }
 
   return (
+    <div ref={wrap} className={`relative shrink-0 ${className}`}>
     <motion.button
+      ref={trigger}
       type="button"
-      onClick={toggle}
+      onClick={() => setOpen((v) => !v)}
       whileTap={{ scale: 0.88 }}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      title={dark ? "Light theme" : "Dark theme"}
-      className={`group relative flex h-[3.4rem] w-[3.4rem] shrink-0 items-center justify-center overflow-hidden rounded-full bg-ivory/80 text-maroon ring-1 ring-maroon/10 backdrop-blur-xl transition-shadow hover:shadow-[0_10px_30px_-12px_rgba(212,168,75,.8)] ${className}`}
+      aria-label="Choose theme"
+      aria-expanded={open}
+      aria-controls={id}
+      title="Choose theme"
+      className="group relative flex h-[3.4rem] w-[3.4rem] items-center justify-center overflow-hidden rounded-full bg-ivory/80 text-maroon ring-1 ring-maroon/10 backdrop-blur-xl transition-shadow hover:shadow-[0_10px_30px_-12px_rgba(212,168,75,.8)]"
     >
       {/* soft glow that swaps colour with the theme */}
       <motion.span
@@ -126,5 +182,59 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         />
       ))}
     </motion.button>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id={id}
+            role="group"
+            aria-label="Theme"
+            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            transition={{ duration: 0.25, ease }}
+            className="absolute right-0 top-[calc(100%+0.6rem)] w-[15.5rem] origin-top-right rounded-3xl bg-cream p-3 text-maroon shadow-[0_30px_60px_-24px_rgba(0,0,0,.6)] ring-1 ring-gold/40"
+          >
+            {palettes.map((p) => {
+              const on = p.id === palette;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={(e) => (on ? undefined : choose(e, p.id, p.mode))}
+                  className={`flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 text-left text-sm font-bold transition-colors ${on ? "bg-gold/15" : "hover:bg-gold/10"}`}
+                >
+                  <span
+                    aria-hidden
+                    className="h-8 w-8 shrink-0 rounded-full ring-1 ring-gold/60"
+                    style={{ background: `linear-gradient(135deg, ${p.base} 50%, ${p.gold} 50%)` }}
+                  />
+                  <span className="flex-1">{p.name}</span>
+                  {on ? <Check className="h-4 w-4 text-gold-deep" aria-hidden /> : null}
+                </button>
+              );
+            })}
+            <div className="mt-2 grid grid-cols-2 gap-1 border-t border-maroon/10 pt-3">
+              {modes.map(({ id: m, name, Icon }) => {
+                const on = m === mode;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={(e) => choose(e, palette, m)}
+                    className={`flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-bold transition-colors ${on ? "bg-gold text-maroon-950" : "hover:bg-gold/10"}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden />
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }

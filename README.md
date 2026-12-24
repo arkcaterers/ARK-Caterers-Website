@@ -121,7 +121,15 @@ The class names `maroon` and `burgundy` come from the first palette. They stay b
 colours under those names. The old maroon colours still saved in the app count as "not chosen", so the black
 and gold ones show (`oldBrand` in `src/lib/content.ts`). Any other colour picked in the app is used as is.
 
-**Black is the default theme.** Visitors can switch to a white light theme with the button in the header.
+**Visitors choose the look** with the theme button in the header (`ThemeToggle.tsx`). The choice is remembered.
+
+| Palette | Opens in | Also has |
+| --- | --- | --- |
+| **Black & Gold** (default) | Dark: black page | Light: white page |
+| **Maroon & Gold** (the original look) | Light: ivory page | Dark: wine-black page |
+
+Maroon & Gold is set by `data-palette="maroon"` on `<html>`; its colours are in `src/app/globals.css`. Colours
+picked in the app change Black & Gold only.
 
 ### Typography
 

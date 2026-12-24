@@ -87,10 +87,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${playfair.variable} ${mulish.variable} dark antialiased`}
     >
       <head>
-        {/* Logo intro once per session + apply the theme before first paint (no flash). Black is the default; light only if the visitor chose it. */}
+        {/* Logo intro once per session + apply the theme before first paint (no flash). Black & Gold in dark mode is the default; anything else only if the visitor chose it. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement;if(sessionStorage.getItem("ark-intro")){d.classList.add("intro-seen")}else{sessionStorage.setItem("ark-intro","1")}var t=localStorage.getItem("ark-theme-v2")==="light"?"light":"dark";d.classList.toggle("dark",t==="dark");d.style.colorScheme=t}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(sessionStorage.getItem("ark-intro")){d.classList.add("intro-seen")}else{sessionStorage.setItem("ark-intro","1")}var t=localStorage.getItem("ark-theme-v2")==="light"?"light":"dark";d.classList.toggle("dark",t==="dark");d.style.colorScheme=t;if(localStorage.getItem("ark-palette")==="maroon"){d.dataset.palette="maroon"}}catch(e){}`,
           }}
         />
         {css ? <style dangerouslySetInnerHTML={{ __html: css }} /> : null}

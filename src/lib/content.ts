@@ -141,7 +141,7 @@ export const safeJson = (v: unknown) => JSON.stringify(v).replaceAll("<", "\\u00
 /** Asks Unsplash for a sensible size; our own photos are resized by the site. */
 export const sized = (src: string, w: number) => (src.startsWith("https://images.unsplash.com/") ? `${src}&w=${w}` : src);
 
-/** Colours chosen in the app. Nothing is added while they are the brand's own. */
+/** Colours chosen in the app, for the Black & Gold palette. Nothing is added while they are the brand's own. */
 export function colorCss(c: SiteContent["colors"]) {
   const d = defaults.colors;
   const both: string[] = [];
@@ -157,5 +157,5 @@ export function colorCss(c: SiteContent["colors"]) {
   if (c.goldDeep !== d.goldDeep) light.push(`--color-gold-deep:${c.goldDeep}`);
   if (c.ivory !== d.ivory) light.push(`--color-ivory:${c.ivory}`, `--color-cream:color-mix(in oklab,${c.ivory} 55%,white)`);
   if (c.sand !== d.sand) light.push(`--color-sand:${c.sand}`, `--color-ivory-deep:${c.sand}`);
-  return (both.length ? `html:root{${both.join(";")}}` : "") + (light.length ? `html:not(.dark){${light.join(";")}}` : "");
+  return (both.length ? `html:not([data-palette="maroon"]){${both.join(";")}}` : "") + (light.length ? `html:not(.dark,[data-palette="maroon"]){${light.join(";")}}` : "");
 }

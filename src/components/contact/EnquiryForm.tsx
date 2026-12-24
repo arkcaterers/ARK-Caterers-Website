@@ -303,7 +303,7 @@ export function EnquiryForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-maroon py-4 font-semibold text-ivory transition hover:bg-burgundy dark:bg-gold dark:text-maroon-950 dark:hover:bg-gold-light disabled:opacity-70"
+        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-maroon py-4 font-semibold text-ivory transition hover:bg-burgundy noir:bg-gold noir:text-maroon-950 noir:hover:bg-gold-light disabled:opacity-70"
       >
         {status === "sending" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         Send Enquiry

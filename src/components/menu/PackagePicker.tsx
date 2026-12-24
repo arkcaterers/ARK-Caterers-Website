@@ -150,7 +150,7 @@ function PackageCard({ pkg, family, close }: { pkg: MenuPackage; family: string[
             type="button"
             tabIndex={-1}
             onClick={(e) => pick(e.currentTarget)}
-            className="w-full rounded-xl bg-white py-3 text-sm font-bold text-[#0c0b0a] shadow-lg transition-transform active:scale-95"
+            className="w-full rounded-xl bg-white py-3 text-sm font-bold text-maroon-950 shadow-lg transition-transform active:scale-95"
           >
             {picked ? "Remove" : "Add to my menu"}
           </button>

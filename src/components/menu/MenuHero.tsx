@@ -32,7 +32,7 @@ export function MenuHero() {
   const customizing = useMenuView() === "customize";
   return (
     <section className="relative isolate overflow-hidden bg-maroon pb-10 pt-24 text-ivory md:pb-16 md:pt-36">
-      <div className="hero-glow-slow absolute left-1/2 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-burgundy/40 blur-3xl md:h-[620px] md:w-[620px]" aria-hidden />
+      <div className="hero-glow-slow absolute left-1/2 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-burgundy/40 royal:bg-burgundy/70 blur-3xl md:h-[620px] md:w-[620px]" aria-hidden />
 
       <div className="mx-auto max-w-3xl px-5 text-center">
         <motion.nav
@@ -111,7 +111,7 @@ export function MenuHero() {
                 transition={{ duration: 0.7, ease, delay: 0.8 + i * 0.07 }}
               >
                 <a href={`#group-${g.id}`} className="group flex flex-col items-center text-center">
-                  <span className="relative block rounded-full bg-[conic-gradient(from_180deg,#D4A84B,#E9CB86,#80601F,#D4A84B)] p-[2.5px]">
+                  <span className="relative block rounded-full bg-[conic-gradient(from_180deg,var(--color-gold),var(--color-gold-light),#80601F,var(--color-gold))] p-[2.5px]">
                     <span className="block rounded-full bg-maroon p-[3px]">
                       <span className="relative block h-[4.1rem] w-[4.1rem] overflow-hidden rounded-full md:h-24 md:w-24">
                         <Image

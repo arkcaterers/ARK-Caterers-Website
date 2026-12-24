@@ -40,7 +40,7 @@ export function BackToTop() {
               cy="24"
               r="22"
               fill="none"
-              stroke="#D4A84B"
+              stroke="var(--color-gold)"
               strokeWidth="2"
               strokeLinecap="round"
               style={{ pathLength: progress }}

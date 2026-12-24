@@ -2,6 +2,10 @@
 
 /* class-based dark mode: <html class="dark"> (set by ThemeToggle + the inline script in layout) */
 @custom-variant dark (&:where(.dark, .dark *));
+/* Two colour palettes: Black & Gold (default) and Maroon & Gold (<html data-palette="maroon">).
+   noir: black palette in dark mode. royal: maroon palette in either mode. */
+@custom-variant noir (&:where(.dark:not([data-palette="maroon"]), .dark:not([data-palette="maroon"]) *));
+@custom-variant royal (&:where([data-palette="maroon"], [data-palette="maroon"] *));
 
 /* ARK Caterers brand system — Black and Gold guide v2.0 (Dec 2026).
    The token names "maroon" and "burgundy" come from the first palette and are
@@ -493,10 +497,10 @@ html.dark [class*="bg-maroon-950/"] {
   --color-gold-deep: #80601f;
 }
 /* the picked tab is a gold pill with black words */
-html.dark .theme-keep:has(> span.bg-maroon) {
+html.dark:not([data-palette="maroon"]) .theme-keep:has(> span.bg-maroon) {
   --color-ivory: #0c0b0a;
 }
-html.dark .theme-keep > span.bg-maroon {
+html.dark:not([data-palette="maroon"]) .theme-keep > span.bg-maroon {
   --color-maroon: var(--color-gold);
 }
 /* charcoal buttons need a gold edge to stand off the black page */
@@ -505,12 +509,77 @@ html.dark :is(a, button).bg-maroon {
     inset 0 0 0 1px rgba(212,168,75, 0.45),
     0 18px 36px -18px rgba(0, 0, 0, 0.9);
 }
-/* the light page stays pure white */
-html:not(.dark) .grain {
+/* the white page stays pure white */
+html:not(.dark, [data-palette="maroon"]) :is(.grain, .hero-light) {
   display: none;
 }
 html.dark .grain {
   opacity: 0.25;
+}
+
+/* =====================================================================
+   Maroon & Gold palette: the original look, chosen in the theme panel.
+   Colours picked in the ARK CATERERS app belong to Black & Gold only.
+   ===================================================================== */
+html[data-palette="maroon"] {
+  --color-maroon: #4a121d;
+  --color-maroon-900: #3a0e17;
+  --color-maroon-950: #2b0a11;
+  --color-burgundy: #571a26;
+  --color-gold: #ba914f;
+  --color-gold-light: #dcc08c;
+  --color-gold-deep: #86622a;
+  --color-ivory: #fff6e6;
+  --color-ivory-deep: #f3e4c6;
+  --color-cream: #fffbf3;
+  --color-sand: #f3e4c6;
+  --color-ember: #2a1a1c;
+  --color-ember-soft: #6a5552;
+}
+html[data-palette="maroon"] .grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .07 0 0 0 0 .11 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-palette="maroon"] .intro {
+  background: #4a121d;
+}
+html[data-palette="maroon"] img[src*="crest-gold"] {
+  content: url("/brand/crest-gold-heritage.svg");
+}
+html[data-palette="maroon"] img[src*="crest-black"] {
+  content: url("/brand/crest-maroon.svg");
+}
+html.dark[data-palette="maroon"] {
+  --color-ivory: #150a0d;
+  --color-cream: #1c0d11;
+  --color-sand: #2a1319;
+  --color-ivory-deep: #2a1319;
+  --color-maroon: #f6e7cc;
+  --color-burgundy: #e9cf9f;
+  --color-ember: #f1e2cb;
+  --color-ember-soft: #bda796;
+  --color-gold-deep: #d6b27a;
+}
+html.dark[data-palette="maroon"]
+  :is(
+    .bg-maroon,
+    .bg-burgundy,
+    .bg-maroon-950,
+    .bg-maroon-900,
+    .theme-keep,
+    .hover\:bg-maroon:hover,
+    .theme-keep-hover:hover,
+    .theme-keep-hover:focus-visible
+  ),
+html.dark[data-palette="maroon"] [class*="bg-maroon-950/"] {
+  --color-ivory: #fff6e6;
+  --color-cream: #fffbf3;
+  --color-sand: #f3e4c6;
+  --color-ivory-deep: #f3e4c6;
+  --color-maroon: #4a121d;
+  --color-burgundy: #571a26;
+  --color-ember: #2a1a1c;
+  --color-ember-soft: #6a5552;
+  --color-gold-deep: #86622a;
 }
 
 /* Theme switch: circular reveal from the toggle (View Transitions API) */
