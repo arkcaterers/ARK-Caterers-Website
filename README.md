@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/brand/logo-maroon.png" alt="ARK Caterers logo" width="200" />
+<img src="public/brand/logo-black.png" alt="ARK Caterers logo" width="200" />
 
 # ARK Caterers — Website
 
@@ -104,22 +104,23 @@ There is no database and no CMS. All content lives in small, well-commented Type
 
 ## 4. Brand system
 
-Built from **ARK Caterers Brand Quick Reference v3.0**.
+Built from the **ARK Caterers Black and Gold brand guide v2.0** (December 2026).
 
-### Official six-colour palette
+### Palette
 
-| Swatch | Name | Hex | Role | Tailwind class |
-| --- | --- | --- | --- | --- |
-| ![#4A121C](https://placehold.co/24x24/4A121C/4A121C.png) | Deep Maroon | `#4A121C` | Primary brand | `bg-maroon` / `text-maroon` |
-| ![#721C2A](https://placehold.co/24x24/721C2A/721C2A.png) | Rich Burgundy | `#721C2A` | Secondary | `burgundy` |
-| ![#F7F1E5](https://placehold.co/24x24/F7F1E5/F7F1E5.png) | Warm Ivory | `#F7F1E5` | Background | `ivory` |
-| ![#B89352](https://placehold.co/24x24/B89352/B89352.png) | Muted Gold | `#B89352` | Primary accent | `gold` |
-| ![#3B4D36](https://placehold.co/24x24/3B4D36/3B4D36.png) | Earthy Leaf Green | `#3B4D36` | Heritage accent | `leaf` |
-| ![#261E1D](https://placehold.co/24x24/261E1D/261E1D.png) | Charcoal Ember | `#261E1D` | Body ink | `ember` |
+| Name | Hex | Role | Tailwind class |
+| --- | --- | --- | --- |
+| ARK Black | `#0C0B0A` | Main colour: page, buttons, text on ivory | `maroon` |
+| Royal Gold | `#D4A84B` | Logo, headings and accents on black | `gold` |
+| Ivory | `#F7F1E5` | Text on black, page of the light theme | `ivory` |
+| Charcoal | `#23201C` | Panels on black | `sand` (black theme) |
+| Antique Gold | `#80601F` | Gold words on ivory, button hovers | `gold-deep`, `burgundy` |
 
-Supporting tints derived from the palette (in `src/app/globals.css`):
-`maroon-950 #340C14`, `gold-light #D8BF8C`, `gold-deep #84662F` (gold that passes contrast for
-small text on ivory), `ivory-deep #EFE6D4`, `cream #FBF8F1` and `ember-soft #5B4F4C`.
+The class names `maroon` and `burgundy` come from the first palette. They stay because the app publishes
+colours under those names. The old maroon colours still saved in the app count as "not chosen", so the black
+and gold ones show (`oldBrand` in `src/lib/content.ts`). Any other colour picked in the app is used as is.
+
+**Black is the default theme.** Visitors can switch to an ivory light theme with the button in the header.
 
 ### Typography
 
@@ -135,20 +136,20 @@ Transparent web versions were cut from the official artwork in `/Logo`:
 
 | File | Use |
 | --- | --- |
-| `public/brand/logo-gold.png` | Full lockup on maroon (footer, social image) |
-| `public/brand/logo-maroon.png` | Full lockup on ivory / light backgrounds |
+| `public/brand/logo-gold.png` | Full lockup on black |
+| `public/brand/logo-black.png` | Full lockup on ivory / light backgrounds |
 | `public/brand/logo-ivory.png` | Full lockup on photos and dark backgrounds |
 | `public/brand/submark-*.png` | Round crest only (header, hero, favicon) |
 
 Favicons (`src/app/icon.png`, `apple-icon.png`) and the social share image
-(`src/app/opengraph-image.png`) also use the crest on Deep Maroon. The brand guide asks for a digital
+(`src/app/opengraph-image.png`) also use the crest on ARK Black. The brand guide asks for a digital
 minimum of 64px; the header crest shrinks to 48px when the header turns solid on scroll, so raise
 `w-12` in `src/components/layout/Header.tsx` to `w-16` if you want to follow that rule strictly.
 
 ### Brand pattern
 
 `public/pattern-arch.svg` is the gold arch pattern from the business card. It appears as a subtle
-texture (5–12% opacity) behind maroon sections, the footer, the mobile menu and the menu banners.
+texture (5–12% opacity) behind dark sections, the footer, the mobile menu and the menu banners.
 
 ---
 
@@ -219,7 +220,7 @@ Back returns to the packages.
      Non-veg filter** and every **category listed vertically** under its collection; it follows your
      scroll. On phones and tablets a sticky bar has the search and a **Filter** button that slides the
      same list in from the left.
-   - A numbered **collection header** (01–04) with a maroon rule.
+   - A numbered **collection header** (01–04) with a gold rule.
    - For each category, a **photo banner** with the title, intro and dish count
      above its dishes.
    - Each dish is a **card** with its diet mark, name, description (two lines on phones, with a
@@ -303,12 +304,12 @@ keyframes.
 
 | Where | What you see |
 | --- | --- |
-| **Logo intro** | On the first visit of a browser session, the crest blurs into focus, a gold line draws, the tagline fades in, and the maroon curtain slides up (about 2s). Pure CSS; shown once per session. |
+| **Logo intro** | On the first visit of a browser session, the crest blurs into focus, a gold line draws, the tagline fades in, and the black curtain slides up (about 2s). Pure CSS; shown once per session. |
 | **Page transitions** | Each page rises and fades in (`src/app/template.tsx`). |
 | **Reading progress** | A thin gold bar at the very top fills as you scroll. |
-| **Header** | Turns solid maroon after 24px. It slides away after about 60px of scrolling down and returns after about 60px up; the 60px threshold prevents flicker. The active page has a gold underline that slides between links. |
-| **Mobile menu** | Full-screen maroon panel; links slide in one after another. |
-| **Buttons** | Gold and maroon buttons have a light **sheen** that sweeps across on hover; hero and call-to-action buttons are **magnetic**. |
+| **Header** | Turns solid black after 24px. It slides away after about 60px of scrolling down and returns after about 60px up; the 60px threshold prevents flicker. The active page has a gold underline that slides between links. |
+| **Mobile menu** | Full-screen black panel; links slide in one after another. |
+| **Buttons** | Gold and black buttons have a light **sheen** that sweeps across on hover; hero and call-to-action buttons are **magnetic**. |
 | **Back to top** | Pops in after 600px; its gold ring fills with scroll progress; smooth-scrolls to the top. |
 | **Floating actions** | WhatsApp button and the mobile action bar rise in shortly after load; the WhatsApp icon has a soft pulse. |
 
@@ -381,7 +382,7 @@ keyframes.
 ARK-Caterers-Website/
 ├─ Logo/                         Original logo artwork (source files, 4500px)
 ├─ public/
-│  ├─ brand/                     Web logos (gold / maroon / ivory, full + crest)
+│  ├─ brand/                     Web logos (gold / black / ivory, full + crest)
 │  └─ pattern-arch.svg           Brand arch pattern
 ├─ src/
 │  ├─ app/                       Pages (Next.js App Router)
@@ -502,7 +503,7 @@ preview link.
 - **`/sitemap.xml`** and **`/robots.txt`**, generated automatically (`/api/` is excluded from crawling).
 - **Structured data**: `FoodEstablishment` (name, phone, email, cuisines, service areas) on every
   page and `FAQPage` on the FAQ page, which helps Google show rich results.
-- **Social share image** (`opengraph-image.png`): the ARK logo on Deep Maroon when the link is
+- **Social share image** (`opengraph-image.png`): the ARK logo on ARK Black when the link is
   shared on WhatsApp, Facebook and others.
 - **Web app manifest** and icons, so the site can be added to a phone's home screen in brand colours.
 - Keywords target searches such as *caterers in Chennai*, *wedding catering Chennai*,

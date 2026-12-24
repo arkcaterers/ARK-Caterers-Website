@@ -222,7 +222,7 @@ function Serve({ accent }: { accent: string }) {
 export function ProcessArt({ step, accent }: { step: number; accent: string }) {
   if (step === 0) return <Chat accent={accent} />;
   if (step === 1) return <MenuPlan accent={accent} />;
-  if (step === 2) return <Confirm accent={accent} tick="#fff6e6" />;
+  if (step === 2) return <Confirm accent={accent} tick="#f7f1e5" />;
   return <Serve accent={accent} />;
 }
 

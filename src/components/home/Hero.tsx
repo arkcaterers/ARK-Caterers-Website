@@ -36,7 +36,7 @@ export function Hero() {
   const my = useMotionValue(30);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
   const sy = useSpring(my, { stiffness: 60, damping: 20 });
-  const light = useMotionTemplate`radial-gradient(38rem 38rem at ${sx}% ${sy}%, rgba(220,192,140,.42), transparent 62%)`;
+  const light = useMotionTemplate`radial-gradient(38rem 38rem at ${sx}% ${sy}%, rgba(233,203,134,.42), transparent 62%)`;
 
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 22 },
@@ -133,10 +133,10 @@ export function Hero() {
             <Magnetic strength={0.3}>
               <Link
                 href="/contact"
-                className="sheen group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-maroon py-2 pl-6 pr-2 font-bold text-ivory shadow-[0_22px_40px_-18px_rgba(74,18,29,.95)] transition hover:bg-burgundy"
+                className="sheen group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-maroon py-2 pl-6 pr-2 font-bold text-ivory shadow-[0_22px_40px_-18px_rgba(12,11,10,.95)] transition hover:bg-burgundy dark:bg-gold dark:text-maroon-950 dark:hover:bg-gold-light"
               >
                 {hero.button}
-                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-gold text-maroon-950">
+                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-gold text-maroon-950 dark:bg-maroon-950 dark:text-gold">
                   <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-[150%]" aria-hidden />
                   <ArrowRight className="absolute h-5 w-5 -translate-x-[150%] transition-transform duration-500 group-hover:translate-x-0" aria-hidden />
                 </span>

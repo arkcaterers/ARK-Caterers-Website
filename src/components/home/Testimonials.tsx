@@ -23,7 +23,7 @@ export async function Testimonials({ limit = 3, showHeading = true, index = "07"
                 as="figure"
                 key={i}
                 delay={(i % 3) * 90}
-                className="group relative flex flex-col rounded-[2rem] bg-ivory p-8 ring-1 ring-maroon/[0.08] transition duration-500 hover:-translate-y-2 hover:bg-maroon hover:shadow-[0_30px_60px_-30px_rgba(74,18,29,.6)] lg:p-10"
+                className="group relative flex flex-col rounded-[2rem] bg-ivory p-8 ring-1 ring-maroon/[0.08] transition duration-500 hover:-translate-y-2 hover:bg-maroon hover:shadow-[0_30px_60px_-30px_rgba(12,11,10,.6)] lg:p-10"
               >
                 <Quote className="absolute right-7 top-7 h-10 w-10 text-gold/40 transition duration-500 group-hover:rotate-12 group-hover:text-gold" aria-hidden />
                 <div className="flex gap-1 text-gold" aria-label={`${t.rating} out of 5 stars`}>

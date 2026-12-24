@@ -47,7 +47,7 @@ export function SignatureStrip() {
         {signatures.map(({ dish, cat }, i) => (
           <motion.li
             key={dishId(cat.id, dish)}
-            className="group relative flex w-[72vw] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] bg-maroon text-ivory shadow-[0_24px_40px_-28px_rgba(52,12,20,.8)]"
+            className="group relative flex w-[72vw] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] bg-maroon text-ivory shadow-[0_24px_40px_-28px_rgba(0,0,0,.8)]"
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}

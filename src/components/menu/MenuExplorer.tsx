@@ -165,7 +165,7 @@ export function MenuExplorer() {
               className="mt-10 rounded-3xl bg-cream p-8 text-center ring-1 ring-gold/30 md:p-12"
             >
               <motion.div animate={{ rotate: [0, -8, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1 }} className="mx-auto w-14">
-                <Image src="/brand/crest-maroon.svg" alt="" width={64} height={60} />
+                <Image src="/brand/crest-black.svg" alt="" width={64} height={60} />
               </motion.div>
               <p className="mt-4 font-display text-2xl text-maroon md:text-3xl">No dishes match “{query}”.</p>
               <p className="mt-2 text-sm text-ember-soft">Can&apos;t find a favourite? Ask us. We cook many dishes on request.</p>
@@ -258,7 +258,7 @@ function DishCard({ dish, cat, q, index }: { dish: Dish; cat: MenuCategory; q: s
       viewport={{ once: true, margin: "0px 0px -5% 0px" }}
       exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
       transition={{ duration: 0.6, ease, delay: Math.min(index, 5) * 0.04 }}
-      className="group relative flex gap-3 rounded-2xl bg-cream p-4 ring-1 ring-gold/20 transition-shadow duration-500 hover:shadow-[0_18px_40px_-28px_rgba(52,12,20,.6)] hover:ring-gold/50"
+      className="group relative flex gap-3 rounded-2xl bg-cream p-4 ring-1 ring-gold/20 transition-shadow duration-500 hover:shadow-[0_18px_40px_-28px_rgba(0,0,0,.6)] hover:ring-gold/50"
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-start gap-2">

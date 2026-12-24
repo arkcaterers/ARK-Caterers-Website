@@ -34,13 +34,13 @@ export function BackToTop() {
         >
           {/* scroll-progress ring */}
           <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
-            <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(184,147,82,.25)" strokeWidth="2" />
+            <circle cx="24" cy="24" r="22" fill="none" stroke="rgba(212,168,75,.25)" strokeWidth="2" />
             <motion.circle
               cx="24"
               cy="24"
               r="22"
               fill="none"
-              stroke="#B89352"
+              stroke="#D4A84B"
               strokeWidth="2"
               strokeLinecap="round"
               style={{ pathLength: progress }}

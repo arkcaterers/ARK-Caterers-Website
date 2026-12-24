@@ -124,8 +124,8 @@ function PackageCard({ pkg, family, close }: { pkg: MenuPackage; family: string[
     <article
       className={`group relative flex h-full flex-col rounded-[1.75rem] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] lg:hover:-translate-y-1.5 ${
         gold
-          ? "theme-keep bg-maroon text-ivory shadow-[0_36px_70px_-30px_rgba(52,12,20,.85)] ring-2 ring-gold"
-          : "bg-cream text-ember ring-1 ring-gold/35 hover:shadow-[0_24px_50px_-32px_rgba(52,12,20,.6)] hover:ring-gold/70"
+          ? "theme-keep bg-maroon text-ivory shadow-[0_36px_70px_-30px_rgba(0,0,0,.85)] ring-2 ring-gold"
+          : "bg-cream text-ember ring-1 ring-gold/35 hover:shadow-[0_24px_50px_-32px_rgba(0,0,0,.6)] hover:ring-gold/70"
       }`}
     >
       {gold ? (
@@ -150,7 +150,7 @@ function PackageCard({ pkg, family, close }: { pkg: MenuPackage; family: string[
             type="button"
             tabIndex={-1}
             onClick={(e) => pick(e.currentTarget)}
-            className="w-full rounded-xl bg-white py-3 text-sm font-bold text-[#2b0a11] shadow-lg transition-transform active:scale-95"
+            className="w-full rounded-xl bg-white py-3 text-sm font-bold text-[#0c0b0a] shadow-lg transition-transform active:scale-95"
           >
             {picked ? "Remove" : "Add to my menu"}
           </button>

@@ -10,7 +10,7 @@ export async function OccasionsMarquee() {
       aria-label={`Occasions we cater: ${items.join(", ")}`}
     >
       {/* back ribbon: gold, small caps */}
-      <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[2.5deg] bg-gold py-3 text-maroon-950 shadow-[0_10px_30px_-18px_rgba(74,18,29,.6)]">
+      <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[2.5deg] bg-gold py-3 text-maroon-950 shadow-[0_10px_30px_-18px_rgba(12,11,10,.6)]">
         <VelocityMarquee baseVelocity={1.6}>
           {promises.map((t, i) => (
             <span key={i} className="flex items-center gap-6 pr-6" aria-hidden>
@@ -21,7 +21,7 @@ export async function OccasionsMarquee() {
         </VelocityMarquee>
       </div>
       {/* front ribbon: maroon, big italic serif */}
-      <div className="relative -mx-[5%] -rotate-[2deg] bg-maroon py-4 text-ivory shadow-[0_24px_50px_-24px_rgba(43,10,17,.9)] sm:py-5">
+      <div className="relative -mx-[5%] -rotate-[2deg] bg-maroon py-4 text-ivory shadow-[0_24px_50px_-24px_rgba(0,0,0,.9)] sm:py-5">
         <VelocityMarquee>
           {items.map((t, i) => (
             <span key={i} className="flex items-center gap-8 pr-8" aria-hidden>

@@ -62,7 +62,7 @@ export function Cursor() {
         height: hot ? 56 : 28,
         opacity: shown ? 1 : 0,
         scale: down ? 0.8 : 1,
-        backgroundColor: hot ? "rgba(186,145,79,0.18)" : "rgba(186,145,79,0)",
+        backgroundColor: hot ? "rgba(212,168,75,0.18)" : "rgba(212,168,75,0)",
       }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
     />

@@ -60,7 +60,7 @@ export function GalleryPreview({ index = "06" }: { index?: string }) {
               >
                 <motion.div whileHover={{ y: -10, rotate: i % 2 ? 2 : -2 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
                   <div
-                    className={`relative ${shape.ratio} overflow-hidden rounded-[1.4rem] shadow-[0_26px_40px_-24px_rgba(43,10,17,.55)] ring-1 ring-gold/40`}
+                    className={`relative ${shape.ratio} overflow-hidden rounded-[1.4rem] shadow-[0_26px_40px_-24px_rgba(0,0,0,.55)] ring-1 ring-gold/40`}
                   >
                     <Image
                       src={t.photo.src}

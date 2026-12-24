@@ -9,7 +9,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     description: seo.description,
     start_url: "/",
     display: "standalone",
-    background_color: colors.ivory,
+    background_color: colors.maroon,
     theme_color: colors.maroon,
     icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
   };

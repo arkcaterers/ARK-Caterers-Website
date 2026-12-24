@@ -20,9 +20,8 @@ function apply(theme: Theme) {
   root.classList.toggle("dark", theme === "dark");
   root.style.colorScheme = theme;
   try {
-    localStorage.setItem("ark-theme", theme);
+    localStorage.setItem("ark-theme-v2", theme);
   } catch {}
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#150A0D" : "#4A121D");
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -31,7 +30,7 @@ function apply(theme: Theme) {
  * circle (View Transitions API); the icon morphs between sun and crescent moon.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, current, () => "light" as Theme);
+  const theme = useSyncExternalStore(subscribe, current, () => "dark" as Theme);
   const reduce = useReducedMotion();
   const dark = theme === "dark";
 
@@ -65,13 +64,13 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       whileTap={{ scale: 0.88 }}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       title={dark ? "Light theme" : "Dark theme"}
-      className={`group relative flex h-[3.4rem] w-[3.4rem] shrink-0 items-center justify-center overflow-hidden rounded-full bg-ivory/80 text-maroon ring-1 ring-maroon/10 backdrop-blur-xl transition-shadow hover:shadow-[0_10px_30px_-12px_rgba(186,145,79,.8)] ${className}`}
+      className={`group relative flex h-[3.4rem] w-[3.4rem] shrink-0 items-center justify-center overflow-hidden rounded-full bg-ivory/80 text-maroon ring-1 ring-maroon/10 backdrop-blur-xl transition-shadow hover:shadow-[0_10px_30px_-12px_rgba(212,168,75,.8)] ${className}`}
     >
       {/* soft glow that swaps colour with the theme */}
       <motion.span
         aria-hidden
         className="absolute inset-1.5 rounded-full"
-        animate={{ backgroundColor: dark ? "rgba(186,145,79,0.16)" : "rgba(186,145,79,0.0)" }}
+        animate={{ backgroundColor: dark ? "rgba(212,168,75,0.16)" : "rgba(212,168,75,0.0)" }}
         transition={{ duration: 0.6 }}
       />
       <motion.svg

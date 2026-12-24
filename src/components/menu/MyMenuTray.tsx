@@ -215,7 +215,7 @@ export function MyMenuTray() {
                 <Link
                   href="/contact#enquiry"
                   onClick={() => setOpen(false)}
-                  className="sheen flex w-full items-center justify-center rounded-full bg-maroon py-3.5 font-semibold text-ivory transition hover:bg-burgundy"
+                  className="sheen flex w-full items-center justify-center rounded-full bg-maroon py-3.5 font-semibold text-ivory transition hover:bg-burgundy dark:bg-gold dark:text-maroon-950 dark:hover:bg-gold-light"
                 >
                   Request a quote for this menu
                 </Link>

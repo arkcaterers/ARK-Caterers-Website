@@ -61,7 +61,7 @@ const businessJson = ({ business: site, seo }: SiteContent) => ({
   telephone: site.phone,
   email: site.email,
   image: `${SITE_URL}/opengraph-image.png`,
-  logo: `${SITE_URL}/brand/logo-maroon.png`,
+  logo: `${SITE_URL}/brand/logo-black.png`,
   servesCuisine: ["Biryani", "South Indian", "Tamil"],
   address: {
     "@type": "PostalAddress",
@@ -84,13 +84,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${playfair.variable} ${mulish.variable} antialiased`}
+      className={`${playfair.variable} ${mulish.variable} dark antialiased`}
     >
       <head>
-        {/* Logo intro once per session + apply the theme before first paint (no flash). Light is the default; dark only if the visitor chose it. */}
+        {/* Logo intro once per session + apply the theme before first paint (no flash). Black is the default; light only if the visitor chose it. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement;if(sessionStorage.getItem("ark-intro")){d.classList.add("intro-seen")}else{sessionStorage.setItem("ark-intro","1")}var t=localStorage.getItem("ark-theme");if(t!=="dark"){t="light"}if(t==="dark"){d.classList.add("dark")}d.style.colorScheme=t}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(sessionStorage.getItem("ark-intro")){d.classList.add("intro-seen")}else{sessionStorage.setItem("ark-intro","1")}var t=localStorage.getItem("ark-theme-v2")==="light"?"light":"dark";d.classList.toggle("dark",t==="dark");d.style.colorScheme=t}catch(e){}`,
           }}
         />
         {css ? <style dangerouslySetInnerHTML={{ __html: css }} /> : null}

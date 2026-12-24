@@ -44,7 +44,7 @@ export function FloatingActions() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="group fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full bg-maroon py-2 pl-2 pr-5 text-ivory shadow-[0_18px_40px_-14px_rgba(43,10,17,.7)] ring-1 ring-gold/30 transition-colors hover:bg-burgundy lg:flex"
+            className="group fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full bg-maroon py-2 pl-2 pr-5 text-ivory shadow-[0_18px_40px_-14px_rgba(0,0,0,.7)] ring-1 ring-gold/30 transition-colors hover:bg-burgundy lg:flex"
           >
             <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#1f9d55]">
               <span className="absolute inset-0 animate-ping rounded-full bg-[#1f9d55]/50" aria-hidden />
@@ -61,7 +61,7 @@ export function FloatingActions() {
         initial={{ y: 120, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 1.1, type: "spring", stiffness: 260, damping: 26 }}
-        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[55] mx-auto flex h-16 max-w-md items-center rounded-full bg-maroon-950/90 px-1.5 text-ivory shadow-[0_20px_50px_-16px_rgba(43,10,17,.8)] ring-1 ring-gold/25 backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[55] mx-auto flex h-16 max-w-md items-center rounded-full bg-maroon-950/90 px-1.5 text-ivory shadow-[0_20px_50px_-16px_rgba(0,0,0,.8)] ring-1 ring-gold/25 backdrop-blur-xl lg:hidden"
       >
         <Link href="/" className={item} aria-current={active === "home" ? "page" : undefined} onClick={() => navMenu.set(false)}>
           {pill("home")}
@@ -78,7 +78,7 @@ export function FloatingActions() {
           <span className="absolute inset-0 animate-ping rounded-full bg-gold/30 [animation-duration:2.4s]" aria-hidden />
           <motion.span
             whileTap={{ scale: 0.9 }}
-            className="relative flex h-full w-full items-center justify-center rounded-full bg-gradient-to-b from-gold-light to-gold text-maroon-950 shadow-[0_12px_26px_-8px_rgba(186,145,79,.9)] ring-4 ring-maroon-950"
+            className="relative flex h-full w-full items-center justify-center rounded-full bg-gradient-to-b from-gold-light to-gold text-maroon-950 shadow-[0_12px_26px_-8px_rgba(212,168,75,.9)] ring-4 ring-maroon-950"
           >
             <Phone className="h-6 w-6" aria-hidden />
           </motion.span>

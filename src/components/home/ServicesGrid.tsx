@@ -62,7 +62,7 @@ export function ServicesGrid({ index = "02" }: { index?: string }) {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, ease }}
                 >
-                  <Image src={photos[hover].src} alt="" fill sizes="240px" className="object-contain drop-shadow-[0_24px_30px_rgba(43,10,17,.35)]" />
+                  <Image src={photos[hover].src} alt="" fill sizes="240px" className="object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,.35)]" />
                 </motion.div>
               ) : null}
             </AnimatePresence>

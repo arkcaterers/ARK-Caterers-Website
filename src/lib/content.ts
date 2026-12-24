@@ -93,8 +93,25 @@ export function whatsappLink(site: SiteContent, message?: string) {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
+/**
+ * The first (maroon) brand colours. The app publishes them until someone picks
+ * others, so they count as "not chosen" and the black and gold ones are used.
+ */
+const oldBrand: SiteContent["colors"] = {
+  maroon: "#4a121d",
+  burgundy: "#571a26",
+  gold: "#ba914f",
+  goldDeep: "#86622a",
+  ivory: "#fff6e6",
+  sand: "#f3e4c6",
+};
+
 export function buildSite(live: unknown): SiteContent {
   const c = merge(defaults, live, "") as SiteContent;
+  c.colors = { ...c.colors };
+  for (const k of Object.keys(oldBrand) as (keyof typeof oldBrand)[]) {
+    if (c.colors[k].toLowerCase() === oldBrand[k]) c.colors[k] = defaults.colors[k];
+  }
   const b = c.business;
   for (const k of ["instagram", "facebook", "youtube"] as const) if (!goodLink(b[k])) b[k] = "";
   if (!goodLink(c.announcement.link)) c.announcement.link = "";

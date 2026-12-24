@@ -69,7 +69,7 @@ export async function POST(request: Request) {
           reply_to: enquiry.email || undefined,
           subject,
           text,
-          html: `<div style="font-family:Arial,sans-serif;color:#261E1D"><h2 style="color:#4A121C">${esc(subject)}</h2><pre style="font-family:inherit;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(text)}</pre></div>`,
+          html: `<div style="font-family:Arial,sans-serif;color:#23201C"><h2 style="color:#80601F">${esc(subject)}</h2><pre style="font-family:inherit;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(text)}</pre></div>`,
         }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);

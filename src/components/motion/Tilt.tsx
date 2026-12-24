@@ -11,7 +11,7 @@ export function Tilt({ children, className = "", max = 7 }: { children: ReactNod
   const ry = useSpring(useTransform(px, [0, 1], [-max, max]), { stiffness: 200, damping: 20 });
   const gx = useTransform(px, (v) => `${v * 100}%`);
   const gy = useTransform(py, (v) => `${v * 100}%`);
-  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx} ${gy}, rgba(216,191,140,.22), transparent 55%)`;
+  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx} ${gy}, rgba(233,203,134,.22), transparent 55%)`;
 
   return (
     <motion.div

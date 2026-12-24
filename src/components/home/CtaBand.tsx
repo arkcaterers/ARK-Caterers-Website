@@ -27,7 +27,7 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
   const my = useMotionValue(30);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
   const sy = useSpring(my, { stiffness: 60, damping: 20 });
-  const light = useMotionTemplate`radial-gradient(34rem 34rem at ${sx}% ${sy}%, rgba(186,145,79,.26), transparent 62%)`;
+  const light = useMotionTemplate`radial-gradient(34rem 34rem at ${sx}% ${sy}%, rgba(212,168,75,.26), transparent 62%)`;
 
   return (
     <section className="bg-ivory px-3 py-14 sm:px-5 lg:px-8 lg:py-24">
@@ -41,7 +41,7 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         transition={{ duration: 1, ease }}
-        className="relative isolate mx-auto max-w-[1500px] overflow-hidden rounded-[2rem] bg-maroon text-ivory shadow-[0_40px_80px_-40px_rgba(43,10,17,.8)] ring-1 ring-gold/20 lg:rounded-[2.75rem]"
+        className="relative isolate mx-auto max-w-[1500px] overflow-hidden rounded-[2rem] bg-maroon text-ivory shadow-[0_40px_80px_-40px_rgba(0,0,0,.8)] ring-1 ring-gold/20 lg:rounded-[2.75rem]"
       >
         <motion.div className="absolute inset-0 -z-10" style={{ background: light }} aria-hidden />
         {/* hairline gold frame inside the panel */}
@@ -124,7 +124,7 @@ export function CtaBand({ title, text }: { title?: string; text?: string }) {
               );
               const cls = `group relative flex items-center gap-4 overflow-hidden rounded-[1.4rem] p-4 transition duration-500 hover:-translate-y-1 sm:p-5 ${
                 primary
-                  ? "sheen bg-gold shadow-[0_24px_50px_-24px_rgba(186,145,79,.9)] hover:bg-gold-light"
+                  ? "sheen bg-gold shadow-[0_24px_50px_-24px_rgba(212,168,75,.9)] hover:bg-gold-light"
                   : "bg-ivory/[0.06] ring-1 ring-ivory/10 hover:bg-ivory/[0.1] hover:ring-gold/40"
               }`;
               return (

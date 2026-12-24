@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProcessArt } from "./ProcessArt";
 
 /** accent colour for each card's illustration (maroon on the gold card) */
-const accents = ["var(--color-gold)", "var(--color-gold)", "#4a121d", "var(--color-gold)"];
+const accents = ["var(--color-gold)", "var(--color-gold)", "#0c0b0a", "var(--color-gold)"];
 
 const tones = [
   "bg-ivory text-maroon",
@@ -28,7 +28,7 @@ function StepCard({ i, total, progress }: { i: number; total: number; progress: 
     <div className="sticky h-[62vh] min-h-[22rem] lg:h-[66vh]" style={{ top: `calc(6.5rem + ${i * 1.6}rem)` }}>
       <motion.article
         style={{ scale, filter }}
-        className={`relative flex h-[88%] origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-7 shadow-[0_-20px_50px_-30px_rgba(43,10,17,.55)] ring-1 ring-maroon/10 sm:p-10 lg:p-14 ${tones[i % tones.length]}`}
+        className={`relative flex h-[88%] origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-7 shadow-[0_-20px_50px_-30px_rgba(0,0,0,.55)] ring-1 ring-maroon/10 sm:p-10 lg:p-14 ${tones[i % tones.length]}`}
       >
         <div className="flex items-start justify-between gap-6">
           <span className="text-xs font-extrabold uppercase tracking-[0.24em] opacity-60">Step {i + 1} of {total}</span>

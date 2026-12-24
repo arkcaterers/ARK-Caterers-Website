@@ -166,7 +166,7 @@ export function EnquiryForm() {
   const aria = (k: string) => ({ "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `e-${k}` : undefined });
 
   return (
-    <form ref={scope} onSubmit={onSubmit} noValidate className="relative rounded-3xl bg-ivory p-6 shadow-[0_30px_80px_-40px_rgba(74,18,28,.5)] ring-1 ring-gold/40 sm:p-10">
+    <form ref={scope} onSubmit={onSubmit} noValidate className="relative rounded-3xl bg-ivory p-6 shadow-[0_30px_80px_-40px_rgba(12,11,10,.5)] ring-1 ring-gold/40 sm:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-sm font-semibold text-maroon">
           Your name *
@@ -303,7 +303,7 @@ export function EnquiryForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-maroon py-4 font-semibold text-ivory transition hover:bg-burgundy disabled:opacity-70"
+        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-maroon py-4 font-semibold text-ivory transition hover:bg-burgundy dark:bg-gold dark:text-maroon-950 dark:hover:bg-gold-light disabled:opacity-70"
       >
         {status === "sending" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         Send Enquiry

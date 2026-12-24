@@ -55,7 +55,7 @@ function Finale() {
           alt={feast.lastPhoto.alt}
           fill
           sizes="(min-width:1024px) 36rem, 85vw"
-          className="object-contain drop-shadow-[0_30px_30px_rgba(43,10,17,.35)]"
+          className="object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,.35)]"
         />
       </div>
       <div className="flex flex-wrap items-end justify-between gap-4">

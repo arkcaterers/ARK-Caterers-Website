@@ -4,8 +4,8 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "gold" | "maroon" | "outline-light" | "outline-dark" | "ghost";
 
 const styles: Record<Variant, string> = {
-  gold: "sheen bg-gold text-maroon-950 hover:bg-gold-light shadow-[0_10px_30px_-12px_rgba(184,147,82,.8)]",
-  maroon: "sheen bg-maroon text-ivory hover:bg-burgundy shadow-[0_10px_30px_-14px_rgba(74,18,28,.9)]",
+  gold: "sheen bg-gold text-maroon-950 hover:bg-gold-light shadow-[0_10px_30px_-12px_rgba(212,168,75,.8)]",
+  maroon: "sheen bg-maroon text-ivory hover:bg-burgundy shadow-[0_10px_30px_-14px_rgba(12,11,10,.9)]",
   "outline-light": "border border-gold/70 text-ivory hover:bg-gold hover:text-maroon-950",
   "outline-dark": "border border-maroon/40 text-maroon hover:bg-maroon hover:text-ivory",
   ghost: "text-maroon hover:text-burgundy underline-offset-4 hover:underline",
