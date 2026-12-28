@@ -1,7 +1,7 @@
 import defaults from "@/content/defaults.json";
 
 /**
- * Everything on the site that the ARK CATERERS app can change. The words in
+ * Everything on the site that the ARK Website Editor app can change. The words in
  * src/content/defaults.json are shown until the first publish, and whenever
  * something is missing from the published copy.
  *

@@ -9,7 +9,7 @@
 
 /* ARK Caterers brand system — Black and Gold guide v2.0 (Dec 2026).
    The token names "maroon" and "burgundy" come from the first palette and are
-   kept because the ARK CATERERS app publishes colours under them. */
+   kept because the ARK Website Editor app publishes colours under them. */
 @theme {
   /* Official palette */
   --color-maroon: #0c0b0a; /* ARK Black — primary brand */
@@ -520,7 +520,7 @@ html.dark .grain {
 
 /* =====================================================================
    Maroon & Gold palette: the original look, chosen in the theme panel.
-   Colours picked in the ARK CATERERS app belong to Black & Gold only.
+   Colours picked in the ARK Website Editor app belong to Black & Gold only.
    ===================================================================== */
 html[data-palette="maroon"] {
   --color-maroon: #4a121d;

@@ -10,11 +10,14 @@ import { useSelection } from "@/lib/selection";
 import { announceAdd } from "@/lib/menuEvents";
 import { ease, springPop } from "@/components/motion/tokens";
 
-/** Chicken / Mutton switch and that meat's packages, with the recommended one standing out. */
+/**
+ * Chicken / Mutton switch and that meat's packages, with the recommended one standing out.
+ * The packages come in the order set in the app; the meat of the first one opens first.
+ */
 export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
   const { packages, terms } = useMenu();
-  const offered = meats.filter((m) => packages.some((p) => p.meat === m.id));
-  const [picked, setMeat] = useState("chicken");
+  const offered = [...new Set(packages.map((p) => p.meat))].flatMap((id) => meats.find((m) => m.id === id) ?? []);
+  const [picked, setMeat] = useState("");
   const meat = offered.some((m) => m.id === picked) ? picked : offered[0]?.id;
   const rail = useRef<HTMLUListElement>(null);
   const shown = packages.filter((p) => p.meat === meat);
@@ -56,7 +59,7 @@ export function PackagePicker({ onCustomize }: { onCustomize: () => void }) {
           Choose your <span className="italic text-burgundy">biriyani package</span>
         </h2>
 
-        <div role="radiogroup" aria-label="Chicken or mutton" className="mx-auto mt-6 flex w-full max-w-xs rounded-full bg-cream p-1.5 ring-1 ring-gold/40">
+        <div role="radiogroup" aria-label="Type of package" className="mx-auto mt-6 flex w-full max-w-xs rounded-full bg-cream p-1.5 ring-1 ring-gold/40">
           {offered.map((m) => (
             <button
               key={m.id}

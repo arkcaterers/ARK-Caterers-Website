@@ -8,7 +8,7 @@ type Value = SiteMenu & { dishCount: number };
 
 const Ctx = createContext<Value | null>(null);
 
-/** Gives the menu components the menu that the ARK CATERERS app published. */
+/** Gives the menu components the menu that the ARK Website Editor app published. */
 export function MenuData({ menu, children }: { menu: SiteMenu; children: ReactNode }) {
   const value = useMemo(() => ({ ...menu, dishCount: menu.categories.reduce((n, c) => n + c.dishes.length, 0) }), [menu]);
   useEffect(() => syncSelection(menu.packages), [menu]);

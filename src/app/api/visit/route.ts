@@ -2,7 +2,7 @@ import { deviceOf, isBot, placeOf } from "@/lib/visitor";
 
 /**
  * Keeps one Firestore document per visit (`visits/{id}`) for the Analytics screen of the
- * ARK CATERERS app. The page calls this when it opens, on every new page, every 30 seconds
+ * ARK Website Editor app. The page calls this when it opens, on every new page, every 30 seconds
  * while it is on screen, and when it is left. `firestore.rules` in the app's repository checks
  * every write; only people logged in to the app can read them.
  *

@@ -4,7 +4,7 @@ import { buildSite, type SiteContent } from "@/lib/content";
 
 export const SITE_TAG = "site";
 
-/** The copy the ARK CATERERS app publishes. Anyone may read it; only people logged in to the app can write it. */
+/** The copy the ARK Website Editor app publishes. Anyone may read it; only people logged in to the app can write it. */
 const SOURCE =
   process.env.SITE_SOURCE ?? "https://firestore.googleapis.com/v1/projects/ark-caterers/databases/(default)/documents/public/site";
 

@@ -5,7 +5,7 @@ import type { SiteContent } from "@/lib/content";
 
 const Ctx = createContext<SiteContent | null>(null);
 
-/** Gives every component the words and photos published from the ARK CATERERS app. */
+/** Gives every component the words and photos published from the ARK Website Editor app. */
 export function SiteProvider({ site, children }: { site: SiteContent; children: ReactNode }) {
   return <Ctx.Provider value={site}>{children}</Ctx.Provider>;
 }

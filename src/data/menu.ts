@@ -3,7 +3,7 @@
  * Prices are intentionally NOT shown on the website: every quote is
  * prepared per event.
  *
- * The live menu comes from the ARK CATERERS app (see lib/liveMenu.ts). This
+ * The live menu comes from the ARK Website Editor app (see lib/liveMenu.ts). This
  * copy is only the fallback, shown before the first publish or if the live
  * menu can't be reached.
  */

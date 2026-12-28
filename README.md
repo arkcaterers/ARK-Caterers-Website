@@ -187,7 +187,7 @@ a back-to-top button with a scroll-progress ring, and a gold reading-progress ba
 
 ## 6. The menu system
 
-**The menu is changed in the ARK CATERERS app, not here.** When the owner taps *Publish*, the app saves
+**The menu is changed in the ARK Website Editor app, not here.** When the owner taps *Publish*, the app saves
 a price-free copy in Firestore (`public/menu`, project `ark-caterers`) and calls `POST /api/menu-updated`,
 so the next visitor sees it. `src/lib/liveMenu.ts` reads and checks that copy (kept for one minute), and
 `<MenuData>` / `useMenu()` hand it to the menu components. `src/data/menu.ts` and `src/data/packages.ts`
@@ -432,7 +432,7 @@ ARK-Caterers-Website/
 
 ## 10. Editing content (no coding needed)
 
-**Everything is changed in the ARK CATERERS app**: words, photos, menu, services, gallery, reviews,
+**Everything is changed in the ARK Website Editor app**: words, photos, menu, services, gallery, reviews,
 questions, contact details, colours, announcements, the order of the home page and the text Google shows.
 Press *Publish* there; no code or redeploy is needed.
 

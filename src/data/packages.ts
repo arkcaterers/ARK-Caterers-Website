@@ -1,6 +1,6 @@
 /**
  * Biriyani packages, taken from the 2026 Chicken and Mutton menu cards.
- * Fallback only: the live packages come from the ARK CATERERS app (lib/liveMenu.ts).
+ * Fallback only: the live packages come from the ARK Website Editor app (lib/liveMenu.ts).
  * Like the rest of the site, prices are intentionally NOT listed here.
  */
 type Tier = "silver" | "gold" | "platinum";
